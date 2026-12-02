@@ -1,251 +1,275 @@
-import { motion, AnimatePresence } from 'framer-motion'
-import { useState } from 'react'
-import { MAX_SCORE } from '../../../lib/score'
+import { motion } from 'framer-motion'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import type { GuessResult, RevealResponse, SessionState } from '../../../../supabase/functions/_shared/contracts.ts'
+import type { DailyApiError } from '../../../lib/dailyApi'
+import { closestFirst, heatColor, hitRank, isOnTheDot, MAX_SCORE, scoreTitle } from '../../../lib/score'
+import { formatMetric, formatPercent } from '../../../lib/metric'
+import { asOfLabel } from '../../../lib/clock'
+import { categoryTitle, splitSteamCredit, STEAM_URL } from '../../../lib/share'
+import { EASE, T_IN, stagger } from '../../../lib/motion'
+import { playCopied, playResults } from '../../../lib/sfx'
+import { Board } from './Board'
+import { InlineError, NextPuzzleCountdown, PuzzleHeading } from './Daily'
 
 interface FinishedProps {
-  score: number
-  streak: number
-  maxStreak: number
-  onPlayAgain: () => void
-  onShare: () => void
-  onClose: () => void
-  categoryStats: {
-    totalPlays: number
-    totalScore: number
-    scoreDistribution: number[]
-  }
+  session: SessionState
+  reveal: RevealResponse | null
+  revealError: DailyApiError | null
+  onRetryReveal: () => void
+  offsetMs: number
+  shareText: string
+  /** The game ended on this visit (not a finished game reopened): play its tune. */
+  celebrate?: boolean
+  /** The countdown reached the next puzzle. */
+  onNextPuzzle: () => void
 }
 
-export function Finished({ 
-  score, 
-  streak, 
-  maxStreak,
-  onPlayAgain,
-  onShare,
-  onClose,
-  categoryStats
-}: FinishedProps) {
-  const [isShared, setIsShared] = useState(false)
-  
-  const handleShare = () => {
-    onShare()
-    setIsShared(true)
-    // Reset after 2 seconds
-    setTimeout(() => setIsShared(false), 2000)
-  }
+const rise = (i: number) => ({
+  initial: { opacity: 0, y: 8 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: T_IN, ease: EASE, delay: stagger(i) },
+})
 
-  const percentage = (score / MAX_SCORE) * 100
-  const averageScore = categoryStats.totalPlays > 0 
-    ? Math.round(categoryStats.totalScore / categoryStats.totalPlays) 
-    : 0
-  const averagePercentage = (averageScore / MAX_SCORE) * 100
+/**
+ * The day's results, locked until the next puzzle: the score and where it
+ * placed, the board with your hits, your guesses, and the credits. Only what
+ * you found is named: the rest of the list stays secret while others play.
+ */
+export function Finished({ session, reveal, revealError, onRetryReveal, offsetMs, shareText, celebrate = false, onNextPuzzle }: FinishedProps) {
+  const { category, guesses, score } = session
+  // Your four notes, then the day's chord, once, as the results come in.
+  useEffect(() => {
+    if (celebrate) playResults(guesses, score)
+    // Only on arrival, not when the session object refreshes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [celebrate])
+  const [activeIndex, setActiveIndex] = useState<number | null>(null)
 
-  const calculatePercentile = (score: number, distribution: number[]) => {
-    if (distribution.length === 0) return 0
-    const belowScore = distribution.filter(s => s < score).length
-    return Math.round((belowScore / distribution.length) * 100)
-  }
-
-  const getMessage = (score: number) => {
-    if (score <= 24) return "Wrong category?"
-    if (score <= 49) return "Interesting score"
-    if (score <= 99) return "Need a teammate?"
-    if (score <= 149) return "Insightful"
-    if (score <= 199) return "Congrats!"
-    if (score <= 249) return "Kudos to you!"
-    if (score <= 299) return "Love this!"
-    if (score <= 384) return "LUCK OR GENIUS?"
-    return "GOAT"
-  }
+  // Your hits with today's crowd share, now that the list is out.
+  const crowdByTitle = new Map(reveal?.items.map(i => [i.title, i.crowdPercent]) ?? [])
+  const shown: GuessResult[] = guesses.map(g =>
+    g.outcome === 'hit' && g.title !== null && crowdByTitle.has(g.title) ? { ...g, crowdPercent: crowdByTitle.get(g.title)! } : g,
+  )
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      className="w-full max-w-xl flex flex-col items-center gap-8 mt-12 bg-white p-8 rounded-xl relative"
-    >
-      {/* Close Button */}
-      <button 
-        onClick={onClose}
-        className="absolute pb-1.5 top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100"
-      >
-        <span className="text-2xl font-bold">&times;</span>
-      </button>
-      {/* Title */}
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.2 }}
-        className="flex flex-col items-center gap-8"
-      >
-        <div className="w-12 h-12 bg-dot rounded-full" />
-        <h2 className="text-5xl md:text-6xl text-center font-tech-mono">{getMessage(score)}</h2>
-      </motion.div>
+    <div className="flex w-full flex-col gap-6">
+      <motion.header {...rise(0)}>
+        <PuzzleHeading puzzle={session.puzzle} title={categoryTitle(category.displayName)} />
+      </motion.header>
 
-      {/* Stats Card */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5, delay: 0.4 }}
-        className="w-full border-3 border-black rounded-3xl p-8 space-y-4"
-      >
-        {/* Score Row */}
-        <div className="flex gap-4 items-center">
-          <span className="text-2xl font-medium">Final Score: {score}</span>
-          <motion.div 
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            whileHover={{ 
-              scale: [1, 1.1, 1],
-              transition: {
-                duration: 1,
-                repeat: Infinity
-              }
-            }}
-            transition={{ 
-              type: "spring",
-              stiffness: 500,
-              delay: 0.1
-            }}
-            className="w-4 h-4 bg-dot rounded-full" 
-          />
-        </div>
-        <div className="flex gap-4 items-center">
-          <span className="text-2xl">Average Score: {averageScore}</span>
-          <motion.div 
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            whileHover={{ 
-              scale: [1, 1.1, 1],
-              transition: {
-                duration: 1,
-                repeat: Infinity
-              }
-            }}
-            transition={{ 
-              type: "spring",
-              stiffness: 500,
-              delay: 0.1
-            }}
-            className="w-4 h-4 bg-blue-500 rounded-full" 
-          />
-        </div>
-
-        {/* Streak Info */}
-        <div className="space-y-4 pt-4 border-t border-gray-200">
-          <div className="text-xl text-gray-600">
-            Current Streak: {streak} {streak === 1 ? 'day' : 'days'}
-          </div>
-          <div className="text-xl text-gray-600">
-            Max Streak: {maxStreak} {maxStreak === 1 ? 'day' : 'days'}
-          </div>
-        </div>
-
-        {/* Progress Bars */}
-        <div className="space-y-4">
-          <div className="space-y-2">
-            <div className="flex justify-between text-sm text-gray-600">
-              <span>Your Score</span>
-              <span>{Math.round(percentage)}%</span>
-            </div>
-            <div className="h-4 bg-gray-100 rounded-full overflow-hidden">
-              <motion.div 
-                className="h-full bg-dot"
-                initial={{ width: 0 }}
-                animate={{ width: `${percentage}%` }}
-                transition={{ duration: 0.8, delay: 0.6 }}
-              />
-            </div>
-          </div>
-        </div>
-        <div className="space-y-4">
-          <div className="space-y-2">
-            <div className="flex justify-between text-sm text-gray-600">
-              <span>Average Score</span>
-              <span>{Math.round(averagePercentage)}%</span>
-            </div>
-            <div className="h-4 bg-gray-100 rounded-full overflow-hidden">
-              <motion.div 
-                className="h-full bg-blue-500"
-                initial={{ width: 0 }}
-                animate={{ width: `${averagePercentage}%` }}
-                transition={{ duration: 0.8, delay: 0.6 }}
-              />
-            </div>
-          </div>
-        </div>
-
-        <motion.div 
-          className="mt-6 text-center"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 1 }}
-        >
-          {categoryStats.totalPlays > 0 ? (
-            <div className="space-y-2">
-              <div className="text-xl font-bold">
-                You beat {calculatePercentile(score, categoryStats.scoreDistribution)}% of players!
-              </div>
-              <div className="text-sm text-gray-600">
-                Out of {categoryStats.totalPlays} total plays
-              </div>
-            </div>
-          ) : (
-            <div className="text-lg text-gray-600">
-              First play in this category!
-            </div>
+      <motion.section {...rise(1)} aria-label="Your score" className="text-center">
+        <p className="text-[13px] font-semibold uppercase tracking-[0.06em] text-mute">Your score</p>
+        <p className="mt-1 font-tech-mono text-[3.5rem] leading-none tabular">
+          {score}
+          <span className="text-2xl text-mute">/{MAX_SCORE}</span>
+        </p>
+        <p className="mt-2 text-xl font-bold">
+          {scoreTitle(score, guesses)}
+          {!session.hintUsed && (
+            <span className="ml-2 align-middle text-[12px] font-semibold uppercase tracking-[0.08em] text-mute">No peek</span>
           )}
-        </motion.div>
+        </p>
+        <Placing reveal={reveal} score={score} />
+      </motion.section>
+
+      <motion.div {...rise(2)} className="flex flex-col items-center gap-3">
+        <ShareButton text={shareText} />
+        <NextPuzzleCountdown endsAt={session.puzzle.endsAt} offsetMs={offsetMs} onElapsed={onNextPuzzle} />
       </motion.div>
 
-      {/* Action Buttons */}
-      <div className="flex gap-4 w-full">
-        <motion.button
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.6 }}
-          onClick={handleShare}
-          className="flex-1 py-4 border-2 border-black rounded-full hover:bg-gray-50 
-                   transition-colors duration-200 relative overflow-hidden min-h-[60px]"
-        >
-          <AnimatePresence mode="wait">
-            {isShared ? (
-              <motion.div
-                key="copied"
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -20, opacity: 0 }}
-                className="absolute inset-0 flex items-center justify-center h-full"
-              >
-                Copied! 🎉
-              </motion.div>
-            ) : (
-              <motion.div
-                key="share"
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -20, opacity: 0 }}
-                className="flex items-center justify-center h-full"
-              >
-                <span className="hidden sm:inline">Share Your Results!</span>
-                <img src="/copy.svg" alt="Share" className="w-5 h-5 sm:hidden" />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.button>
-        
-        <motion.button
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.7 }}
-          onClick={onPlayAgain}
-          className="flex-1 py-4 bg-black text-white rounded-full 
-                   hover:bg-gray-800 transition-colors duration-200"
-        >
-          Play Again
-        </motion.button>
+      <motion.div {...rise(3)} className="mx-auto w-[min(100%,22rem)]">
+        <Board
+          guesses={shown}
+          category={category}
+          activeIndex={activeIndex}
+          onActiveChange={setActiveIndex}
+          toast={null}
+          foundByRank={reveal?.foundByRank ?? null}
+        />
+      </motion.div>
+
+      <motion.section {...rise(4)} aria-labelledby="your-guesses">
+        <SectionTitle id="your-guesses" right="Found by">
+          Your guesses
+        </SectionTitle>
+        <ul>
+          {closestFirst(shown).map(({ g, i }) => (
+            <YourGuessRow key={i} guess={g} format={category.metricFormat} />
+          ))}
+        </ul>
+        {revealError && <InlineError message="Couldn't load today's numbers." onRetry={onRetryReveal} />}
+      </motion.section>
+
+      <motion.footer {...rise(5)} className="pb-2 text-center text-[13px] leading-5 text-mute">
+        <p>Numbers as of {asOfLabel(category.asOf)}.</p>
+        {category.sourceNote && <SourceCredit note={category.sourceNote} />}
+      </motion.footer>
+    </div>
+  )
+}
+
+/** Where you placed among today's players in your variant. */
+function Placing({ reveal, score }: { reveal: RevealResponse | null; score: number }) {
+  if (!reveal) return <p className="mt-1 h-6 text-[15px] text-mute" aria-hidden />
+  const { players, yourPercentile, scoreHistogram, hintPercent } = reveal.crowd
+  return (
+    <>
+      <p className="mt-1 text-[15px] text-mute">
+        {players <= 1 ? (
+          "You're the first to finish today."
+        ) : (
+          <>
+            At or above <span className="font-semibold text-ink tabular">{formatPercent(yourPercentile)}</span> of{' '}
+            <span className="tabular">{players.toLocaleString()}</span> players today
+            <span className="block text-[13px]">
+              <span className="tabular">{formatPercent(hintPercent)}</span> peeked
+            </span>
+          </>
+        )}
+      </p>
+      {players > 1 && <Histogram buckets={scoreHistogram} score={score} />}
+    </>
+  )
+}
+
+/** Today's scores in 40 flat bars, yours in the dot's red. */
+function Histogram({ buckets, score }: { buckets: number[]; score: number }) {
+  const max = Math.max(1, ...buckets)
+  const mine = Math.min(buckets.length - 1, Math.floor(score / 10))
+  return (
+    <div className="mx-auto mt-4 w-[min(100%,22rem)]" aria-hidden>
+      <div className="flex h-12 items-end gap-[2px]">
+        {buckets.map((n, i) => (
+          <span
+            key={i}
+            className="block flex-1 rounded-t-[1px]"
+            style={{
+              height: `${Math.max(n > 0 ? 6 : 2, (n / max) * 100)}%`,
+              background: i === mine ? 'var(--color-dot)' : 'var(--color-faint)',
+            }}
+          />
+        ))}
       </div>
-    </motion.div>
+      <div className="mt-1 flex justify-between font-tech-mono text-[11px] text-mute tabular">
+        <span>0</span>
+        <span>{MAX_SCORE}</span>
+      </div>
+    </div>
+  )
+}
+
+function ShareButton({ text }: { text: string }) {
+  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')
+  const timer = useRef(0)
+
+  const share = useCallback(async () => {
+    clearTimeout(timer.current)
+    try {
+      await navigator.clipboard.writeText(text)
+      setState('copied')
+      playCopied()
+    } catch {
+      // No clipboard (an old browser, an insecure origin): the system share sheet, if any.
+      try {
+        if (!navigator.share) throw new Error('no share')
+        await navigator.share({ text })
+        setState('idle')
+        return
+      } catch {
+        setState('failed')
+      }
+    }
+    timer.current = window.setTimeout(() => setState('idle'), 2000)
+  }, [text])
+
+  return (
+    <button
+      type="button"
+      onClick={share}
+      className="inline-flex h-12 w-full max-w-[20rem] items-center justify-center gap-2 rounded-full bg-ink text-[17px] font-semibold text-white"
+    >
+      <span aria-live="polite">{state === 'copied' ? 'Copied. Paste it anywhere' : state === 'failed' ? "Couldn't copy" : 'Share your Dot'}</span>
+      {state === 'idle' && (
+        <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="M12 3v12" />
+          <path d="m7 8 5-5 5 5" />
+          <path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
+        </svg>
+      )}
+    </button>
+  )
+}
+
+function SectionTitle({ id, children, right }: { id: string; children: ReactNode; right?: string }) {
+  return (
+    <div className="flex items-baseline justify-between border-b border-line pb-1.5 text-[13px] font-semibold uppercase tracking-[0.06em] text-mute">
+      <h2 id={id}>{children}</h2>
+      {right && <span aria-hidden>{right}</span>}
+    </div>
+  )
+}
+
+function HitDot({ rank }: { rank: number }) {
+  return (
+    <span
+      className="block h-3.5 w-3.5 flex-none rounded-full"
+      style={{
+        background: heatColor(rank),
+        boxShadow: isOnTheDot(rank) ? '0 0 0 1.5px var(--color-paper), 0 0 0 2.5px var(--color-dot)' : undefined,
+      }}
+    />
+  )
+}
+
+function YourGuessRow({ guess, format }: { guess: GuessResult; format: SessionState['category']['metricFormat'] }) {
+  const rank = hitRank(guess)
+  const metric = rank !== null ? formatMetric(guess.metricValue, format) : null
+  const label =
+    rank !== null
+      ? guess.title
+      : guess.outcome === 'timeout'
+        ? "Time's up"
+        : guess.outcome === 'duplicate'
+          ? `${guess.title ?? guess.text} · already on the board`
+          : guess.text
+  return (
+    <li className="flex h-10 items-center gap-3 border-b border-line sm:h-11">
+      {rank !== null ? (
+        <HitDot rank={rank} />
+      ) : (
+        <span className="flex h-3.5 w-3.5 flex-none items-center justify-center text-sm font-bold leading-none text-mute">✕</span>
+      )}
+      <span className={`min-w-0 flex-1 truncate text-[15px] sm:text-base ${rank !== null ? 'font-medium text-ink' : 'text-mute'}`}>
+        {label}
+        {metric && <span className="ml-2 font-tech-mono text-[13px] font-normal text-mute tabular sm:text-sm">{metric}</span>}
+      </span>
+      <span className="font-tech-mono text-[13px] text-mute tabular sm:text-sm">
+        {rank !== null && guess.crowdPercent !== null ? formatPercent(guess.crowdPercent) : ''}
+      </span>
+      <span className={`w-11 text-right font-tech-mono text-base tabular sm:text-lg ${rank !== null ? 'text-ink' : 'text-mute'}`}>
+        {rank !== null ? `#${rank}` : '—'}
+      </span>
+    </li>
+  )
+}
+
+
+/** The data source's credit; "Steam" links to the store, as Steam's terms ask. */
+function SourceCredit({ note }: { note: string }) {
+  const steam = splitSteamCredit(note)
+  return (
+    <p className="mt-1">
+      {steam ? (
+        <>
+          {steam.before}
+          <a className="link text-ink" href={STEAM_URL} target="_blank" rel="noopener noreferrer">
+            {steam.steam}
+          </a>
+          {steam.after}
+        </>
+      ) : (
+        note
+      )}
+    </p>
   )
 }

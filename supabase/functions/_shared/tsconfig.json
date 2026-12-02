@@ -1,0 +1,21 @@
+{
+  // Typecheck the edge functions with Node's tsc: `npx tsc -p supabase/functions/_shared`.
+  // The npm: specifier maps to the copy in node_modules (same version as package.json).
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "paths": {
+      "npm:@supabase/supabase-js@2.49.1": ["../../../node_modules/@supabase/supabase-js"]
+    }
+  },
+  "include": ["./**/*.ts", "../today/**/*.ts", "../start/**/*.ts", "../guess/**/*.ts", "../reveal/**/*.ts"]
+}
