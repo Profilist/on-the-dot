@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import type { PuzzleInfo } from '../../../../supabase/functions/_shared/contracts.ts'
 import { formatCountdown, msUntil, puzzleDateLabel, secondsShown } from '../../../lib/clock'
 import { useNow } from '../../../hooks/useNow'
+import { playClockTick } from '../../../lib/sfx'
 import { dotName, TERMS } from '../../../lib/terms'
 
 /**
@@ -85,6 +86,8 @@ export function TargetDot({ className = 'h-4 w-4' }: { className?: string }) {
 }
 
 const LOW_SECONDS = 10
+/** The clock ticks, softly, only for these last seconds. */
+const TICK_SECONDS = 5
 const RING = 2 * Math.PI * 7
 
 /**
@@ -110,6 +113,14 @@ export function ClockRing({
   const seconds = secondsShown(left)
   const fraction = Math.min(1, left / (totalSeconds * 1000))
   const low = seconds <= LOW_SECONDS
+
+  // A soft tick for each of the last few seconds, once per second.
+  const ticked = useRef<number | null>(null)
+  useEffect(() => {
+    if (paused || seconds > TICK_SECONDS || seconds < 1 || ticked.current === seconds) return
+    ticked.current = seconds
+    playClockTick(seconds)
+  }, [seconds, paused])
 
   return (
     <span role="timer" aria-label={`${seconds} seconds left for this guess`} title={`${seconds}s left`} className="flex">

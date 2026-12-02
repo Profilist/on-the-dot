@@ -5,7 +5,7 @@
 import type { ReactNode } from 'react'
 import type { GuessResult } from '../../../supabase/functions/_shared/contracts.ts'
 import { heatColor } from '../../lib/score'
-import { noteHz, playCopied, playGuess, playHint, playResults, playReveal, stepForRank, unlockAudio } from '../../lib/sfx'
+import { noteHz, playClockTick, playCopied, playGuess, playHint, playResults, playReveal, startRiser, stepForRank, unlockAudio } from '../../lib/sfx'
 
 type Judged = Pick<GuessResult, 'outcome' | 'rank'>
 const hit = (rank: number): Judged => ({ outcome: 'hit', rank })
@@ -36,6 +36,16 @@ export default function SoundBoard() {
         </p>
       </header>
 
+      <Section title="A guess is on its way">
+        <Pad onClick={go(() => { const stop = startRiser(); window.setTimeout(stop, 280) })}>Riser, fast answer (280ms)</Pad>
+        <Pad onClick={go(() => { const stop = startRiser(); window.setTimeout(() => { stop(); playGuess(hit(95)) }, 450) })}>
+          Riser → lands #95
+        </Pad>
+        <Pad onClick={go(() => { const stop = startRiser(); window.setTimeout(() => { stop(); playGuess(hit(100)) }, 450) })}>
+          Riser → dotted #100
+        </Pad>
+      </Section>
+
       <Section title="A guess lands">
         {[3, 20, 35, 55, 70, 85, 93, 100].map(r => (
           <Pad key={r} onClick={go(() => playGuess(hit(r)))} dot={heatColor(r)}>
@@ -56,6 +66,9 @@ export default function SoundBoard() {
 
       <Section title="Moments">
         <Pad onClick={go(playReveal)}>Category reveal</Pad>
+        <Pad onClick={go(() => [5, 4, 3, 2, 1].forEach((s, i) => window.setTimeout(() => playClockTick(s), i * 1000)))}>
+          Clock: last 5 seconds
+        </Pad>
         <Pad onClick={go(playHint)}>Want a hint? → Psst…</Pad>
         <Pad onClick={go(playCopied)}>Share copied</Pad>
       </Section>

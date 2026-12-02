@@ -15,7 +15,7 @@ import { expectedVariant } from '../../lib/player'
 import { buildShareText, categoryTitle } from '../../lib/share'
 import { EASE, T_IN, stagger } from '../../lib/motion'
 import { hitRank, isRareFind, MAX_GUESSES } from '../../lib/score'
-import { playGuess, playHint, playReveal } from '../../lib/sfx'
+import { playGuess, playHint, playReveal, startRiser } from '../../lib/sfx'
 
 /** How long a finished game's last dot sits on the board before the results come in. */
 const RESULTS_DELAY_MS = 1800
@@ -246,7 +246,11 @@ function PlayView({ session, game }: { session: SessionState; game: DailyGame })
         className="relative z-30"
       >
         <GuessInput
-          onSubmit={game.guess}
+          onSubmit={text => {
+            // Tension while the guess is on its way; the landing note takes over.
+            const stop = startRiser()
+            return game.guess(text).finally(stop)
+          }}
           disabled={!playing}
           busy={game.busy}
           placeholder={guesses.length > 0 ? 'Next guess' : 'Type a guess'}
