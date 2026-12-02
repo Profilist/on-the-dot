@@ -44,6 +44,23 @@ and videos, so we keep them consistent and borrow nothing from other games.
 The pitch, word for word: *Name the least famous thing that still makes the top 100.*
 The risk, word for word: *Go obscure, but stay on the board.*
 
+## Sound
+
+`src/lib/sfx.ts`, synthesised with Web Audio (no files). On by default, with a
+toggle in the header remembered per device. On iPhone it stays "ambient": it obeys
+the silent switch and mixes with music. Sound only repeats what the screen shows.
+
+- **The board is an instrument:** each row is one note of G major pentatonic, low
+  at #1–10, rising to #100's bell two octaves up. Closer sounds higher.
+- A hit plays its note as the dot lands; on the dot adds a sparkle; **dotted**
+  climbs the scale with the bottom row's bounce and rings the bell.
+- Off the board, a repeat, or time's up: a soft muted "thup" with the shake.
+- The hint's "Psst…", the category reveal, share copied: small, quiet cues.
+- Results replay your four notes ("your Dot's tune") and a closing chord.
+- Silent on purpose: typing, buttons, the score counter and the clock.
+- Android also gets short vibrations (iOS Safari has no web vibration).
+- Tune by ear on the dev-only sound board: `npm run dev`, then `/#sounds`.
+
 ## Architecture
 
 ```

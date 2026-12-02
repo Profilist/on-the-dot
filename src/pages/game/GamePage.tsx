@@ -14,7 +14,8 @@ import type { DailyApiError } from '../../lib/dailyApi'
 import { expectedVariant } from '../../lib/player'
 import { buildShareText, categoryTitle } from '../../lib/share'
 import { EASE, T_IN, stagger } from '../../lib/motion'
-import { hitRank, MAX_GUESSES } from '../../lib/score'
+import { hitRank, isRareFind, MAX_GUESSES } from '../../lib/score'
+import { playGuess, playHint, playReveal } from '../../lib/sfx'
 
 /** How long a finished game's last dot sits on the board before the results come in. */
 const RESULTS_DELAY_MS = 1800
@@ -72,6 +73,7 @@ export function GamePage() {
     key = 'results'
     body = (
       <Finished
+        celebrate={game.finishedHere}
         session={view.session}
         reveal={game.reveal}
         revealError={game.revealError}
@@ -146,7 +148,7 @@ function StartScreen({
       >
         <button
           type="button"
-          onClick={game.start}
+          onClick={() => game.start().then(started => started && playReveal())}
           disabled={game.starting}
           className="h-12 w-full rounded-full bg-ink text-[17px] font-semibold text-white transition-opacity disabled:opacity-60 sm:h-13"
         >
@@ -209,6 +211,7 @@ function PlayView({ session, game }: { session: SessionState; game: DailyGame })
     if (!event) return
     setVerdict(event)
     const g = guesses[event.index]
+    if (g) playGuess(g, { rare: isRareFind(g.crowdPercent) })
     if (g && hitRank(g) === null && !reduceMotion && inputScope.current) {
       animateInput(inputScope.current, { x: [0, -10, 9, -6, 4, 0] }, { duration: 0.42, delay: 0.2 })
     }
@@ -224,7 +227,7 @@ function PlayView({ session, game }: { session: SessionState; game: DailyGame })
   const showHint = () => {
     // Tapping the button took focus (and a phone's keyboard) from the field: give it back.
     if (playing) document.getElementById('guess')?.focus({ preventScroll: true })
-    game.showHint()
+    game.showHint().then(shown => shown && playHint())
   }
 
   return (

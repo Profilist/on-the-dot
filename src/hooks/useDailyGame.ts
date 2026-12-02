@@ -40,7 +40,8 @@ export interface DailyGame {
   reveal: RevealResponse | null
   revealError: DailyApiError | null
   reload: () => void
-  start: () => Promise<void>
+  /** Resolves true once the category is revealed. */
+  start: () => Promise<boolean>
   /** Resolves true when the server took the guess. */
   guess: (text: string) => Promise<boolean>
   /** Asks the server for the hint (recorded as used). Resolves true once the clue is in. */
@@ -114,8 +115,8 @@ export function useDailyGame(): DailyGame {
     load()
   }, [load])
 
-  const start = useCallback(async () => {
-    if (view.kind !== 'start' || starting) return
+  const start = useCallback(async (): Promise<boolean> => {
+    if (view.kind !== 'start' || starting) return false
     setStarting(true)
     setActionError(null)
     try {
@@ -124,10 +125,12 @@ export function useDailyGame(): DailyGame {
         (r) => r.session.serverNow,
       )
       applySession(res.session, { announce: false })
+      return true
     } catch (err) {
       const e = asDailyError(err)
       if (e.code === 'puzzle_not_live' || e.code === 'no_puzzle_today') setView({ kind: 'error', error: e })
       else setActionError(e)
+      return false
     } finally {
       setStarting(false)
     }

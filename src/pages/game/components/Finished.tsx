@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { useCallback, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { GuessResult, RevealItem, RevealResponse, SessionState } from '../../../../supabase/functions/_shared/contracts.ts'
 import type { DailyApiError } from '../../../lib/dailyApi'
 import { closestFirst, heatColor, hitRank, isOnTheDot, MAX_SCORE, ON_THE_DOT, scoreTitle } from '../../../lib/score'
@@ -8,6 +8,7 @@ import { formatMetric, formatPercent } from '../../../lib/metric'
 import { asOfLabel } from '../../../lib/clock'
 import { categoryTitle, splitSteamCredit, STEAM_URL } from '../../../lib/share'
 import { EASE, T_IN, stagger } from '../../../lib/motion'
+import { playCopied, playResults } from '../../../lib/sfx'
 import { Board } from './Board'
 import { InlineError, NextPuzzleCountdown, PuzzleHeading, TargetDot } from './Daily'
 
@@ -18,6 +19,8 @@ interface FinishedProps {
   onRetryReveal: () => void
   offsetMs: number
   shareText: string
+  /** The game ended on this visit (not a finished game reopened): play its tune. */
+  celebrate?: boolean
   /** The countdown reached the next puzzle. */
   onNextPuzzle: () => void
 }
@@ -32,8 +35,14 @@ const rise = (i: number) => ({
  * The day's results, locked until the next puzzle: the score and where it
  * placed, the board with your hits, the top of the list, and the credits.
  */
-export function Finished({ session, reveal, revealError, onRetryReveal, offsetMs, shareText, onNextPuzzle }: FinishedProps) {
+export function Finished({ session, reveal, revealError, onRetryReveal, offsetMs, shareText, celebrate = false, onNextPuzzle }: FinishedProps) {
   const { category, guesses, score } = session
+  // Your four notes, then the day's chord, once, as the results come in.
+  useEffect(() => {
+    if (celebrate) playResults(guesses, score)
+    // Only on arrival, not when the session object refreshes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [celebrate])
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
 
   // Your hits with today's crowd share, now that the list is out.
@@ -175,6 +184,7 @@ function ShareButton({ text }: { text: string }) {
     try {
       await navigator.clipboard.writeText(text)
       setState('copied')
+      playCopied()
     } catch {
       // No clipboard (an old browser, an insecure origin): the system share sheet, if any.
       try {
