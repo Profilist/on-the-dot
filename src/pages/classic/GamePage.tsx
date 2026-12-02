@@ -61,7 +61,7 @@ function displayTitle(category: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1)
 }
 
-export function GamePage() {
+export function GamePage({ onOpenDaily }: { onOpenDaily: () => void }) {
   const { checkRank, getRandomCategory } = useSupabase()
   const { initializeUser } = useGame()
   const userId = useAnonymousId()
@@ -203,7 +203,7 @@ export function GamePage() {
   return (
     <div className="relative flex min-h-dvh w-full flex-col">
       <DottedBackground fade />
-      <Header inProgress={inProgress} onNewCategory={startNewGame} onHelp={() => setHelpOpen(true)} />
+      <Header onOpenDaily={onOpenDaily} inProgress={inProgress} onNewCategory={startNewGame} onHelp={() => setHelpOpen(true)} />
 
       <main className="relative z-10 mx-auto flex w-full max-w-[32rem] flex-1 flex-col px-4 pb-5 pt-5 sm:pt-7">
         <AnimatePresence mode="wait">

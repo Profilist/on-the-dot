@@ -1,6 +1,6 @@
 /**
  * On the Dot's own words. Players repeat these in posts and videos ("I dotted
- * it", "no peek", "off the board"), so every screen and the share text use
+ * it", "no hint", "off the board"), so every screen and the share text use
  * exactly these, from here. The glossary in docs/daily-mode.md explains them.
  */
 export const TERMS = {
@@ -14,7 +14,7 @@ export const TERMS = {
   tooFamous: 'Too famous',
   /** A hit that few of today's players found. */
   rareDot: 'Rare dot',
-  /** Asks for the #100 clue. Using it is a "peek"; a clean game is a "no peek". */
+  /** Asks for the #100 clue. Using it is a "peek"; a clean game is a "no hint". */
   peek: 'Want a hint?',
 } as const
 

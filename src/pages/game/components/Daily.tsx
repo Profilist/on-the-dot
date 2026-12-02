@@ -23,7 +23,7 @@ export function PuzzleHeading({ puzzle, title, children }: { puzzle: PuzzleInfo;
         {/* The red dot stands for "Dot": ● 12 reads as Dot #12. */}
         <span aria-hidden className="mr-1.5 h-2.5 w-2.5 flex-none rounded-full bg-dot" />
         <span className="sr-only">{dotName(puzzle.puzzleNo)}</span>
-        <span aria-hidden className="font-bold tabular">{puzzle.puzzleNo}</span>
+        <span aria-hidden className="font-bold tabular">#{puzzle.puzzleNo}</span>
         <span className="text-mute">
           {/* A flex item drops leading spaces, so the separator carries its own margin. */}
           <span className="mx-1">·</span>

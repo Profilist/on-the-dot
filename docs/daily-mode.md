@@ -40,7 +40,7 @@ and videos, so we keep them consistent and borrow nothing from other games.
 | **Hot / Warm / Cold** | #75–89 / #50–74 / #25–49 | Verdicts, results title, How To Play scale |
 | **Too famous** | #1–24: everyone knows it | Verdict, results title |
 | **Off the board** | Not in the top 100: zero points | Verdict, results title |
-| **Peek** / **No peek** | Show the #100 clue / a game without it | "Peek at #100" button, "No peek" on results, 👀 in the share text, "38% peeked" |
+| **Peek** / **No hint** | Show the #100 clue / a game without it | "Peek at #100" button, "No hint" on results, 👀 in the share text, "38% peeked" |
 | **Rare dot** | A hit 5% or fewer of today's players found | Toast after the guess |
 | **Perfect 394** | #100 + #99 + #98 + #97 | Results title |
 

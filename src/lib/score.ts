@@ -94,21 +94,18 @@ export function verdictFor(guess: Judged): Verdict {
   }
 }
 
-/**
- * The day's result in a word or two, for the results screen and the share
- * text. Dotting #100 is the moment worth sharing, so it leads whenever it
- * happened; otherwise it's the guess scale by the average rank of the four,
- * so the words mean one thing everywhere.
- */
-export function scoreTitle(score: number, guesses: readonly Judged[] = []): string {
-  if (score >= MAX_SCORE) return 'Perfect 394'
-  if (guesses.some((g) => hitRank(g) === 100)) return `${TERMS.dotted}!`
-  if (score >= 4 * ON_THE_DOT) return TERMS.onTheDot
-  if (score >= 4 * 75) return 'Hot'
-  if (score >= 4 * 50) return 'Warm'
-  if (score >= 4 * 25) return 'Cold'
-  if (score > 0) return TERMS.tooFamous
-  return TERMS.offTheBoard
+export function scoreTitle(score: number): string {
+  if (score < 30) return 'Lagging?'
+  if (score < 60) return 'Did you get enough sleep?'
+  if (score === 67) return '676767'
+  if (score < 100) return 'Pretty good!'
+  if (score < 150) return 'Really good!'
+  if (score < 180) return 'BANG'
+  if (score < 200) return 'Wizard...'
+  if (score < 230) return 'Genius?'
+  if (score < 280) return 'WoW'
+  if (score < 300) return 'OMG'
+  return 'ON THE DOT'
 }
 
 /** A hit few others found, by the share of today's finished players who also hit it. */

@@ -29,7 +29,7 @@ function App() {
         <Suspense fallback={<p role="status" className="p-4 text-center">Loading game…</p>}>
           {currentPage === 'daily'
             ? <DailyGame onPlayClassic={() => setCurrentPage('classic')} />
-            : <ClassicGame />}
+            : <ClassicGame onOpenDaily={() => setCurrentPage('daily')} />}
         </Suspense>
       )}
     </div>

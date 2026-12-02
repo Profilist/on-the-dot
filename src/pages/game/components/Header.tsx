@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { isSoundOn, onSoundChange, playReveal, setSoundOn } from '../../../lib/sfx'
 
 interface HeaderProps {
+  onOpenDaily: () => void
   onHelp: () => void
   wide?: boolean
   /** Days in a row played. Hidden at 0 (the server doesn't expose streaks yet). */
@@ -12,11 +13,13 @@ interface HeaderProps {
  * A plain puzzle-page header on the game's own column: the mark on the left,
  * help and sound on the right, so its edges line up with the heading below.
  */
-export function Header({ onHelp, wide = false, streak = 0 }: HeaderProps) {
+export function Header({ onOpenDaily, onHelp, wide = false, streak = 0 }: HeaderProps) {
   return (
     <header className="relative z-30 w-full border-b border-line bg-paper">
       <div className={`mx-auto flex h-14 items-center justify-between px-4 ${wide ? 'max-w-[52rem] sm:px-6' : 'max-w-[32rem]'}`}>
-        <img src="/logo.svg" alt="On the Dot" className="h-6 w-auto" />
+        <button type="button" onClick={onOpenDaily} aria-label="Go to the daily game" className="inline-flex h-10 items-center">
+          <img src="/logo.svg" alt="On the Dot" className="h-6 w-auto" />
+        </button>
 
         {/* The buttons are wider than their icons; the negative margin puts the icon, not the button, on the column's edge. */}
         <div className="-mr-[9px] flex items-center">

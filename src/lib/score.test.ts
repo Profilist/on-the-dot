@@ -32,20 +32,22 @@ describe('verdictFor', () => {
 })
 
 describe('scoreTitle', () => {
-  it('is the guess scale, by the average of the four', () => {
-    expect(scoreTitle(MAX_SCORE)).toBe('Perfect 394')
-    expect(scoreTitle(360)).toBe('On the dot')
-    expect(scoreTitle(359)).toBe('Hot')
-    expect(scoreTitle(300)).toBe('Hot')
-    expect(scoreTitle(200)).toBe('Warm')
-    expect(scoreTitle(100)).toBe('Cold')
-    expect(scoreTitle(12)).toBe('Too famous')
-    expect(scoreTitle(0)).toBe('Off the board')
-  })
-
-  it('leads with a dotted #100, the moment worth sharing', () => {
-    const dottedGame = [g('hit', 100), g('hit', 2), g('miss'), g('timeout')]
-    expect(scoreTitle(102, dottedGame)).toBe('Dotted!')
-    expect(scoreTitle(MAX_SCORE, [g('hit', 100), g('hit', 99), g('hit', 98), g('hit', 97)])).toBe('Perfect 394')
+  it.each([
+    [0, 29, 'Lagging?'],
+    [30, 59, 'Did you get enough sleep?'],
+    [60, 66, 'Pretty good!'],
+    [67, 67, '676767'],
+    [68, 99, 'Pretty good!'],
+    [100, 149, 'Really good!'],
+    [150, 179, 'BANG'],
+    [180, 199, 'Wizard...'],
+    [200, 229, 'Genius?'],
+    [230, 279, 'WoW'],
+    [280, 299, 'OMG'],
+    [300, MAX_SCORE, 'ON THE DOT'],
+  ] as const)('uses the finish message for scores %i through %i', (low, high, message) => {
+    for (let score: number = low; score <= high; score++) {
+      expect(scoreTitle(score)).toBe(message)
+    }
   })
 })

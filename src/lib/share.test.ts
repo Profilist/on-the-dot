@@ -21,15 +21,15 @@ describe('buildShareText', () => {
 
   it('marks a game where the player peeked at #100', () => {
     const peeked = buildShareText({ puzzleNo: 12, category: 'countries by population', score: 180, guesses, hintUsed: true })
-    expect(peeked.split('\n')[1]).toBe('180/394 · Cold 👀')
-    expect(text.split('\n')[1]).toBe('180/394 · Cold')
+    expect(peeked.split('\n')[1]).toBe('180/394 · Wizard... 👀')
+    expect(text.split('\n')[1]).toBe('180/394 · Wizard...')
   })
 
   it('has the puzzle number, category, score, board rows, ranks and URL', () => {
     expect(text).toBe(
       [
         'On the Dot #12 · Countries by population',
-        '180/394 · Cold',
+        '180/394 · Wizard...',
         '',
         '⚪⚪⚪⚪⚪⚪⚪🟠⚪⚪',
         '⚪🔴⚪⚪⚪⚪⚪⚪⚪⚪',

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 
 interface HeaderProps {
+  onOpenDaily: () => void
   /** True while a game is in progress, so a new category would throw it away. */
   inProgress: boolean
   onNewCategory: () => void
@@ -11,7 +12,7 @@ interface HeaderProps {
 }
 
 /** A plain puzzle-page header: help on the left, the mark in the middle, actions on the right. */
-export function Header({ inProgress, onNewCategory, onHelp, streak = 0 }: HeaderProps) {
+export function Header({ onOpenDaily, inProgress, onNewCategory, onHelp, streak = 0 }: HeaderProps) {
   const [confirming, setConfirming] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
 
@@ -47,7 +48,9 @@ export function Header({ inProgress, onNewCategory, onHelp, streak = 0 }: Header
           </IconButton>
         </div>
 
-        <img src="/logo.svg" alt="On the Dot" className="h-[22px] w-auto" />
+        <button type="button" onClick={onOpenDaily} aria-label="Go to the daily game" className="inline-flex h-10 items-center">
+          <img src="/logo.svg" alt="On the Dot" className="h-[22px] w-auto" />
+        </button>
 
         <div ref={rootRef} className="relative flex items-center justify-end gap-1">
           {streak > 0 && (
