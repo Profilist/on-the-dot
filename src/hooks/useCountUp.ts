@@ -32,7 +32,7 @@ export function useCountUp(to: number, active: boolean, ms = 600): number {
 }
 
 /** Rolls a number from its previous value to the new one, like a scoreboard. */
-export function useTicker(value: number, ms = 700): number {
+export function useTicker(value: number, ms = 700, delay = 350): number {
   const reduce = useReducedMotion()
   const [shown, setShown] = useState(value)
   const from = useRef(value)
@@ -45,7 +45,7 @@ export function useTicker(value: number, ms = 700): number {
       return
     }
     let raf = 0
-    const t0 = performance.now() + 350 // let the peg land first
+    const t0 = performance.now() + delay
     const tick = (now: number) => {
       const t = Math.max(0, Math.min(1, (now - t0) / ms))
       const eased = 1 - Math.pow(1 - t, 3)
@@ -54,7 +54,7 @@ export function useTicker(value: number, ms = 700): number {
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [value, ms, reduce])
+  }, [value, ms, delay, reduce])
 
   return shown
 }

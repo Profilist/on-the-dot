@@ -1,7 +1,9 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
+import type { CSSProperties } from 'react'
 import type { Guess } from '../../../types/game'
+import type { RevealState } from '../../../hooks/useReveal'
 import { EASE, T_UI } from '../../../lib/motion'
-import { heatColor, isOnTheDot, ON_THE_DOT, rarityFor, verdictFor } from '../../../lib/score'
+import { heatColor, isOnTheDot, ON_THE_DOT, tierFor } from '../../../lib/score'
 import { useCountUp } from '../../../hooks/useCountUp'
 
 interface BoardProps {
@@ -9,25 +11,31 @@ interface BoardProps {
   /** The guess whose dot is raised (hovered, focused or tapped). */
   activeIndex: number | null
   onActiveChange: (index: number | null) => void
-  /** The guess to call out in a toast, and an id that changes per guess. */
-  toast: { id: number; guess: Guess } | null
+  /** The reveal in progress or just finished, if any. */
+  reveal: RevealState | null
 }
 
 const RANKS = Array.from({ length: 100 }, (_, i) => i + 1)
 const ROW_STARTS = Array.from({ length: 10 }, (_, i) => i * 10 + 1)
 const POP = [0.34, 1.56, 0.64, 1] as const
 
+/** Pale and amber fills need dark numbers; orange and red take white. */
+const isLight = (rank: number) => rank < 58
+
 /**
- * The 100-dot board. Ranks run left to right, top to bottom, so #100 is the
- * last dot. Each guess fills its dot in a warm colour: pale for the famous
- * picks, red once you are on the dot. Misses are not on the board.
+ * The 100-dot board, the centre of the page. Ranks run left to right, top to
+ * bottom, so #100 is the last dot. A guess is revealed by a trail that climbs
+ * the board, warming as it goes, then lands on its dot.
  */
-export function Board({ guesses, activeIndex, onActiveChange, toast }: BoardProps) {
+export function Board({ guesses, activeIndex, onActiveChange, reveal }: BoardProps) {
   const byRank = new Map<number, number>()
   guesses.forEach((g, i) => {
     if (g.isInTop100 && g.rank) byRank.set(g.rank, i)
   })
-  const bullseye = byRank.has(100)
+  const climbing = reveal && !reveal.done ? reveal.pos : 0
+  const latest = guesses.length - 1
+  const landed = (i: number) => !(reveal && reveal.index === i && !reveal.done)
+  const bullseye = byRank.has(100) && landed(byRank.get(100)!)
   const dimOthers = activeIndex !== null
 
   return (
@@ -43,7 +51,9 @@ export function Board({ guesses, activeIndex, onActiveChange, toast }: BoardProp
             <span
               key={start}
               aria-hidden
-              className="flex items-center justify-end font-tech-mono text-[11px] text-mute tabular"
+              className={`flex items-center justify-end font-tech-mono text-[11px] tabular transition-colors duration-200 ${
+                climbing >= start ? 'text-ink' : 'text-mute'
+              }`}
             >
               {start}
             </span>
@@ -55,59 +65,83 @@ export function Board({ guesses, activeIndex, onActiveChange, toast }: BoardProp
             const guessIndex = byRank.get(rank)
             const row = Math.floor((rank - 1) / 10)
             const col = (rank - 1) % 10
+            const show = guessIndex !== undefined && landed(guessIndex)
+            const hop = bullseye && row === 9
             return (
               <div
                 key={rank}
-                className={`relative flex aspect-square items-center justify-center ${bullseye && row === 9 ? 'row-hop' : ''}`}
-                style={{ animationDelay: bullseye && row === 9 ? `${350 + col * 70}ms` : undefined }}
+                className={`relative flex aspect-square items-center justify-center ${hop ? 'row-hop' : ''}`}
+                style={{ animationDelay: hop ? `${80 + col * 70}ms` : undefined }}
               >
-                {guessIndex === undefined ? (
-                  <EmptyDot rank={rank} row={row} col={col} />
-                ) : (
+                {show ? (
                   <GuessDot
-                    guess={guesses[guessIndex]}
-                    index={guessIndex}
+                    guess={guesses[guessIndex!]}
+                    index={guessIndex!}
                     col={col}
+                    latest={guessIndex === latest}
+                    justLanded={reveal?.index === guessIndex && reveal.done}
                     active={activeIndex === guessIndex}
                     dim={dimOthers && activeIndex !== guessIndex}
                     onActiveChange={onActiveChange}
                   />
+                ) : (
+                  <EmptyDot rank={rank} row={row} col={col} trail={rank <= climbing} head={rank === climbing} hit={bullseye} />
                 )}
               </div>
             )
           })}
         </div>
       </div>
-
-      <Toasts toast={toast} />
     </div>
   )
 }
 
-function EmptyDot({ rank, row, col }: { rank: number; row: number; col: number }) {
+function EmptyDot({
+  rank,
+  row,
+  col,
+  trail,
+  head,
+  hit,
+}: {
+  rank: number
+  row: number
+  col: number
+  trail: boolean
+  head: boolean
+  hit: boolean
+}) {
   const delay = (row + col) * 16
 
   if (rank === 100) {
     return (
-      <span
-        aria-hidden
-        className="dot-in flex h-[56%] w-[56%] items-center justify-center rounded-full border-[1.5px] border-dot"
-        style={{ animationDelay: `${delay + 120}ms` }}
-      >
-        <span className="h-[30%] w-[30%] rounded-full bg-dot" />
+      <span aria-hidden className="dot-in relative flex h-[58%] w-[58%]" style={{ animationDelay: `${delay + 120}ms` }}>
+        {!hit && <span className="target-ripple absolute inset-0 rounded-full border-2 border-dot" />}
+        <span
+          className="relative flex h-full w-full items-center justify-center rounded-full border-2 border-dot transition-colors duration-150"
+          style={{ background: head ? 'var(--color-dot)' : undefined }}
+        >
+          <span className={`h-[30%] w-[30%] rounded-full ${head ? 'bg-paper' : 'bg-dot'}`} />
+        </span>
       </span>
     )
   }
 
+  const size = head ? 'h-[34%] w-[34%]' : trail ? 'h-[20%] w-[20%]' : 'h-[7px] w-[7px] sm:h-[8px] sm:w-[8px]'
   return (
-    <span
-      aria-hidden
-      className="dot-in block h-[5px] w-[5px] rounded-full sm:h-[6px] sm:w-[6px]"
-      style={{
-        animationDelay: `${delay}ms`,
-        background: rank >= ON_THE_DOT ? 'color-mix(in oklab, var(--color-dot) 40%, white)' : 'var(--color-faint)',
-      }}
-    />
+    <span aria-hidden className="dot-in flex h-full w-full items-center justify-center" style={{ animationDelay: `${delay}ms` }}>
+      <span
+        className={`block rounded-full transition-[width,height,box-shadow] duration-300 ease-dot ${size}`}
+        style={{
+          background: trail
+            ? heatColor(rank)
+            : rank >= ON_THE_DOT
+              ? 'color-mix(in oklab, var(--color-dot) 42%, white)'
+              : 'var(--color-faint)',
+          boxShadow: head ? '0 0 0 2px var(--color-paper), 0 0 0 3.5px var(--color-ink)' : undefined,
+        }}
+      />
+    </span>
   )
 }
 
@@ -115,18 +149,46 @@ interface GuessDotProps {
   guess: Guess
   index: number
   col: number
+  latest: boolean
+  justLanded: boolean
   active: boolean
   dim: boolean
   onActiveChange: (index: number | null) => void
 }
 
-function GuessDot({ guess, index, col, active, dim, onActiveChange }: GuessDotProps) {
+function GuessDot({ guess, index, col, latest, justLanded, active, dim, onActiveChange }: GuessDotProps) {
   const reduce = useReducedMotion()
   const rank = guess.rank!
+  const color = heatColor(rank)
   const onDot = isOnTheDot(rank)
+  const tier = tierFor(guess)
+
+  // Previous guesses sit plainly; the latest wears an ink ring.
+  const rings = [onDot ? '0 0 0 2.5px var(--color-paper), 0 0 0 4.5px var(--color-dot)' : '']
+  if (latest) rings.push(onDot ? '0 0 0 6.5px var(--color-paper), 0 0 0 8px var(--color-ink)' : '0 0 0 2.5px var(--color-paper), 0 0 0 4px var(--color-ink)')
+
+  // Bigger moments get bigger bursts.
+  const bursts = tier === 'bullseye' ? 3 : tier === 'near' ? 2 : tier === 'hot' ? 1 : tier === 'warm' ? 1 : 0
 
   return (
     <>
+      {justLanded && !reduce && (
+        <span key={`land-${index}`} aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          {Array.from({ length: bursts }, (_, i) => (
+            <span
+              key={i}
+              className="land-burst absolute h-[64%] w-[64%] rounded-full border-2"
+              style={{ borderColor: color, animationDelay: `${i * 140}ms`, '--burst': `${2.2 + i * 0.7}` } as CSSProperties}
+            />
+          ))}
+          <span
+            className="float-up absolute bottom-[78%] left-1/2 z-20 whitespace-nowrap font-tech-mono text-base font-bold tabular sm:text-lg"
+            style={{ color: onDot ? 'var(--color-dot)' : 'var(--color-ink)', animationDelay: '120ms' }}
+          >
+            +{rank}
+          </span>
+        </span>
+      )}
       <motion.button
         type="button"
         aria-label={`Guess ${index + 1}: ${guess.originalTitle}, rank ${rank}`}
@@ -134,67 +196,18 @@ function GuessDot({ guess, index, col, active, dim, onActiveChange }: GuessDotPr
         onClick={() => onActiveChange(active ? null : index)}
         onFocus={() => onActiveChange(index)}
         onBlur={() => onActiveChange(null)}
-        className="relative h-[60%] w-[60%] cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
-        style={{
-          background: heatColor(rank),
-          boxShadow: onDot ? '0 0 0 2.5px var(--color-paper), 0 0 0 4px var(--color-dot)' : undefined,
-        }}
-        initial={reduce ? { opacity: 0 } : { scale: 0 }}
-        animate={{ scale: active ? 1.12 : 1, opacity: dim ? 0.35 : 1 }}
-        transition={{ scale: { duration: 0.4, ease: POP }, opacity: { duration: T_UI, ease: EASE } }}
-      />
+        className={`relative flex h-[64%] w-[64%] cursor-pointer items-center justify-center rounded-full font-tech-mono text-[10px] leading-none tabular outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 sm:text-xs ${
+          isLight(rank) ? 'text-ink' : 'text-white'
+        }`}
+        style={{ background: color, boxShadow: rings.filter(Boolean).join(', ') || undefined }}
+        initial={reduce ? { opacity: 0 } : { scale: 0.2, opacity: 0 }}
+        animate={{ scale: active ? 1.14 : 1, opacity: dim ? 0.35 : 1 }}
+        transition={{ scale: { duration: 0.45, ease: POP }, opacity: { duration: T_UI, ease: EASE } }}
+      >
+        {index + 1}
+      </motion.button>
       <Raise active={active} col={col} guess={guess} />
     </>
-  )
-}
-
-/**
- * Message bubbles over the top of the board, like a daily word game's:
- * the verdict first, then a second one if the pick was a rare find.
- */
-function Toasts({ toast }: { toast: BoardProps['toast'] }) {
-  return (
-    <div aria-live="polite" className="pointer-events-none absolute inset-x-0 top-1 z-20 flex flex-col items-center gap-1.5">
-      <AnimatePresence>
-        {toast && <ToastStack key={toast.id} guess={toast.guess} />}
-      </AnimatePresence>
-    </div>
-  )
-}
-
-function ToastStack({ guess }: { guess: Guess }) {
-  const v = verdictFor(guess)
-  const rarity = rarityFor(guess.guessCount)
-  const hit = guess.isInTop100 && guess.rank
-  const showRarity = hit && rarity.level >= 2
-
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 0.3 } }}
-      className="absolute top-0 flex flex-col items-center gap-1.5"
-    >
-      <motion.span
-        initial={{ opacity: 0, y: -6, scale: 0.92 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.3, ease: POP, delay: 0.25 }}
-        className="inline-flex items-baseline gap-2 whitespace-nowrap rounded-md bg-ink px-4 py-2.5 text-[15px] font-bold text-white shadow-[0_4px_14px_rgb(0_0_0/0.18)]"
-      >
-        {v.label}
-        {hit && <span className="font-tech-mono text-sm font-normal text-white/70 tabular">+{guess.rank}</span>}
-      </motion.span>
-      {showRarity && (
-        <motion.span
-          initial={{ opacity: 0, y: -6, scale: 0.92 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.3, ease: POP, delay: 0.55 }}
-          className="whitespace-nowrap rounded-md bg-ink px-3 py-1.5 text-[13px] font-semibold text-white shadow-[0_4px_14px_rgb(0_0_0/0.18)]"
-        >
-          {rarity.label}
-        </motion.span>
-      )}
-    </motion.div>
   )
 }
 
@@ -208,7 +221,7 @@ function Raise({ active, col, guess }: { active: boolean; col: number; guess: Gu
     <span
       role="tooltip"
       data-on={active}
-      className="raise pointer-events-none absolute bottom-[calc(100%+2px)] left-1/2 z-10 flex max-w-[15rem] flex-col items-start gap-0.5 rounded-md bg-ink px-3 py-2 text-left text-[13px] leading-5 text-white/70"
+      className="raise pointer-events-none absolute bottom-[calc(100%+4px)] left-1/2 z-30 flex max-w-[15rem] flex-col items-start gap-0.5 rounded-md bg-ink px-3 py-2 text-left text-[13px] leading-5 text-white/70"
       style={{ ['--dx' as string]: `${dx}px` }}
     >
       <span className="flex w-full items-baseline gap-2 whitespace-nowrap">
