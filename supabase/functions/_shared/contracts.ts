@@ -175,7 +175,7 @@ export interface HintResponse {
   session: SessionState
 }
 
-/** POST /functions/v1/reveal: the full list and crowd stats. Finished sessions only. */
+/** POST /functions/v1/reveal: your hits with crowd shares, and crowd stats. Finished sessions only. */
 export interface RevealRequest {
   anonId: string
   sessionId: string
@@ -188,6 +188,7 @@ export interface RevealItem {
   crowdPercent: number
 }
 export interface RevealResponse {
+  /** Only the items this player hit. Unfound answers are never sent: others are still playing. */
   items: RevealItem[]
   crowd: {
     /** Finished players today in your variant. */
