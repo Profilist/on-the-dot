@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import type { Guess } from '../../../types/game'
 import { EASE, T_UI } from '../../../lib/motion'
-import { heatColor, isOnTheDot, MAX_GUESSES, MAX_SCORE } from '../../../lib/score'
+import { heatColor, MAX_GUESSES, MAX_SCORE } from '../../../lib/score'
+import { useTicker } from '../../../hooks/useCountUp'
 
 interface GuessSlotsProps {
   guesses: Guess[]
@@ -19,6 +20,9 @@ const RULES = ['aim for #100', 'it lands at its rank', 'the ranks add up', '#90+
 
 export function GuessSlots({ guesses, score, activeIndex, onActiveChange }: GuessSlotsProps) {
   const dimOthers = activeIndex !== null
+  const shown = useTicker(score)
+  const last = guesses[guesses.length - 1]
+  const gained = last?.isInTop100 && last.rank ? last.rank : 0
 
   return (
     <div className="w-full" onPointerLeave={() => onActiveChange(null)}>
@@ -52,9 +56,8 @@ export function GuessSlots({ guesses, score, activeIndex, onActiveChange }: Gues
                 </AnimatePresence>
               </span>
               <span
-                className={`font-tech-mono text-base tabular sm:text-lg ${
-                  !guess ? '' : !guess.isInTop100 ? 'text-mute' : isOnTheDot(guess.rank) ? 'text-dot' : 'text-ink'
-                }`}
+                className={`font-tech-mono text-base tabular sm:text-lg ${guess && !guess.isInTop100 ? 'text-mute' : ''}`}
+                style={{ color: guess?.isInTop100 && guess.rank ? heatColor(guess.rank) : undefined }}
               >
                 {guess ? (guess.isInTop100 ? `#${guess.rank}` : 'off') : null}
               </span>
@@ -65,16 +68,22 @@ export function GuessSlots({ guesses, score, activeIndex, onActiveChange }: Gues
 
       <div className="flex items-baseline justify-between pt-3">
         <span className="text-sm text-mute sm:text-base">score</span>
-        <span className="font-tech-mono text-base tabular sm:text-lg">
-          <motion.span
-            key={score}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: EASE }}
-            className="inline-block"
-          >
-            {score}
-          </motion.span>
+        <span className="relative font-tech-mono text-lg tabular sm:text-xl">
+          <AnimatePresence>
+            {gained > 0 && (
+              <motion.span
+                key={guesses.length}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: [0, 1, 1, 0], y: [6, 0, -4, -14] }}
+                transition={{ duration: 1.4, times: [0, 0.2, 0.7, 1], delay: 0.35 }}
+                className="pointer-events-none absolute right-[calc(100%+0.75rem)] top-0.5 text-sm"
+                style={{ color: heatColor(gained) }}
+              >
+                +{gained}
+              </motion.span>
+            )}
+          </AnimatePresence>
+          {shown}
           <span className="text-mute"> / {MAX_SCORE}</span>
         </span>
       </div>
