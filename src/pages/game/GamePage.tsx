@@ -88,7 +88,7 @@ export function GamePage({ onPlayClassic }: { onPlayClassic: () => void }) {
   return (
     <div className="relative flex min-h-dvh w-full flex-col">
       {!isResults && <DottedBackground fade />}
-      <Header onHelp={() => setHelpOpen(true)} wide={isResults} />
+      <Header onOpenDaily={openPuzzle} onHelp={() => setHelpOpen(true)} wide={isResults} />
 
       <main className={`relative z-10 flex w-full flex-1 flex-col pb-5 ${isResults ? 'pt-4 sm:pt-5' : 'pt-5 sm:pt-7'}`}>
         <AnimatePresence mode="wait">

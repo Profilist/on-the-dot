@@ -36,7 +36,7 @@ const RESULT_ACTION = 'inline-flex min-h-10 items-center gap-1.5 text-[13px] fon
 export function Finished({ session, reveal, revealError, onRetryReveal, offsetMs, shareText, celebrate = false, onNextPuzzle, onPlayClassic }: FinishedProps) {
   const { category, guesses, score, puzzle } = session
   const title = categoryTitle(category.displayName)
-  const word = scoreTitle(score, guesses)
+  const word = scoreTitle(score)
 
   // Your four notes, then the day's chord, once, as the results come in.
   useEffect(() => {
@@ -98,14 +98,14 @@ export function Finished({ session, reveal, revealError, onRetryReveal, offsetMs
             <p className="sr-only">{score} of {MAX_SCORE}</p>
             <p className="flex flex-wrap items-baseline gap-x-2 sm:mt-2">
               <span className="text-sm font-semibold sm:text-lg">{word}</span>
-              {!session.hintUsed && <span className="font-tech-mono text-xs text-mute sm:text-sm">No peek</span>}
+              {!session.hintUsed && <span className="font-tech-mono text-xs text-mute sm:text-sm">No hint</span>}
             </p>
           </div>
           <Placing reveal={reveal} />
           <div className="mt-1 flex flex-wrap gap-x-4 sm:mt-2">
             <ShareButton text={shareText} />
             <SaveButton card={card} />
-            <button type="button" className={RESULT_ACTION} onClick={onPlayClassic}>Play Classic</button>
+            <button type="button" className={RESULT_ACTION} onClick={onPlayClassic}>Play Unlimited</button>
           </div>
         </div>
       </section>

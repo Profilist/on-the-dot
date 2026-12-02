@@ -138,9 +138,9 @@ export async function renderDotCard(opts: DotCardOptions): Promise<Blob> {
   if (opts.hintUsed) {
     ctx.fillText(opts.title, W / 2, 1150)
   } else {
-    // "No peek", small and tracked, after the word.
+    // "No hint", small and tracked, after the word.
     ctx.font = `600 20px ${SANS}`
-    const tag = 'NO PEEK'
+    const tag = 'No hint'
     const tagW = ctx.measureText(tag).width + tag.length * 2
     const start = W / 2 - (titleW + 22 + tagW) / 2
     ctx.textAlign = 'left'

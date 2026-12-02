@@ -50,7 +50,7 @@ export function buildShareText(opts: {
 
   return [
     `On the ${dotName(opts.puzzleNo)} · ${categoryTitle(opts.category)}`,
-    `${opts.score}/${MAX_SCORE} · ${scoreTitle(opts.score, opts.guesses)}${opts.hintUsed ? ` ${PEEK_MARK}` : ''}`,
+    `${opts.score}/${MAX_SCORE} · ${scoreTitle(opts.score)}${opts.hintUsed ? ` ${PEEK_MARK}` : ''}`,
     '',
     row(81),
     row(91),
