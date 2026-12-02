@@ -66,7 +66,7 @@ files your track owns.** If you need a change elsewhere, note it in your
 summary instead.
 
 ### A. Database and import
-Owns: `supabase/config.toml`, `supabase/migrations/` (new files after the Step 0
+Owns: `supabase/config.jsonc`, `supabase/migrations/` (new files after the Step 0
 one), `supabase/seed.sql`, `scripts/import/`.
 
 - Set up the Supabase project files (`npx supabase init` if needed) and check that the Step 0 migration applies cleanly on a local Postgres (Docker is available). Fix bugs in it if you find any, and report them.

@@ -1,0 +1,907 @@
+{
+  "category": {
+    "slug": "test-countries",
+    "displayName": "test: countries by (fake) population",
+    "family": "geography",
+    "metricLabel": "people",
+    "metricFormat": "compact",
+    "difficulty": 1,
+    "sourceNote": "Local seed. Real country names, made-up numbers."
+  },
+  "asOf": "2026-11-30T23:00:00Z",
+  "sources": [
+    "https://example.com/seed/test-countries"
+  ],
+  "items": [
+    {
+      "rank": 1,
+      "title": "United States",
+      "metricValue": 1400000000,
+      "aliases": [
+        "USA",
+        "US",
+        "United States of America",
+        "America"
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "China",
+      "metricValue": 1337000000,
+      "aliases": []
+    },
+    {
+      "rank": 3,
+      "title": "India",
+      "metricValue": 1276840000,
+      "aliases": []
+    },
+    {
+      "rank": 4,
+      "title": "Indonesia",
+      "metricValue": 1219380000,
+      "aliases": []
+    },
+    {
+      "rank": 5,
+      "title": "Pakistan",
+      "metricValue": 1164510000,
+      "aliases": []
+    },
+    {
+      "rank": 6,
+      "title": "Nigeria",
+      "metricValue": 1112100000,
+      "aliases": []
+    },
+    {
+      "rank": 7,
+      "title": "Brazil",
+      "metricValue": 1062060000,
+      "aliases": []
+    },
+    {
+      "rank": 8,
+      "title": "Bangladesh",
+      "metricValue": 1014270000,
+      "aliases": []
+    },
+    {
+      "rank": 9,
+      "title": "Russia",
+      "metricValue": 968620000,
+      "aliases": [
+        "Russian Federation"
+      ]
+    },
+    {
+      "rank": 10,
+      "title": "Mexico",
+      "metricValue": 925040000,
+      "aliases": []
+    },
+    {
+      "rank": 11,
+      "title": "Ethiopia",
+      "metricValue": 883410000,
+      "aliases": []
+    },
+    {
+      "rank": 12,
+      "title": "Japan",
+      "metricValue": 843660000,
+      "aliases": []
+    },
+    {
+      "rank": 13,
+      "title": "Philippines",
+      "metricValue": 805690000,
+      "aliases": []
+    },
+    {
+      "rank": 14,
+      "title": "Egypt",
+      "metricValue": 769430000,
+      "aliases": []
+    },
+    {
+      "rank": 15,
+      "title": "Democratic Republic of the Congo",
+      "metricValue": 734810000,
+      "aliases": [
+        "DR Congo",
+        "DRC",
+        "Congo-Kinshasa"
+      ]
+    },
+    {
+      "rank": 16,
+      "title": "Vietnam",
+      "metricValue": 701740000,
+      "aliases": [
+        "Viet Nam"
+      ]
+    },
+    {
+      "rank": 17,
+      "title": "Iran",
+      "metricValue": 670170000,
+      "aliases": []
+    },
+    {
+      "rank": 18,
+      "title": "Turkey",
+      "metricValue": 640010000,
+      "aliases": [
+        "Türkiye"
+      ]
+    },
+    {
+      "rank": 19,
+      "title": "Germany",
+      "metricValue": 611210000,
+      "aliases": []
+    },
+    {
+      "rank": 20,
+      "title": "Thailand",
+      "metricValue": 583700000,
+      "aliases": []
+    },
+    {
+      "rank": 21,
+      "title": "United Kingdom",
+      "metricValue": 557440000,
+      "aliases": [
+        "UK",
+        "Great Britain",
+        "Britain"
+      ]
+    },
+    {
+      "rank": 22,
+      "title": "Tanzania",
+      "metricValue": 532350000,
+      "aliases": []
+    },
+    {
+      "rank": 23,
+      "title": "France",
+      "metricValue": 508400000,
+      "aliases": []
+    },
+    {
+      "rank": 24,
+      "title": "South Africa",
+      "metricValue": 485520000,
+      "aliases": []
+    },
+    {
+      "rank": 25,
+      "title": "Italy",
+      "metricValue": 463670000,
+      "aliases": []
+    },
+    {
+      "rank": 26,
+      "title": "Kenya",
+      "metricValue": 442800000,
+      "aliases": []
+    },
+    {
+      "rank": 27,
+      "title": "Myanmar",
+      "metricValue": 422880000,
+      "aliases": [
+        "Burma"
+      ]
+    },
+    {
+      "rank": 28,
+      "title": "Colombia",
+      "metricValue": 403850000,
+      "aliases": []
+    },
+    {
+      "rank": 29,
+      "title": "South Korea",
+      "metricValue": 385680000,
+      "aliases": [
+        "Korea",
+        "Republic of Korea"
+      ]
+    },
+    {
+      "rank": 30,
+      "title": "Sudan",
+      "metricValue": 368320000,
+      "aliases": []
+    },
+    {
+      "rank": 31,
+      "title": "Uganda",
+      "metricValue": 351750000,
+      "aliases": []
+    },
+    {
+      "rank": 32,
+      "title": "Spain",
+      "metricValue": 335920000,
+      "aliases": []
+    },
+    {
+      "rank": 33,
+      "title": "Algeria",
+      "metricValue": 320800000,
+      "aliases": []
+    },
+    {
+      "rank": 34,
+      "title": "Iraq",
+      "metricValue": 306370000,
+      "aliases": []
+    },
+    {
+      "rank": 35,
+      "title": "Argentina",
+      "metricValue": 292580000,
+      "aliases": []
+    },
+    {
+      "rank": 36,
+      "title": "Afghanistan",
+      "metricValue": 279410000,
+      "aliases": []
+    },
+    {
+      "rank": 37,
+      "title": "Yemen",
+      "metricValue": 266840000,
+      "aliases": []
+    },
+    {
+      "rank": 38,
+      "title": "Canada",
+      "metricValue": 254830000,
+      "aliases": []
+    },
+    {
+      "rank": 39,
+      "title": "Poland",
+      "metricValue": 243360000,
+      "aliases": []
+    },
+    {
+      "rank": 40,
+      "title": "Morocco",
+      "metricValue": 232410000,
+      "aliases": []
+    },
+    {
+      "rank": 41,
+      "title": "Angola",
+      "metricValue": 221950000,
+      "aliases": []
+    },
+    {
+      "rank": 42,
+      "title": "Ukraine",
+      "metricValue": 211970000,
+      "aliases": []
+    },
+    {
+      "rank": 43,
+      "title": "Uzbekistan",
+      "metricValue": 202430000,
+      "aliases": []
+    },
+    {
+      "rank": 44,
+      "title": "Malaysia",
+      "metricValue": 193320000,
+      "aliases": []
+    },
+    {
+      "rank": 45,
+      "title": "Mozambique",
+      "metricValue": 184620000,
+      "aliases": []
+    },
+    {
+      "rank": 46,
+      "title": "Ghana",
+      "metricValue": 176310000,
+      "aliases": []
+    },
+    {
+      "rank": 47,
+      "title": "Peru",
+      "metricValue": 168380000,
+      "aliases": []
+    },
+    {
+      "rank": 48,
+      "title": "Saudi Arabia",
+      "metricValue": 160800000,
+      "aliases": []
+    },
+    {
+      "rank": 49,
+      "title": "Madagascar",
+      "metricValue": 153560000,
+      "aliases": []
+    },
+    {
+      "rank": 50,
+      "title": "Côte d'Ivoire",
+      "metricValue": 146650000,
+      "aliases": [
+        "Ivory Coast"
+      ]
+    },
+    {
+      "rank": 50,
+      "title": "Nepal",
+      "metricValue": 146650000,
+      "aliases": []
+    },
+    {
+      "rank": 52,
+      "title": "Cameroon",
+      "metricValue": 133750000,
+      "aliases": []
+    },
+    {
+      "rank": 53,
+      "title": "Venezuela",
+      "metricValue": 127730000,
+      "aliases": []
+    },
+    {
+      "rank": 54,
+      "title": "Niger",
+      "metricValue": 121990000,
+      "aliases": []
+    },
+    {
+      "rank": 55,
+      "title": "Australia",
+      "metricValue": 116500000,
+      "aliases": []
+    },
+    {
+      "rank": 56,
+      "title": "North Korea",
+      "metricValue": 111250000,
+      "aliases": [
+        "DPRK"
+      ]
+    },
+    {
+      "rank": 57,
+      "title": "Syria",
+      "metricValue": 106250000,
+      "aliases": []
+    },
+    {
+      "rank": 58,
+      "title": "Mali",
+      "metricValue": 101470000,
+      "aliases": []
+    },
+    {
+      "rank": 59,
+      "title": "Burkina Faso",
+      "metricValue": 96900000,
+      "aliases": []
+    },
+    {
+      "rank": 60,
+      "title": "Taiwan",
+      "metricValue": 92540000,
+      "aliases": []
+    },
+    {
+      "rank": 61,
+      "title": "Sri Lanka",
+      "metricValue": 88380000,
+      "aliases": []
+    },
+    {
+      "rank": 62,
+      "title": "Malawi",
+      "metricValue": 84400000,
+      "aliases": []
+    },
+    {
+      "rank": 63,
+      "title": "Zambia",
+      "metricValue": 80600000,
+      "aliases": []
+    },
+    {
+      "rank": 64,
+      "title": "Kazakhstan",
+      "metricValue": 76970000,
+      "aliases": []
+    },
+    {
+      "rank": 65,
+      "title": "Chile",
+      "metricValue": 73510000,
+      "aliases": []
+    },
+    {
+      "rank": 66,
+      "title": "Romania",
+      "metricValue": 70200000,
+      "aliases": []
+    },
+    {
+      "rank": 67,
+      "title": "Chad",
+      "metricValue": 67040000,
+      "aliases": []
+    },
+    {
+      "rank": 68,
+      "title": "Somalia",
+      "metricValue": 64030000,
+      "aliases": []
+    },
+    {
+      "rank": 69,
+      "title": "Senegal",
+      "metricValue": 61140000,
+      "aliases": []
+    },
+    {
+      "rank": 70,
+      "title": "Guatemala",
+      "metricValue": 58390000,
+      "aliases": []
+    },
+    {
+      "rank": 71,
+      "title": "Netherlands",
+      "metricValue": 55770000,
+      "aliases": [
+        "Holland"
+      ]
+    },
+    {
+      "rank": 72,
+      "title": "Ecuador",
+      "metricValue": 53260000,
+      "aliases": []
+    },
+    {
+      "rank": 73,
+      "title": "Cambodia",
+      "metricValue": 50860000,
+      "aliases": []
+    },
+    {
+      "rank": 74,
+      "title": "Zimbabwe",
+      "metricValue": 48570000,
+      "aliases": []
+    },
+    {
+      "rank": 75,
+      "title": "Guinea",
+      "metricValue": 46380000,
+      "aliases": []
+    },
+    {
+      "rank": 76,
+      "title": "Benin",
+      "metricValue": 44300000,
+      "aliases": []
+    },
+    {
+      "rank": 77,
+      "title": "Rwanda",
+      "metricValue": 42300000,
+      "aliases": []
+    },
+    {
+      "rank": 78,
+      "title": "Burundi",
+      "metricValue": 40400000,
+      "aliases": []
+    },
+    {
+      "rank": 79,
+      "title": "Bolivia",
+      "metricValue": 38580000,
+      "aliases": []
+    },
+    {
+      "rank": 80,
+      "title": "Tunisia",
+      "metricValue": 36850000,
+      "aliases": []
+    },
+    {
+      "rank": 81,
+      "title": "Haiti",
+      "metricValue": 35190000,
+      "aliases": []
+    },
+    {
+      "rank": 82,
+      "title": "Belgium",
+      "metricValue": 33600000,
+      "aliases": []
+    },
+    {
+      "rank": 83,
+      "title": "Jordan",
+      "metricValue": 32090000,
+      "aliases": []
+    },
+    {
+      "rank": 84,
+      "title": "Dominican Republic",
+      "metricValue": 30650000,
+      "aliases": []
+    },
+    {
+      "rank": 85,
+      "title": "Cuba",
+      "metricValue": 29270000,
+      "aliases": []
+    },
+    {
+      "rank": 86,
+      "title": "South Sudan",
+      "metricValue": 27950000,
+      "aliases": []
+    },
+    {
+      "rank": 87,
+      "title": "Sweden",
+      "metricValue": 26690000,
+      "aliases": []
+    },
+    {
+      "rank": 88,
+      "title": "Honduras",
+      "metricValue": 25490000,
+      "aliases": []
+    },
+    {
+      "rank": 89,
+      "title": "Czech Republic",
+      "metricValue": 24350000,
+      "aliases": [
+        "Czechia"
+      ]
+    },
+    {
+      "rank": 90,
+      "title": "Azerbaijan",
+      "metricValue": 23250000,
+      "aliases": []
+    },
+    {
+      "rank": 91,
+      "title": "Greece",
+      "metricValue": 22200000,
+      "aliases": []
+    },
+    {
+      "rank": 92,
+      "title": "Papua New Guinea",
+      "metricValue": 21200000,
+      "aliases": []
+    },
+    {
+      "rank": 93,
+      "title": "Portugal",
+      "metricValue": 20250000,
+      "aliases": []
+    },
+    {
+      "rank": 94,
+      "title": "Hungary",
+      "metricValue": 19340000,
+      "aliases": []
+    },
+    {
+      "rank": 95,
+      "title": "Tajikistan",
+      "metricValue": 18470000,
+      "aliases": []
+    },
+    {
+      "rank": 96,
+      "title": "United Arab Emirates",
+      "metricValue": 17640000,
+      "aliases": [
+        "UAE"
+      ]
+    },
+    {
+      "rank": 97,
+      "title": "Israel",
+      "metricValue": 16840000,
+      "aliases": []
+    },
+    {
+      "rank": 98,
+      "title": "Austria",
+      "metricValue": 16090000,
+      "aliases": []
+    },
+    {
+      "rank": 99,
+      "title": "Switzerland",
+      "metricValue": 15360000,
+      "aliases": []
+    },
+    {
+      "rank": 100,
+      "title": "Ireland",
+      "metricValue": 15320000,
+      "aliases": []
+    }
+  ],
+  "candidates": [
+    {
+      "name": "Serbia",
+      "metricValue": 14010000
+    },
+    {
+      "name": "Paraguay",
+      "metricValue": 13380000
+    },
+    {
+      "name": "Libya",
+      "metricValue": 12780000
+    },
+    {
+      "name": "Lebanon",
+      "metricValue": 12200000
+    },
+    {
+      "name": "Kyrgyzstan",
+      "metricValue": 11650000
+    },
+    {
+      "name": "El Salvador",
+      "metricValue": 11130000
+    },
+    {
+      "name": "Nicaragua",
+      "metricValue": 10630000
+    },
+    {
+      "name": "Turkmenistan",
+      "metricValue": 10150000
+    },
+    {
+      "name": "Denmark",
+      "metricValue": 9690000
+    },
+    {
+      "name": "Singapore",
+      "metricValue": 9260000
+    },
+    {
+      "name": "Finland",
+      "metricValue": 8840000
+    },
+    {
+      "name": "Republic of the Congo",
+      "metricValue": 8440000
+    },
+    {
+      "name": "Norway",
+      "metricValue": 8060000
+    },
+    {
+      "name": "Slovakia",
+      "metricValue": 7700000
+    },
+    {
+      "name": "Costa Rica",
+      "metricValue": 7350000
+    },
+    {
+      "name": "New Zealand",
+      "metricValue": 7020000
+    },
+    {
+      "name": "Oman",
+      "metricValue": 6710000
+    },
+    {
+      "name": "Liberia",
+      "metricValue": 6410000
+    },
+    {
+      "name": "Kuwait",
+      "metricValue": 6120000
+    },
+    {
+      "name": "Panama",
+      "metricValue": 5840000
+    },
+    {
+      "name": "Mauritania",
+      "metricValue": 5580000
+    },
+    {
+      "name": "Croatia",
+      "metricValue": 5330000
+    },
+    {
+      "name": "Georgia",
+      "metricValue": 5090000
+    },
+    {
+      "name": "Eritrea",
+      "metricValue": 4860000
+    },
+    {
+      "name": "Uruguay",
+      "metricValue": 4640000
+    },
+    {
+      "name": "Mongolia",
+      "metricValue": 4430000
+    },
+    {
+      "name": "Bosnia & Herzegovina",
+      "metricValue": 4230000
+    },
+    {
+      "name": "Puerto Rico",
+      "metricValue": 4040000
+    },
+    {
+      "name": "Armenia",
+      "metricValue": 3860000
+    },
+    {
+      "name": "Albania",
+      "metricValue": 3690000
+    },
+    {
+      "name": "Lithuania",
+      "metricValue": 3520000
+    },
+    {
+      "name": "Qatar",
+      "metricValue": 3360000
+    },
+    {
+      "name": "Jamaica",
+      "metricValue": 3210000
+    },
+    {
+      "name": "Moldova",
+      "metricValue": 3070000
+    },
+    {
+      "name": "Namibia",
+      "metricValue": 2930000
+    },
+    {
+      "name": "Gambia",
+      "metricValue": 2800000
+    },
+    {
+      "name": "Botswana",
+      "metricValue": 2670000
+    },
+    {
+      "name": "Gabon",
+      "metricValue": 2550000
+    },
+    {
+      "name": "Lesotho",
+      "metricValue": 2440000
+    },
+    {
+      "name": "Slovenia",
+      "metricValue": 2330000
+    },
+    {
+      "name": "Latvia",
+      "metricValue": 2220000
+    },
+    {
+      "name": "Guinea-Bissau",
+      "metricValue": 2120000
+    },
+    {
+      "name": "Bahrain",
+      "metricValue": 2030000
+    },
+    {
+      "name": "Equatorial Guinea",
+      "metricValue": 1930000
+    },
+    {
+      "name": "Trinidad and Tobago",
+      "metricValue": 1850000
+    },
+    {
+      "name": "Estonia",
+      "metricValue": 1760000
+    },
+    {
+      "name": "Mauritius",
+      "metricValue": 1690000
+    },
+    {
+      "name": "Cyprus",
+      "metricValue": 1610000
+    },
+    {
+      "name": "Eswatini",
+      "metricValue": 1540000
+    },
+    {
+      "name": "Djibouti",
+      "metricValue": 1470000
+    },
+    {
+      "name": "Fiji",
+      "metricValue": 1400000
+    },
+    {
+      "name": "Iceland",
+      "metricValue": 1340000
+    },
+    {
+      "name": "Laos",
+      "metricValue": 1280000
+    },
+    {
+      "name": "São Tomé and Príncipe",
+      "metricValue": 1220000
+    },
+    {
+      "name": "Luxembourg",
+      "metricValue": 1170000
+    },
+    {
+      "name": "Sierra Leone",
+      "metricValue": 1110000
+    },
+    {
+      "name": "Belarus",
+      "metricValue": 1060000
+    },
+    {
+      "name": "Togo",
+      "metricValue": 1020000
+    }
+  ],
+  "review": {
+    "nearTies": [
+      {
+        "ranks": [
+          99,
+          100
+        ],
+        "gapPercent": 0.26
+      }
+    ],
+    "fuzzyCollisions": [
+      [
+        "Iran",
+        "Iraq"
+      ],
+      [
+        "Ireland",
+        "Iceland"
+      ]
+    ],
+    "approvedBy": "seed"
+  }
+}

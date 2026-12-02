@@ -1,0 +1,859 @@
+{
+  "category": {
+    "slug": "test-colours",
+    "displayName": "test: CSS colour names by (fake) popularity",
+    "family": "design",
+    "metricLabel": null,
+    "metricFormat": "none",
+    "difficulty": 2,
+    "sourceNote": "Local seed. CSS named colours, made-up order."
+  },
+  "asOf": "2026-11-30T23:00:00Z",
+  "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/named-color"
+  ],
+  "items": [
+    {
+      "rank": 1,
+      "title": "Red",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 2,
+      "title": "Blue",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 3,
+      "title": "Green",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 4,
+      "title": "Black",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 5,
+      "title": "White",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 6,
+      "title": "Yellow",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 7,
+      "title": "Purple",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 8,
+      "title": "Orange",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 9,
+      "title": "Pink",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 10,
+      "title": "Gray",
+      "metricValue": null,
+      "aliases": [
+        "Grey"
+      ]
+    },
+    {
+      "rank": 11,
+      "title": "Brown",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 12,
+      "title": "Navy",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 13,
+      "title": "Teal",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 14,
+      "title": "Gold",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 15,
+      "title": "Silver",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 16,
+      "title": "Maroon",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 17,
+      "title": "Olive",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 18,
+      "title": "Lime",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 19,
+      "title": "Aqua",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 20,
+      "title": "Cyan",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 21,
+      "title": "Magenta",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 22,
+      "title": "Fuchsia",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 23,
+      "title": "Violet",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 24,
+      "title": "Indigo",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 25,
+      "title": "Turquoise",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 26,
+      "title": "Coral",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 27,
+      "title": "Salmon",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 28,
+      "title": "Beige",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 29,
+      "title": "Ivory",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 30,
+      "title": "Khaki",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 31,
+      "title": "Lavender",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 32,
+      "title": "Crimson",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 33,
+      "title": "Tan",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 34,
+      "title": "Chocolate",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 35,
+      "title": "Tomato",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 36,
+      "title": "Orchid",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 37,
+      "title": "Plum",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 38,
+      "title": "Sky Blue",
+      "metricValue": null,
+      "aliases": [
+        "Skyblue"
+      ]
+    },
+    {
+      "rank": 39,
+      "title": "Royal Blue",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 40,
+      "title": "Hot Pink",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 41,
+      "title": "Forest Green",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 42,
+      "title": "Sea Green",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 43,
+      "title": "Sienna",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 44,
+      "title": "Peru",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 45,
+      "title": "Wheat",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 46,
+      "title": "Linen",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 47,
+      "title": "Snow",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 48,
+      "title": "Azure",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 49,
+      "title": "Mint Cream",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 50,
+      "title": "Honeydew",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 51,
+      "title": "Chartreuse",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 52,
+      "title": "Lawn Green",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 53,
+      "title": "Spring Green",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 54,
+      "title": "Steel Blue",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 55,
+      "title": "Slate Gray",
+      "metricValue": null,
+      "aliases": [
+        "Slate Grey"
+      ]
+    },
+    {
+      "rank": 56,
+      "title": "Dark Gray",
+      "metricValue": null,
+      "aliases": [
+        "Dark Grey"
+      ]
+    },
+    {
+      "rank": 57,
+      "title": "Light Gray",
+      "metricValue": null,
+      "aliases": [
+        "Light Grey"
+      ]
+    },
+    {
+      "rank": 58,
+      "title": "Dim Gray",
+      "metricValue": null,
+      "aliases": [
+        "Dim Grey"
+      ]
+    },
+    {
+      "rank": 59,
+      "title": "Dark Blue",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 60,
+      "title": "Light Blue",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 61,
+      "title": "Dark Green",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 62,
+      "title": "Light Green",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 63,
+      "title": "Dark Red",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 64,
+      "title": "Firebrick",
+      "metricValue": null,
+      "aliases": [
+        "Fire Brick"
+      ]
+    },
+    {
+      "rank": 65,
+      "title": "Indian Red",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 66,
+      "title": "Dark Orange",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 67,
+      "title": "Goldenrod",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 68,
+      "title": "Dark Khaki",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 69,
+      "title": "Pale Green",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 70,
+      "title": "Yellow Green",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 71,
+      "title": "Olive Drab",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 72,
+      "title": "Medium Purple",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 73,
+      "title": "Dark Violet",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 74,
+      "title": "Blue Violet",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 75,
+      "title": "Thistle",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 76,
+      "title": "Deep Pink",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 77,
+      "title": "Light Pink",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 78,
+      "title": "Pale Violet Red",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 79,
+      "title": "Medium Violet Red",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 80,
+      "title": "Rosy Brown",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 81,
+      "title": "Saddle Brown",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 82,
+      "title": "Sandy Brown",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 83,
+      "title": "Burlywood",
+      "metricValue": null,
+      "aliases": [
+        "Burly Wood"
+      ]
+    },
+    {
+      "rank": 84,
+      "title": "Bisque",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 85,
+      "title": "Moccasin",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 86,
+      "title": "Peach Puff",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 87,
+      "title": "Papaya Whip",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 88,
+      "title": "Misty Rose",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 89,
+      "title": "Lavender Blush",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 90,
+      "title": "Old Lace",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 91,
+      "title": "Seashell",
+      "metricValue": null,
+      "aliases": [
+        "Sea Shell"
+      ]
+    },
+    {
+      "rank": 92,
+      "title": "Ghost White",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 93,
+      "title": "Alice Blue",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 94,
+      "title": "Powder Blue",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 95,
+      "title": "Cadet Blue",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 96,
+      "title": "Cornflower Blue",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 97,
+      "title": "Dodger Blue",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 98,
+      "title": "Deep Sky Blue",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 99,
+      "title": "Midnight Blue",
+      "metricValue": null,
+      "aliases": []
+    },
+    {
+      "rank": 100,
+      "title": "White Smoke",
+      "metricValue": null,
+      "aliases": []
+    }
+  ],
+  "candidates": [
+    {
+      "name": "Dark Cyan",
+      "metricValue": null
+    },
+    {
+      "name": "Dark Magenta",
+      "metricValue": null
+    },
+    {
+      "name": "Dark Olive Green",
+      "metricValue": null
+    },
+    {
+      "name": "Dark Orchid",
+      "metricValue": null
+    },
+    {
+      "name": "Dark Salmon",
+      "metricValue": null
+    },
+    {
+      "name": "Dark Sea Green",
+      "metricValue": null
+    },
+    {
+      "name": "Dark Slate Blue",
+      "metricValue": null
+    },
+    {
+      "name": "Dark Slate Gray",
+      "metricValue": null
+    },
+    {
+      "name": "Dark Turquoise",
+      "metricValue": null
+    },
+    {
+      "name": "Light Coral",
+      "metricValue": null
+    },
+    {
+      "name": "Light Cyan",
+      "metricValue": null
+    },
+    {
+      "name": "Light Goldenrod Yellow",
+      "metricValue": null
+    },
+    {
+      "name": "Light Salmon",
+      "metricValue": null
+    },
+    {
+      "name": "Light Sea Green",
+      "metricValue": null
+    },
+    {
+      "name": "Light Sky Blue",
+      "metricValue": null
+    },
+    {
+      "name": "Light Slate Gray",
+      "metricValue": null
+    },
+    {
+      "name": "Light Steel Blue",
+      "metricValue": null
+    },
+    {
+      "name": "Light Yellow",
+      "metricValue": null
+    },
+    {
+      "name": "Lime Green",
+      "metricValue": null
+    },
+    {
+      "name": "Medium Aquamarine",
+      "metricValue": null
+    },
+    {
+      "name": "Medium Blue",
+      "metricValue": null
+    },
+    {
+      "name": "Medium Orchid",
+      "metricValue": null
+    },
+    {
+      "name": "Medium Sea Green",
+      "metricValue": null
+    },
+    {
+      "name": "Medium Slate Blue",
+      "metricValue": null
+    },
+    {
+      "name": "Medium Spring Green",
+      "metricValue": null
+    },
+    {
+      "name": "Medium Turquoise",
+      "metricValue": null
+    },
+    {
+      "name": "Navajo White",
+      "metricValue": null
+    },
+    {
+      "name": "Orange Red",
+      "metricValue": null
+    },
+    {
+      "name": "Pale Goldenrod",
+      "metricValue": null
+    },
+    {
+      "name": "Pale Turquoise",
+      "metricValue": null
+    },
+    {
+      "name": "Rebecca Purple",
+      "metricValue": null
+    },
+    {
+      "name": "Slate Blue",
+      "metricValue": null
+    },
+    {
+      "name": "Floral White",
+      "metricValue": null
+    },
+    {
+      "name": "Antique White",
+      "metricValue": null
+    },
+    {
+      "name": "Blanched Almond",
+      "metricValue": null
+    },
+    {
+      "name": "Cornsilk",
+      "metricValue": null
+    },
+    {
+      "name": "Lemon Chiffon",
+      "metricValue": null
+    },
+    {
+      "name": "Green Yellow",
+      "metricValue": null
+    },
+    {
+      "name": "Aquamarine",
+      "metricValue": null
+    },
+    {
+      "name": "Dark Goldenrod",
+      "metricValue": null
+    },
+    {
+      "name": "Gainsboro",
+      "metricValue": null
+    },
+    {
+      "name": "Vermilion",
+      "metricValue": null
+    },
+    {
+      "name": "Mauve",
+      "metricValue": null
+    },
+    {
+      "name": "Cerulean",
+      "metricValue": null
+    },
+    {
+      "name": "Periwinkle",
+      "metricValue": null
+    },
+    {
+      "name": "Scarlet",
+      "metricValue": null
+    },
+    {
+      "name": "Amber",
+      "metricValue": null
+    },
+    {
+      "name": "Burgundy",
+      "metricValue": null
+    },
+    {
+      "name": "Charcoal",
+      "metricValue": null
+    },
+    {
+      "name": "Ochre",
+      "metricValue": null
+    },
+    {
+      "name": "Sepia",
+      "metricValue": null
+    },
+    {
+      "name": "Taupe",
+      "metricValue": null
+    },
+    {
+      "name": "Ultramarine",
+      "metricValue": null
+    },
+    {
+      "name": "Emerald",
+      "metricValue": null
+    }
+  ],
+  "anchorClue": "#100 is a pale grey named after something drifting from a chimney",
+  "review": {
+    "nearTies": [],
+    "fuzzyCollisions": [],
+    "approvedBy": "seed"
+  }
+}
