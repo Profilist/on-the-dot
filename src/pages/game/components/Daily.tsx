@@ -12,16 +12,20 @@ import { dotName, TERMS } from '../../../lib/terms'
 
 /**
  * The top of every daily screen, set lightly: the puzzle and date on one small
- * line ("Dot #12 · Tuesday, December 1"), then the title.
+ * line (a red dot and the number, "● 12 · Tuesday, December 1"), then the title.
  */
 export function PuzzleHeading({ puzzle, title, children }: { puzzle: PuzzleInfo; title: string; children?: ReactNode }) {
   const long = title.length > 22
   return (
     <>
-      <p className="text-[13px]">
-        <span className="font-bold">{dotName(puzzle.puzzleNo)}</span>
+      <p className="flex items-center text-[13px]">
+        {/* The red dot stands for "Dot": ● 12 reads as Dot #12. */}
+        <span aria-hidden className="mr-1.5 h-2.5 w-2.5 flex-none rounded-full bg-dot" />
+        <span className="sr-only">{dotName(puzzle.puzzleNo)}</span>
+        <span aria-hidden className="font-bold tabular">{puzzle.puzzleNo}</span>
         <span className="text-mute">
-          {' · '}
+          {/* A flex item drops leading spaces, so the separator carries its own margin. */}
+          <span className="mx-1">·</span>
           <span className="hidden sm:inline">{puzzleDateLabel(puzzle.puzzleDate, 'long')}</span>
           <span className="sm:hidden">{puzzleDateLabel(puzzle.puzzleDate, 'short')}</span>
         </span>
