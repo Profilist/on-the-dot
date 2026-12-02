@@ -24,6 +24,7 @@ interface FinishedProps {
   /** The game ended on this visit (not a finished game reopened): play its tune. */
   celebrate?: boolean
   /** The countdown reached the next puzzle. */
+  onPlayClassic: () => void
   onNextPuzzle: () => void
 }
 
@@ -32,7 +33,7 @@ const LABEL = 'font-tech-mono text-sm text-mute'
 const RESULT_ACTION = 'inline-flex min-h-10 items-center gap-1.5 text-[13px] font-semibold text-ink underline-offset-4 hover:underline'
 
 /** The day's constellation, score, guesses, and badge collection. */
-export function Finished({ session, reveal, revealError, onRetryReveal, offsetMs, shareText, celebrate = false, onNextPuzzle }: FinishedProps) {
+export function Finished({ session, reveal, revealError, onRetryReveal, offsetMs, shareText, celebrate = false, onNextPuzzle, onPlayClassic }: FinishedProps) {
   const { category, guesses, score, puzzle } = session
   const title = categoryTitle(category.displayName)
   const word = scoreTitle(score, guesses)
@@ -104,6 +105,7 @@ export function Finished({ session, reveal, revealError, onRetryReveal, offsetMs
           <div className="mt-1 flex flex-wrap gap-x-4 sm:mt-2">
             <ShareButton text={shareText} />
             <SaveButton card={card} />
+            <button type="button" className={RESULT_ACTION} onClick={onPlayClassic}>Play Classic</button>
           </div>
         </div>
       </section>

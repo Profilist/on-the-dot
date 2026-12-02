@@ -3,7 +3,7 @@
 interface ImportMetaEnv {
   readonly VITE_SUPABASE_URL?: string
   readonly VITE_SUPABASE_ANON_KEY?: string
-  /** Production defaults to classic. 'live' enables daily play, 'mock' enables the daily demo. */
+  /** Use 'mock' for the daily demo. Production uses the live daily API by default. */
   readonly VITE_DAILY_API?: string
   /** Mock only: 'timed' (default) or 'untimed'. */
   readonly VITE_MOCK_VARIANT?: string
