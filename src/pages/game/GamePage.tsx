@@ -20,7 +20,7 @@ import { playGuess, playHint, playReveal, startRiser } from '../../lib/sfx'
 /** How long a finished game's last dot sits on the board before the results come in. */
 const RESULTS_DELAY_MS = 1800
 
-export function GamePage() {
+export function GamePage({ onPlayClassic }: { onPlayClassic: () => void }) {
   const [helpOpen, setHelpOpen] = useState(false)
   const game = useDailyGame(playReveal)
   const { view } = game
@@ -74,6 +74,7 @@ export function GamePage() {
           guesses: view.session.guesses,
           hintUsed: view.session.hintUsed,
         })}
+        onPlayClassic={onPlayClassic}
         onNextPuzzle={markStale}
       />
     )
