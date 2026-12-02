@@ -182,7 +182,7 @@ export function GamePage() {
         category={gameState.currentCategory}
       />
 
-      <main className="relative z-10 mx-auto flex w-full max-w-[60rem] flex-1 items-center pb-5 pt-[4.75rem] sm:pt-24 lg:pb-10">
+      <main className="relative z-10 mx-auto flex w-full max-w-[36rem] flex-1 items-center pb-5 pt-[4.75rem] sm:pb-8 sm:pt-24">
         <AnimatePresence mode="wait">
           {!showResults ? (
             <motion.div
@@ -191,27 +191,36 @@ export function GamePage() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.35, ease: EASE }}
-              className="grid w-full grid-cols-1 gap-y-4 [grid-template-areas:'head'_'board'_'input'_'slots']
-                         lg:grid-cols-[minmax(0,21rem)_auto] lg:grid-rows-[auto_auto_1fr] lg:justify-between lg:gap-x-16 lg:gap-y-6
-                         lg:[grid-template-areas:'head_board'_'input_board'_'slots_board']"
+              className="mx-auto flex w-full max-w-[32rem] flex-col items-center gap-4"
             >
+              {/* One column, top to bottom like any daily game: what, board, guess, guesses. */}
               <motion.header
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: T_IN, ease: EASE }}
-                className="[grid-area:head]"
+                className="text-center"
               >
                 <p className="font-tech-mono text-xs text-mute sm:text-sm">top 100</p>
-                <h1 className="mt-0.5 text-3xl font-medium leading-[1.05] tracking-[-0.02em] [text-wrap:balance] sm:text-4xl lg:text-5xl">
+                <h1 className="mt-0.5 text-3xl font-medium leading-[1.05] tracking-[-0.02em] [text-wrap:balance] sm:text-4xl">
                   {gameState.currentCategory}
                 </h1>
               </motion.header>
 
+              {/* Sized from the viewport height, so the whole game fits on one screen. */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: T_IN, ease: EASE, delay: stagger(1) }}
+                className="w-[min(100%,max(15rem,calc(100dvh-26.5rem)))] sm:w-[min(100%,max(15rem,calc(100dvh-27.5rem)))]"
+              >
+                <Board guesses={gameState.guesses} activeIndex={activeIndex} onActiveChange={handleActiveChange} />
+              </motion.div>
+
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: T_IN, ease: EASE, delay: stagger(1) }}
-                className="[grid-area:input]"
+                transition={{ duration: T_IN, ease: EASE, delay: stagger(2) }}
+                className="w-full"
               >
                 {gameState.isGameOver && hasSeenFinished ? (
                   <button
@@ -233,8 +242,8 @@ export function GamePage() {
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: T_IN, ease: EASE, delay: stagger(2) }}
-                className="[grid-area:slots]"
+                transition={{ duration: T_IN, ease: EASE, delay: stagger(3) }}
+                className="w-full"
               >
                 <GuessSlots
                   guesses={gameState.guesses}
@@ -242,17 +251,6 @@ export function GamePage() {
                   activeIndex={activeIndex}
                   onActiveChange={handleActiveChange}
                 />
-              </motion.div>
-
-              {/* Sized from the viewport height, so the whole game fits on one screen. */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: T_IN, ease: EASE, delay: stagger(1) }}
-                className="w-[min(100%,max(15rem,calc(100dvh-26.5rem)))] justify-self-center [grid-area:board]
-                           lg:w-[min(34rem,max(20rem,calc(100dvh-12rem)))] lg:justify-self-end"
-              >
-                <Board guesses={gameState.guesses} activeIndex={activeIndex} onActiveChange={handleActiveChange} />
               </motion.div>
             </motion.div>
           ) : (
