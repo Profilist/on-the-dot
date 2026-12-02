@@ -1,24 +1,24 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import type { CSSProperties } from 'react'
 import type { Guess } from '../../../types/game'
-import { EASE, EASE_RAISE, T_IN, T_UI } from '../../../lib/motion'
-import { heatColor, isOnTheDot, ON_THE_DOT } from '../../../lib/score'
+import { EASE, T_UI } from '../../../lib/motion'
+import { ON_THE_DOT, tierColors, tierFor } from '../../../lib/score'
 import { useCountUp } from '../../../hooks/useCountUp'
 
 interface BoardProps {
   guesses: Guess[]
-  /** The guess whose peg is raised (hovered, focused or tapped). */
+  /** The guess whose cell is raised (hovered, focused or tapped). */
   activeIndex: number | null
   onActiveChange: (index: number | null) => void
 }
 
 const RANKS = Array.from({ length: 100 }, (_, i) => i + 1)
-const ROW_STARTS = Array.from({ length: 10 }, (_, i) => i * 10 + 1)
+const POP = [0.34, 1.56, 0.64, 1] as const
 
 /**
- * The pegboard. Ranks run left to right, top to bottom, so #100 is the last
- * hole, bottom right. Each guess drops in as a peg at its rank and lights up
- * by how close it is. Guesses outside the top 100 roll into the tray.
+ * The board, set like a printed puzzle: a 10x10 grid, ranks left to right and
+ * top to bottom, so #100 is the last square. Row starts carry a small number
+ * in the corner the way crossword squares do. A guess fills its square with
+ * its tier's colour; misses go in the tray under the grid.
  */
 export function Board({ guesses, activeIndex, onActiveChange }: BoardProps) {
   const byRank = new Map<number, number>()
@@ -32,62 +32,43 @@ export function Board({ guesses, activeIndex, onActiveChange }: BoardProps) {
 
   return (
     <div
-      className="relative w-full select-none rounded-[1.5rem] bg-board p-3 ring-1 ring-board-edge
-                 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.55),inset_0_1px_0_rgb(255_255_255/0.07)] sm:rounded-[1.75rem] sm:p-4"
+      className="inked relative w-full select-none rounded-2xl bg-card"
       onPointerLeave={() => onActiveChange(null)}
       role="group"
-      aria-label="Top 100 board. Rank 100 is the last hole."
+      aria-label="Top 100 board. Rank 100 is the last square."
     >
-      <div className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-1.5 sm:grid-cols-[1.75rem_minmax(0,1fr)] sm:gap-x-2">
-        <div className="grid grid-rows-10">
-          {ROW_STARTS.map(start => (
-            <span
-              key={start}
-              aria-hidden
-              className={`flex items-center justify-end font-tech-mono text-[10px] tabular sm:text-[11px] ${
-                start === 91 ? 'text-dot/80' : 'text-board-mute'
-              }`}
-            >
-              {start}
-            </span>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-10">
-          {RANKS.map(rank => {
-            const guessIndex = byRank.get(rank)
-            const row = Math.floor((rank - 1) / 10)
-            const col = (rank - 1) % 10
-            return (
-              <div key={rank} className="relative flex aspect-square items-center justify-center">
-                {guessIndex === undefined ? (
-                  <Hole rank={rank} row={row} col={col} wave={bullseye} />
-                ) : (
-                  <Peg
-                    guess={guesses[guessIndex]}
-                    index={guessIndex}
-                    col={col}
-                    active={activeIndex === guessIndex}
-                    dim={dimOthers && activeIndex !== guessIndex}
-                    onActiveChange={onActiveChange}
-                  />
-                )}
-              </div>
-            )
-          })}
-        </div>
+      <div className="grid grid-cols-10">
+        {RANKS.map(rank => {
+          const guessIndex = byRank.get(rank)
+          const row = Math.floor((rank - 1) / 10)
+          const col = (rank - 1) % 10
+          return (
+            <Cell
+              key={rank}
+              rank={rank}
+              row={row}
+              col={col}
+              guess={guessIndex === undefined ? undefined : guesses[guessIndex]}
+              index={guessIndex}
+              active={guessIndex !== undefined && activeIndex === guessIndex}
+              dim={guessIndex !== undefined && dimOthers && activeIndex !== guessIndex}
+              hop={bullseye && row === 9}
+              onActiveChange={onActiveChange}
+            />
+          )
+        })}
       </div>
 
-      {/* The tray: where misses roll to */}
-      <div className="mt-2 flex h-9 items-center gap-2 rounded-xl bg-black/40 px-3 shadow-[inset_0_1px_3px_rgb(0_0_0/0.6)] sm:mt-3 sm:h-10">
-        <span aria-hidden className="font-tech-mono text-[10px] text-board-mute sm:text-[11px]">
+      {/* The tray: where misses go */}
+      <div className="flex h-10 items-center gap-2 border-t-[2.5px] border-ink px-3 sm:h-11">
+        <span aria-hidden className="font-tech-mono text-[11px] text-mute sm:text-xs">
           off
         </span>
         {misses.length === 0 ? (
-          <span className="text-xs text-board-mute sm:text-sm">misses roll here</span>
+          <span className="text-xs text-mute sm:text-sm">misses land here</span>
         ) : (
           misses.map(i => (
-            <MissPeg
+            <MissMark
               key={i}
               guess={guesses[i]}
               index={i}
@@ -102,130 +83,123 @@ export function Board({ guesses, activeIndex, onActiveChange }: BoardProps) {
   )
 }
 
-function Hole({ rank, row, col, wave }: { rank: number; row: number; col: number; wave: boolean }) {
-  const isTarget = rank === 100
-  const inZone = rank >= ON_THE_DOT
-  // Arrive in a diagonal wave from the top left, finishing on #100.
-  const inDelay = (row + col) * 18
-  // A bullseye ripples back out from #100.
-  const waveDelay = 250 + ((9 - row) + (9 - col)) * 40
-
-  if (isTarget) {
-    return (
-      <span aria-hidden className="dot-in flex h-[60%] w-[60%]" style={{ animationDelay: `${inDelay + 120}ms` }}>
-        <span className="target-pulse flex h-full w-full items-center justify-center rounded-full border-[1.5px] border-dot">
-          <span className="h-[30%] w-[30%] rounded-full bg-dot" />
-        </span>
-      </span>
-    )
-  }
-
-  return (
-    <span aria-hidden className="dot-in block" style={{ animationDelay: `${inDelay}ms` }}>
-      <span
-        className={`hole block h-[6px] w-[6px] rounded-full sm:h-[7px] sm:w-[7px] ${wave ? 'hole-wave' : ''}`}
-        style={{
-          animationDelay: wave ? `${waveDelay}ms` : undefined,
-          background: inZone ? 'rgb(255 44 44 / 0.42)' : undefined,
-        }}
-      />
-    </span>
-  )
-}
-
-interface PegProps {
-  guess: Guess
-  index: number
+interface CellProps {
+  rank: number
+  row: number
   col: number
+  guess?: Guess
+  index?: number
   active: boolean
   dim: boolean
+  hop: boolean
   onActiveChange: (index: number | null) => void
 }
 
-/** Glossy, lit peg in the guess's heat colour. */
-function pegStyle(color: string, onDot: boolean): CSSProperties {
-  return {
-    background: `radial-gradient(circle at 34% 28%, color-mix(in oklab, white 55%, ${color}) 0%, ${color} 46%, color-mix(in oklab, black 28%, ${color}) 100%)`,
-    boxShadow: [
-      `0 0 16px 2px color-mix(in srgb, ${color} 55%, transparent)`,
-      '0 3px 6px rgb(0 0 0 / 0.5)',
-      onDot ? `0 0 0 3px var(--color-board), 0 0 0 4.5px ${color}` : '',
-    ]
-      .filter(Boolean)
-      .join(', '),
-  }
-}
-
-function Peg({ guess, index, col, active, dim, onActiveChange }: PegProps) {
+function Cell({ rank, row, col, guess, index, active, dim, hop, onActiveChange }: CellProps) {
   const reduce = useReducedMotion()
-  const rank = guess.rank!
-  const color = heatColor(rank)
-  const onDot = isOnTheDot(rank)
+  const inZone = rank >= ON_THE_DOT
+  const isTarget = rank === 100
+  const colors = guess ? tierColors(guess) : undefined
+  const bullseye = guess && tierFor(guess) === 'bullseye'
+  // Corner numbers: the start of each row, #100, and any square you filled.
+  const corner = col === 0 || isTarget || guess
+
+  const lines = `${col < 9 ? 'border-r' : ''} ${row < 9 ? 'border-b' : ''}`
+  // Round the two top corners to sit inside the board's outline.
+  const corners = rank === 1 ? 'rounded-tl-[13px]' : rank === 10 ? 'rounded-tr-[13px]' : ''
 
   return (
-    <>
-      {!reduce && (
+    <div
+      className={`relative flex aspect-square items-center justify-center border-line ${lines} ${corners} ${hop ? 'row-hop' : ''}`}
+      style={{
+        background: inZone ? '#fff4f2' : undefined,
+        animationDelay: hop ? `${300 + col * 55}ms` : undefined,
+      }}
+    >
+      {/* The tier fill sweeps in under the mark */}
+      {guess && (
         <motion.span
           aria-hidden
-          className="pointer-events-none absolute h-[66%] w-[66%] rounded-full"
-          style={{ border: `1.5px solid ${color}` }}
-          initial={{ scale: 0.6, opacity: 0 }}
-          animate={{ scale: [0.6, 2.6], opacity: [0.8, 0] }}
-          transition={{ duration: T_IN, ease: EASE, delay: 0.32 }}
+          className="absolute inset-0 rounded-[inherit]"
+          style={{ background: colors!.fill }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: dim ? 0.45 : 1 }}
+          transition={{ duration: 0.25, ease: EASE, delay: dim ? 0 : 0.12 }}
         />
       )}
-      {!reduce && onDot && <Sparks color={color} big={rank === 100} />}
-      <motion.button
-        type="button"
-        aria-label={`Guess ${index + 1}: ${guess.originalTitle}, rank ${rank}`}
-        onPointerEnter={e => e.pointerType === 'mouse' && onActiveChange(index)}
-        onClick={() => onActiveChange(active ? null : index)}
-        onFocus={() => onActiveChange(index)}
-        onBlur={() => onActiveChange(null)}
-        className="relative z-[1] h-[66%] w-[66%] cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-board"
-        style={pegStyle(color, onDot)}
-        initial={reduce ? { opacity: 0 } : { opacity: 0, y: -46, scale: 1.7 }}
-        animate={{ opacity: dim ? 0.3 : 1, y: 0, scale: active ? 1.15 : 1 }}
-        transition={{
-          opacity: { duration: T_UI, ease: EASE },
-          y: { duration: 0.48, ease: EASE_RAISE },
-          scale: { duration: 0.42, ease: EASE_RAISE },
-        }}
-      />
-      <Raise active={active} col={col} guess={guess} />
-    </>
-  )
-}
 
-/** Sparks thrown off a peg that lands on the dot. */
-function Sparks({ color, big }: { color: string; big: boolean }) {
-  const n = big ? 16 : 10
-  return (
-    <>
-      {Array.from({ length: n }, (_, i) => {
-        const angle = (i / n) * Math.PI * 2 + (i % 2) * 0.2
-        const dist = (big ? 44 : 30) + (i % 3) * 8
-        return (
-          <span
-            key={i}
-            aria-hidden
-            className="spark pointer-events-none absolute left-1/2 top-1/2 z-[2] block h-1.5 w-1.5 rounded-full"
-            style={
-              {
-                background: i % 3 === 0 ? '#fff' : color,
-                animationDelay: '380ms',
-                '--sx': `${Math.cos(angle) * dist}px`,
-                '--sy': `${Math.sin(angle) * dist}px`,
-              } as CSSProperties
-            }
+      {corner && (
+        <span
+          aria-hidden
+          className={`absolute left-[3px] top-[1px] z-[1] font-tech-mono text-[8px] leading-none tabular sm:left-1 sm:top-[3px] sm:text-[10px] ${
+            bullseye ? 'text-white' : guess ? 'text-ink' : isTarget ? 'text-dot' : 'text-mute'
+          }`}
+        >
+          {rank}
+        </span>
+      )}
+
+      {guess ? (
+        <>
+          {!reduce && (
+            <motion.span
+              aria-hidden
+              className="pointer-events-none absolute z-[1] mt-[14%] h-[42%] w-[42%] rounded-full border-2 border-ink"
+              initial={{ scale: 1, opacity: 0.8 }}
+              animate={{ scale: 2.3, opacity: 0 }}
+              transition={{ duration: 0.55, ease: EASE, delay: 0.2 }}
+            />
+          )}
+          <motion.button
+            type="button"
+            aria-label={`Guess ${index! + 1}: ${guess.originalTitle}, rank ${rank}`}
+            onPointerEnter={e => e.pointerType === 'mouse' && onActiveChange(index!)}
+            onClick={() => onActiveChange(active ? null : index!)}
+            onFocus={() => onActiveChange(index!)}
+            onBlur={() => onActiveChange(null)}
+            className="relative z-[2] mt-[14%] h-[42%] w-[42%] cursor-pointer rounded-full border-2 border-ink outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
+            style={{ background: bullseye ? 'var(--color-card)' : colors!.mark }}
+            initial={reduce ? { opacity: 0 } : { scale: 0, opacity: 0 }}
+            animate={{ scale: active ? 1.18 : 1, opacity: dim ? 0.45 : 1 }}
+            transition={{ scale: { duration: 0.4, ease: POP }, opacity: { duration: T_UI } }}
           />
-        )
-      })}
-    </>
+          <Raise active={active} col={col} guess={guess} />
+        </>
+      ) : isTarget ? (
+        <span
+          aria-hidden
+          className="dot-in flex h-[48%] w-[48%] items-center justify-center rounded-full border-2 border-dot"
+          style={{ animationDelay: `${(row + col) * 16 + 120}ms` }}
+        >
+          <span className="h-[32%] w-[32%] rounded-full bg-dot" />
+        </span>
+      ) : (
+        <span
+          aria-hidden
+          className="dot-in block h-[5px] w-[5px] rounded-full sm:h-[6px] sm:w-[6px]"
+          style={{
+            animationDelay: `${(row + col) * 16}ms`,
+            background: inZone ? 'rgb(255 44 44 / 0.45)' : 'var(--color-faint)',
+          }}
+        />
+      )}
+    </div>
   )
 }
 
-function MissPeg({ guess, index, active, dim, onActiveChange }: Omit<PegProps, 'col'>) {
+function MissMark({
+  guess,
+  index,
+  active,
+  dim,
+  onActiveChange,
+}: {
+  guess: Guess
+  index: number
+  active: boolean
+  dim: boolean
+  onActiveChange: (index: number | null) => void
+}) {
   const reduce = useReducedMotion()
   return (
     <div className="relative flex h-6 w-6 items-center justify-center">
@@ -236,19 +210,19 @@ function MissPeg({ guess, index, active, dim, onActiveChange }: Omit<PegProps, '
         onClick={() => onActiveChange(active ? null : index)}
         onFocus={() => onActiveChange(index)}
         onBlur={() => onActiveChange(null)}
-        className="relative h-[18px] w-[18px] cursor-pointer rounded-full border-[1.5px] border-white/55 outline-none focus-visible:ring-2 focus-visible:ring-white"
-        initial={reduce ? { opacity: 0 } : { opacity: 0, x: 160, rotate: 360 }}
-        animate={{ opacity: dim ? 0.3 : 1, x: 0, rotate: 0 }}
-        transition={{ type: 'spring', stiffness: 260, damping: 18, opacity: { duration: T_UI } }}
+        className="relative h-[18px] w-[18px] cursor-pointer rounded-full border-2 border-ink bg-card outline-none focus-visible:ring-2 focus-visible:ring-ink"
+        initial={reduce ? { opacity: 0 } : { opacity: 0, y: -18, scale: 0.6 }}
+        animate={{ opacity: dim ? 0.4 : 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.45, ease: POP, opacity: { duration: T_UI } }}
       >
-        <span aria-hidden className="absolute left-1/2 top-1/2 h-[1.5px] w-[130%] -translate-x-1/2 -translate-y-1/2 -rotate-45 bg-white/55" />
+        <span aria-hidden className="absolute left-1/2 top-1/2 h-[2px] w-[120%] -translate-x-1/2 -translate-y-1/2 -rotate-45 bg-ink" />
       </motion.button>
       <Raise active={active} col={4} guess={guess} />
     </div>
   )
 }
 
-/** Light tooltip that rises above a peg, with the crowd count ticking up. */
+/** Inked tooltip that pops above a square, with the crowd count ticking up. */
 function Raise({ active, col, guess }: { active: boolean; col: number; guess: Guess }) {
   const players = useCountUp(guess.guessCount, active)
   // Keep the tooltip on screen at the edges of the board.
@@ -259,17 +233,14 @@ function Raise({ active, col, guess }: { active: boolean; col: number; guess: Gu
     <span
       role="tooltip"
       data-on={active}
-      className="raise pointer-events-none absolute bottom-[calc(100%+2px)] left-1/2 z-10 flex max-w-[15rem] flex-col items-start gap-0.5 rounded-xl bg-paper px-3 py-2 text-left text-[13px] leading-5 text-mute shadow-[0_8px_24px_rgb(0_0_0/0.35)]"
+      className="raise inked-sm pointer-events-none absolute bottom-[calc(100%+4px)] left-1/2 z-10 flex max-w-[15rem] flex-col items-start gap-0.5 rounded-xl bg-card px-3 py-2 text-left text-[13px] leading-5 text-mute"
       style={{ ['--dx' as string]: `${dx}px` }}
     >
       <span className="flex w-full items-baseline gap-2 whitespace-nowrap">
-        <strong
-          className="font-tech-mono font-normal tabular"
-          style={{ color: guess.isInTop100 && guess.rank ? heatColor(guess.rank) : undefined }}
-        >
+        <strong className="font-tech-mono font-normal text-ink tabular">
           {guess.isInTop100 ? `#${guess.rank}` : 'off'}
         </strong>
-        <span className="truncate text-ink">{guess.isInTop100 ? guess.originalTitle : guess.item}</span>
+        <span className="truncate font-medium text-ink">{guess.isInTop100 ? guess.originalTitle : guess.item}</span>
       </span>
       <span className="whitespace-nowrap">
         {others <= 0 ? (

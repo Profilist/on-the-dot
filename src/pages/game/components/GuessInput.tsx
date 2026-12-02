@@ -48,15 +48,14 @@ export function GuessInput({ onSubmit, disabled = false, placeholder = 'type a g
         disabled={disabled}
         readOnly={pending}
         placeholder={placeholder}
-        className="h-13 w-full rounded-2xl border border-transparent bg-soft pl-5 pr-28 text-lg text-ink outline-none
-                   transition-[background-color,border-color] duration-150 ease-dot
-                   placeholder:text-mute hover:border-line focus:border-line-on focus:bg-white
+        className="inked h-13 w-full rounded-2xl bg-card pl-5 pr-28 text-lg text-ink outline-none
+                   placeholder:text-mute
                    disabled:cursor-not-allowed disabled:opacity-60 sm:h-14"
       />
       <button
         type="submit"
         disabled={!canSubmit}
-        className="absolute right-2 top-1/2 inline-flex -translate-y-1/2 items-center gap-1.5 rounded-full bg-ink px-4 text-sm text-white h-9
+        className="absolute right-2.5 top-1/2 inline-flex h-9 -translate-y-1/2 items-center gap-1.5 rounded-full bg-ink px-4 text-sm font-semibold text-white
                    transition-[background-color,opacity] duration-150 ease-dot hover:bg-black disabled:opacity-25 sm:h-10"
       >
         {pending ? (

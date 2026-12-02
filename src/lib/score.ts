@@ -19,29 +19,33 @@ export function isOnTheDot(rank?: number): boolean {
   return rank !== undefined && rank >= ON_THE_DOT
 }
 
-/**
- * Heat by rank, like a hot/cold map where the distance is rank, not miles.
- * An unlit grey for the obvious picks near #1, warming through yellow and
- * orange to the dot's red from #90 up.
- */
-const HEAT_STOPS: [number, string][] = [
-  [1, 'var(--color-cold)'],
-  [40, 'var(--color-warm)'],
-  [72, 'var(--color-hot)'],
-  [ON_THE_DOT, 'var(--color-dot)'],
-]
+export type Tier = 'off' | 'famous' | 'cool' | 'warm' | 'hot' | 'near' | 'bullseye'
 
-export function heatColor(rank: number): string {
-  if (rank >= ON_THE_DOT) return 'var(--color-dot)'
-  for (let i = 1; i < HEAT_STOPS.length; i++) {
-    const [r1, c1] = HEAT_STOPS[i]
-    if (rank <= r1) {
-      const [r0, c0] = HEAT_STOPS[i - 1]
-      const t = Math.round(((rank - r0) / (r1 - r0)) * 100)
-      return `color-mix(in oklab, ${c1} ${t}%, ${c0})`
-    }
-  }
-  return 'var(--color-dot)'
+/** Which band a guess falls in. The most famous answers are the furthest away. */
+export function tierFor(guess: Pick<Guess, 'isInTop100' | 'rank'>): Tier {
+  if (!guess.isInTop100 || !guess.rank) return 'off'
+  const r = guess.rank
+  if (r === 100) return 'bullseye'
+  if (r >= ON_THE_DOT) return 'near'
+  if (r >= 75) return 'hot'
+  if (r >= 50) return 'warm'
+  if (r >= 25) return 'cool'
+  return 'famous'
+}
+
+/** Flat colours per tier: `fill` for the cell, `mark` for the dot or chip. */
+export const TIER_COLORS: Record<Tier, { fill: string; mark: string }> = {
+  off: { fill: 'transparent', mark: 'var(--color-ink)' },
+  famous: { fill: 'var(--color-famous)', mark: 'var(--color-famous-mark)' },
+  cool: { fill: 'var(--color-cool)', mark: 'var(--color-cool-mark)' },
+  warm: { fill: 'var(--color-warm)', mark: 'var(--color-warm-mark)' },
+  hot: { fill: 'var(--color-hot)', mark: 'var(--color-hot-mark)' },
+  near: { fill: 'var(--color-near)', mark: 'var(--color-dot)' },
+  bullseye: { fill: 'var(--color-dot)', mark: 'var(--color-dot)' },
+}
+
+export function tierColors(guess: Pick<Guess, 'isInTop100' | 'rank'>) {
+  return TIER_COLORS[tierFor(guess)]
 }
 
 export interface Verdict {
@@ -49,21 +53,29 @@ export interface Verdict {
   label: string
   /** One line of colour commentary. */
   line: string
-  tone: 'off' | 'cold' | 'cool' | 'warm' | 'hot' | 'dot' | 'bullseye'
+  tier: Tier
 }
 
 /** What a guess earned. The twist: the most famous answers are the coldest. */
 export function verdictFor(guess: Guess): Verdict {
-  if (!guess.isInTop100 || !guess.rank) {
-    return { label: 'off the board', line: 'not in the top 100', tone: 'off' }
+  const tier = tierFor(guess)
+  const away = guess.rank ? 100 - guess.rank : 0
+  switch (tier) {
+    case 'off':
+      return { label: 'off the board', line: 'not in the top 100', tier }
+    case 'bullseye':
+      return { label: 'dead on', line: 'the exact dot', tier }
+    case 'near':
+      return { label: 'on the dot', line: `${away} away`, tier }
+    case 'hot':
+      return { label: 'hot', line: `${away} away`, tier }
+    case 'warm':
+      return { label: 'warm', line: 'go more obscure', tier }
+    case 'cool':
+      return { label: 'cool', line: 'think deeper cuts', tier }
+    default:
+      return { label: 'too famous', line: 'everyone knows that one', tier }
   }
-  const r = guess.rank
-  if (r === 100) return { label: 'dead on', line: 'the exact dot. perfect.', tone: 'bullseye' }
-  if (r >= ON_THE_DOT) return { label: 'on the dot', line: `${100 - r} away from #100`, tone: 'dot' }
-  if (r >= 75) return { label: 'hot', line: `${100 - r} away from #100`, tone: 'hot' }
-  if (r >= 50) return { label: 'warm', line: 'go more obscure', tone: 'warm' }
-  if (r >= 25) return { label: 'cool', line: 'think deeper cuts', tone: 'cool' }
-  return { label: 'too famous', line: 'everyone knows that one', tone: 'cold' }
 }
 
 export interface Rarity {

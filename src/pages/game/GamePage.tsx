@@ -94,11 +94,11 @@ export function GamePage() {
 
   useEffect(() => () => flashTimers.current.forEach(clearTimeout), [])
 
-  // After a guess lands, stamp the verdict on the board for a moment.
+  // After a guess lands, stick its verdict on the board for a moment.
   const flash = useCallback((index: number) => {
     flashTimers.current.forEach(clearTimeout)
     setVerdict({ id: Date.now(), index })
-    flashTimers.current = [window.setTimeout(() => setVerdict(null), 2800)]
+    flashTimers.current = [window.setTimeout(() => setVerdict(null), 2600)]
   }, [])
 
   const handleActiveChange = useCallback((index: number | null) => {
@@ -142,7 +142,7 @@ export function GamePage() {
     }))
     flash(newGuesses.length - 1)
     if (!newGuess.isInTop100 && !reduceMotion && inputScope.current) {
-      animateInput(inputScope.current, { x: [0, -10, 9, -6, 4, 0] }, { duration: 0.42, delay: 0.25 })
+      animateInput(inputScope.current, { x: [0, -10, 9, -6, 4, 0] }, { duration: 0.42, delay: 0.2 })
     }
 
     if (isGameOver) {
@@ -188,7 +188,7 @@ export function GamePage() {
         streak={streak}
       />
 
-      <main className="relative z-10 mx-auto flex w-full max-w-[36rem] flex-1 items-center pb-5 pt-[4.75rem] sm:pb-8 sm:pt-24">
+      <main className="relative z-10 mx-auto flex w-full max-w-[36rem] flex-1 items-center pb-5 pt-[4.75rem] sm:pb-8 sm:pt-24 [@media(max-height:720px)]:pb-4 [@media(max-height:720px)]:pt-[4.25rem]">
         <AnimatePresence mode="wait">
           {!showResults ? (
             <motion.div
@@ -197,7 +197,7 @@ export function GamePage() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.35, ease: EASE }}
-              className="mx-auto flex w-full max-w-[32rem] flex-col items-center gap-4"
+              className="mx-auto flex w-full max-w-[32rem] flex-col items-center gap-4 [@media(max-height:720px)]:gap-3"
             >
               {/* One column, top to bottom like any daily game: what, board, guess, guesses. */}
               <motion.header
@@ -208,7 +208,7 @@ export function GamePage() {
               >
                 <p className="font-tech-mono text-xs text-mute sm:text-sm">top 100</p>
                 <h1
-                  className={`mt-0.5 font-medium leading-[1.05] tracking-[-0.02em] [text-wrap:balance] ${
+                  className={`mt-0.5 font-semibold leading-[1.05] tracking-[-0.025em] [text-wrap:balance] ${
                     gameState.currentCategory.length > 22 ? 'text-[1.7rem] sm:text-3xl' : 'text-3xl sm:text-4xl'
                   }`}
                 >
@@ -221,7 +221,7 @@ export function GamePage() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: T_IN, ease: EASE, delay: stagger(1) }}
-                className="relative w-[min(100%,max(15rem,calc(100dvh-27.5rem)))] sm:w-[min(100%,max(13rem,calc(100dvh-29rem)))]"
+                className="relative w-[min(calc(100%-4px),max(12.5rem,calc(100dvh-27rem)))] sm:w-[min(calc(100%-4px),max(12.5rem,calc(100dvh-30.5rem)))]"
               >
                 <Board guesses={gameState.guesses} activeIndex={activeIndex} onActiveChange={handleActiveChange} />
                 <Verdict id={verdict?.id ?? 0} guess={verdict ? gameState.guesses[verdict.index] ?? null : null} />
@@ -238,7 +238,7 @@ export function GamePage() {
                   <button
                     type="button"
                     onClick={() => setShowResults(true)}
-                    className="h-13 w-full rounded-2xl bg-ink text-lg text-white transition-colors duration-150 ease-dot hover:bg-black sm:h-14"
+                    className="inked h-13 w-full rounded-2xl bg-ink text-lg font-semibold text-white transition-transform duration-150 ease-dot hover:-translate-y-px active:translate-x-[2px] active:translate-y-[2px] active:shadow-none sm:h-14"
                   >
                     see results
                   </button>
