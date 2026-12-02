@@ -11,7 +11,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from . import LIST_SIZE, MIN_CANDIDATES, NEAR_TIE_PERCENT, NEAR_TIE_RANKS, SNAPSHOTS_DIR
 from .adapters.base import Adapter, AdapterError, Candidate
 from .aliases import AliasDrafter, NoAliasDrafter, merge_aliases
-from .text import find_fuzzy_collisions, normalize_title
+from .text import find_fuzzy_collisions, normalize_title, spelling_key
 
 log = logging.getLogger(__name__)
 
@@ -98,7 +98,7 @@ def build_snapshot(
     seen_names: Dict[str, Candidate] = {}
     unique: List[Tuple[Candidate, float]] = []
     for cand, value in measured:
-        norm = normalize_title(cand.name)
+        norm = spelling_key(cand.name)
         if not norm:
             report.notes.append(f"{cand.key}: name {cand.name!r} normalizes to nothing; dropped")
             continue
@@ -133,11 +133,11 @@ def build_snapshot(
 
     # An alias that is exactly an off-list candidate's name would make that
     # guess ambiguous (hit or clean miss?). The candidate wins; drop the alias.
-    off_norms = {normalize_title(c.name) for c, _ in off_list}
+    off_norms = {spelling_key(c.name) for c, _ in off_list}
     for title in titles:
         keep = []
         for alias in aliases[title]:
-            if normalize_title(alias) in off_norms:
+            if spelling_key(alias) in off_norms:
                 report.notes.append(f"alias {alias!r} of {title!r} dropped: it is an off-list candidate")
             else:
                 keep.append(alias)

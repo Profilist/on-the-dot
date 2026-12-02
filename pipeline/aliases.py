@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import Dict, List, Optional, Protocol, Sequence
 
-from .text import normalize_title
+from .text import spelling_key
 
 
 class AliasDrafter(Protocol):
@@ -40,22 +40,22 @@ def merge_aliases(
     notes: List[str] = []
     per_title: Dict[str, List[str]] = {}
     for title in titles:
-        seen = {normalize_title(title)}
+        seen = {spelling_key(title)}
         kept: List[str] = []
         for alias in list(source_aliases.get(title, [])) + list(drafted.get(title, [])):
             alias = alias.strip()
-            norm = normalize_title(alias)
+            norm = spelling_key(alias)
             if not alias or not norm or norm in seen:
                 continue
             seen.add(norm)
             kept.append(alias)
         per_title[title] = kept
 
-    title_norms = {normalize_title(t): t for t in titles}
+    title_norms = {spelling_key(t): t for t in titles}
     owners: Dict[str, set] = {}
     for title, aliases in per_title.items():
         for alias in aliases:
-            owners.setdefault(normalize_title(alias), set()).add(title)
+            owners.setdefault(spelling_key(alias), set()).add(title)
 
     banned = set()
     for norm, who in owners.items():
@@ -68,6 +68,6 @@ def merge_aliases(
             notes.append(f"alias {norm!r} dropped from {sorted(who)}: it is the title of {other_title!r}")
 
     cleaned = {
-        title: [a for a in aliases if normalize_title(a) not in banned] for title, aliases in per_title.items()
+        title: [a for a in aliases if spelling_key(a) not in banned] for title, aliases in per_title.items()
     }
     return cleaned, notes

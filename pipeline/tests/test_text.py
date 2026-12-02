@@ -2,15 +2,14 @@ from pipeline.adapters.steam import clean_name
 from pipeline.text import find_fuzzy_collisions, normalize_title, within_one_edit
 
 
-def test_normalize_title_matches_step0_rules():
+def test_normalize_title_rules():
     assert normalize_title("Beyoncé") == "beyonce"
     assert normalize_title("Tom & Jerry") == "tom and jerry"
     assert normalize_title("The Witcher 3: Wild Hunt") == "witcher 3 wild hunt"
-    assert normalize_title("  Spider-Man   Remastered ") == "spiderman remastered"
+    assert normalize_title("  Spider-Man   Remastered ") == "spider man remastered"
     assert normalize_title("R.E.P.O.") == "repo"
-    # Same as the TS normalizeTitle: NFKD + dropping marks strips kana voicing
-    # marks (ポ -> ホ). Harmless for matching (both sides fold), noted for track B.
-    assert normalize_title("ポケモン") == "ホケモン"
+    # Kana voicing marks are kept (ポ stays ポ), like the TS normalizeTitle.
+    assert normalize_title("ポケモン") == "ポケモン"
     assert normalize_title("Marvel’s Spider-Man") == normalize_title("Marvel's Spider-Man")
 
 
@@ -49,3 +48,40 @@ def test_fuzzy_collisions_use_aliases_and_first_letter():
     entries = [("Alpha One", ["Palworlds"]), ("Palworld", []), ("Balworld", [])]
     # Palworlds~Palworld via alias; Palworld/Balworld differ in the first letter.
     assert find_fuzzy_collisions(entries) == [["Alpha One", "Palworld"]]
+
+
+# --- Parity with the real matcher (supabase/functions/_shared/matcher.ts) ---
+
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from pipeline.text import normalize_title
+
+_REPO = Path(__file__).resolve().parents[2]
+_PARITY_SAMPLES = [
+    "Beyoncé", "The Weeknd", "Spider-Man: No Way Home", "AC/DC", "Guns N' Roses",
+    "Simon & Garfunkel", "Pokémon", "ポケモン", "ガンダム", "Straße", "Ørsted", "Łódź",
+    "Ｆｕｌｌｗｉｄｔｈ", "ﬁnal", "Counter-Strike 2", "Grand Theft Auto V",
+    "NieR:Automata™", "Tom Clancy's Rainbow Six® Siege", "  the   Office ", "Theodore",
+    "鬼滅の刃", "방탄소년단", "Москва", "हिन्दी", "snake_case", "back\\slash", "em—dash",
+]
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+def test_normalize_title_matches_typescript():
+    script = (
+        "const m = await import(process.argv[1]);"
+        "const xs = JSON.parse(process.argv[2]);"
+        "console.log(JSON.stringify(xs.map(m.normalizeTitle)));"
+    )
+    matcher = (_REPO / "supabase/functions/_shared/matcher.ts").as_uri()
+    out = subprocess.run(
+        ["node", "--input-type=module", "-e", script, matcher, json.dumps(_PARITY_SAMPLES)],
+        capture_output=True, text=True, check=True,
+    ).stdout
+    expected = json.loads(out)
+    assert [normalize_title(s) for s in _PARITY_SAMPLES] == expected

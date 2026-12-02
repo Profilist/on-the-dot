@@ -25,7 +25,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 from . import LIST_SIZE, MIN_CANDIDATES, SCHEMA_PATH
 from .builder import competition_ranks, near_ties
-from .text import find_fuzzy_collisions, normalize_title
+from .text import find_fuzzy_collisions, spelling_key
 
 _DATE_TIME = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$")
 
@@ -116,7 +116,7 @@ def validate_snapshot(
     # Names and aliases
     title_owner: Dict[str, str] = {}
     for item in items:
-        norm = normalize_title(item["title"])
+        norm = spelling_key(item["title"])
         if not norm:
             errors.append(f"titles: {item['title']!r} normalizes to an empty string")
         elif norm in title_owner:
@@ -126,7 +126,7 @@ def validate_snapshot(
     alias_owner: Dict[str, str] = {}
     for item in items:
         for alias in item["aliases"]:
-            norm = normalize_title(alias)
+            norm = spelling_key(alias)
             if norm in alias_owner and alias_owner[norm] != item["title"]:
                 errors.append(
                     f"aliases: {alias!r} is shared by {alias_owner[norm]!r} and {item['title']!r}"
@@ -138,7 +138,7 @@ def validate_snapshot(
     item_spellings = set(title_owner) | set(alias_owner)
     cand_seen = set()
     for cand in candidates:
-        norm = normalize_title(cand["name"])
+        norm = spelling_key(cand["name"])
         if norm in item_spellings:
             errors.append(f"candidates: {cand['name']!r} matches an item's title or alias")
         if norm in cand_seen:

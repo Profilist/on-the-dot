@@ -99,6 +99,7 @@ Owns: `src/`. **Branch from `board-redesign`**, which has the current visual dir
 (flat, inked puzzle style). Keep to logic and new components; don't restyle the board.
 
 - Start screen (puzzle number, countdown, Start), category + anchor clue reveal, 30-second ring, timeout ✕, hits showing their number, autocomplete from `suggestionPool`, resume after reload, results lock until `endsAt`, share text with the puzzle number, "new category" button removed.
+- Results show the snapshot's source credit (`category.sourceNote`-style text, e.g. "Data from Steam; not endorsed by Valve" with a link to Steam). Steam's API terms require it on any page showing Steam data.
 - Build against a mock implementing `contracts.ts` until C lands; swap in the real API behind one module.
 
 ### E. Content pipeline

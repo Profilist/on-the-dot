@@ -1,8 +1,8 @@
 """Text normalization and an approximate fuzzy-collision check.
 
 ``normalize_title`` mirrors ``normalizeTitle`` in
-supabase/functions/_shared/matcher.ts (Step 0 version). Track B owns that
-function and may refine it; the importer re-normalizes everything with the real
+supabase/functions/_shared/matcher.ts. Track B owns that
+function; tests/test_text.py checks parity against it when node is available; the importer re-normalizes everything with the real
 one, so a drift here only affects the pipeline's own warnings.
 
 ``find_fuzzy_collisions`` is a deliberately simple approximation of the
@@ -22,17 +22,36 @@ from typing import Dict, Iterable, List, Sequence, Tuple
 MIN_FUZZY_WORD = 6
 
 
+# Letters that Unicode decomposition does not fold to plain Latin (same table as matcher.ts).
+_LETTER_FOLDS = {
+    "ß": "ss", "æ": "ae", "œ": "oe", "ø": "o", "ł": "l",
+    "đ": "d", "ð": "d", "þ": "th", "ı": "i", "ħ": "h",
+}
+
+
 def normalize_title(text: str) -> str:
-    folded = unicodedata.normalize("NFKD", text)
-    folded = "".join(ch for ch in folded if not unicodedata.category(ch).startswith("M"))
-    folded = folded.lower().replace("&", " and ")
-    kept = "".join(
-        ch if (ch.isspace() or unicodedata.category(ch)[0] in ("L", "N")) else "" for ch in folded
-    )
-    kept = re.sub(r"\s+", " ", kept).strip()
-    if kept.startswith("the "):
-        kept = kept[4:]
-    return kept
+    """Mirror of normalizeTitle in matcher.ts. Keep the two in step.
+
+    Latin accents fold (é -> e) but marks other scripts need, such as Japanese
+    dakuten, are kept; hyphens, dashes, slashes and underscores become spaces.
+    """
+    s = unicodedata.normalize("NFKD", text).lower()
+    s = "".join(ch for ch in s if not ("\u0300" <= ch <= "\u036f"))
+    s = "".join(_LETTER_FOLDS.get(ch, ch) for ch in s)
+    s = unicodedata.normalize("NFC", s)
+    s = s.replace("&", " and ")
+    s = "".join(" " if (unicodedata.category(ch) == "Pd" or ch in "/_\\") else ch for ch in s)
+    s = "".join(ch if (ch.isspace() or unicodedata.category(ch)[0] in "LMN") else "" for ch in s)
+    s = re.sub(r"\s+", " ", s).strip()
+    if s.startswith("the "):
+        s = s[4:]
+    return s
+
+
+def spelling_key(text: str) -> str:
+    """What the matcher compares: the normalized title with spaces removed
+    (compactTitle in matcher.ts), so "Spider Man" and "Spiderman" are one spelling."""
+    return normalize_title(text).replace(" ", "")
 
 
 def within_one_edit(a: str, b: str) -> bool:
