@@ -1,0 +1,3 @@
+# Runtime dependencies for the content pipeline. Python 3.9+.
+requests>=2.31,<3
+jsonschema>=4.18,<5

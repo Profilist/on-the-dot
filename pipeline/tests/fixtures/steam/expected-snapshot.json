@@ -1,0 +1,1172 @@
+{
+  "category": {
+    "slug": "steam-most-played",
+    "displayName": "Most-played Steam games",
+    "family": "gaming",
+    "metricLabel": "players online",
+    "metricFormat": "compact",
+    "difficulty": 3,
+    "sourceNote": "Players in game on Steam at the snapshot time, from the Steam Web API. Software and tools are left out. Data from Steam; not endorsed by Valve."
+  },
+  "asOf": "2026-12-02T06:33:24Z",
+  "sources": [
+    "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/",
+    "https://api.steampowered.com/ISteamChartsService/GetGamesByConcurrentPlayers/v1/",
+    "https://store.steampowered.com/charts/mostplayed"
+  ],
+  "items": [
+    {
+      "rank": 1,
+      "title": "Counter-Strike 2",
+      "metricValue": 476451,
+      "aliases": [
+        "CS2",
+        "Counter Strike 2",
+        "CS",
+        "CSGO",
+        "Counter-Strike: Global Offensive"
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "Dota 2",
+      "metricValue": 421379,
+      "aliases": [
+        "Dota"
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "Bongo Cat",
+      "metricValue": 183700,
+      "aliases": []
+    },
+    {
+      "rank": 4,
+      "title": "ROB RUN",
+      "metricValue": 148920,
+      "aliases": []
+    },
+    {
+      "rank": 5,
+      "title": "Deadlock",
+      "metricValue": 123237,
+      "aliases": []
+    },
+    {
+      "rank": 6,
+      "title": "Team Fortress 2",
+      "metricValue": 97702,
+      "aliases": [
+        "TF2"
+      ]
+    },
+    {
+      "rank": 7,
+      "title": "Apex Legends",
+      "metricValue": 75529,
+      "aliases": [
+        "Apex"
+      ]
+    },
+    {
+      "rank": 8,
+      "title": "Slay the Spire 2",
+      "metricValue": 67526,
+      "aliases": [
+        "Slay the Spire II"
+      ]
+    },
+    {
+      "rank": 9,
+      "title": "Grand Theft Auto V Enhanced",
+      "metricValue": 56989,
+      "aliases": [
+        "GTA V",
+        "GTA 5",
+        "Grand Theft Auto V",
+        "Grand Theft Auto 5",
+        "GTA V Enhanced"
+      ]
+    },
+    {
+      "rank": 10,
+      "title": "Desktop Wallet Heroes",
+      "metricValue": 55691,
+      "aliases": []
+    },
+    {
+      "rank": 11,
+      "title": "TBH: Task Bar Hero",
+      "metricValue": 54234,
+      "aliases": []
+    },
+    {
+      "rank": 12,
+      "title": "Call of Duty",
+      "metricValue": 53660,
+      "aliases": [
+        "COD",
+        "Call of Duty: Warzone",
+        "Warzone",
+        "Black Ops 7",
+        "Modern Warfare III"
+      ]
+    },
+    {
+      "rank": 13,
+      "title": "Cyberpunk 2077",
+      "metricValue": 48959,
+      "aliases": []
+    },
+    {
+      "rank": 14,
+      "title": "Tom Clancy's Rainbow Six Siege",
+      "metricValue": 47923,
+      "aliases": [
+        "Rainbow Six Siege",
+        "Rainbow Six",
+        "R6",
+        "R6 Siege",
+        "Siege",
+        "Rainbow Six Siege X"
+      ]
+    },
+    {
+      "rank": 15,
+      "title": "Red Dead Redemption 2",
+      "metricValue": 44385,
+      "aliases": [
+        "RDR2",
+        "Red Dead 2",
+        "Red Dead Redemption II"
+      ]
+    },
+    {
+      "rank": 16,
+      "title": "VRChat",
+      "metricValue": 40575,
+      "aliases": []
+    },
+    {
+      "rank": 17,
+      "title": "Warframe",
+      "metricValue": 40393,
+      "aliases": []
+    },
+    {
+      "rank": 18,
+      "title": "Rust",
+      "metricValue": 39921,
+      "aliases": []
+    },
+    {
+      "rank": 19,
+      "title": "Delta Force",
+      "metricValue": 39470,
+      "aliases": []
+    },
+    {
+      "rank": 20,
+      "title": "Grand Theft Auto V Legacy",
+      "metricValue": 38571,
+      "aliases": [
+        "GTA V Legacy",
+        "GTA 5 Legacy"
+      ]
+    },
+    {
+      "rank": 21,
+      "title": "Marvel Rivals",
+      "metricValue": 38545,
+      "aliases": []
+    },
+    {
+      "rank": 22,
+      "title": "Phantom Blade Zero",
+      "metricValue": 36740,
+      "aliases": []
+    },
+    {
+      "rank": 23,
+      "title": "AION 2",
+      "metricValue": 35910,
+      "aliases": []
+    },
+    {
+      "rank": 24,
+      "title": "Stardew Valley",
+      "metricValue": 35504,
+      "aliases": []
+    },
+    {
+      "rank": 25,
+      "title": "Probably Stolen - Cyberpunk Shopkeeper Sim",
+      "metricValue": 31902,
+      "aliases": []
+    },
+    {
+      "rank": 26,
+      "title": "Limbus Company",
+      "metricValue": 30775,
+      "aliases": []
+    },
+    {
+      "rank": 27,
+      "title": "Dead by Daylight",
+      "metricValue": 30016,
+      "aliases": [
+        "DBD"
+      ]
+    },
+    {
+      "rank": 28,
+      "title": "War Thunder",
+      "metricValue": 29310,
+      "aliases": []
+    },
+    {
+      "rank": 29,
+      "title": "Overwatch",
+      "metricValue": 27820,
+      "aliases": [
+        "Overwatch 2",
+        "OW2"
+      ]
+    },
+    {
+      "rank": 30,
+      "title": "PUBG: BATTLEGROUNDS",
+      "metricValue": 26385,
+      "aliases": [
+        "PUBG",
+        "PlayerUnknown's Battlegrounds",
+        "Battlegrounds"
+      ]
+    },
+    {
+      "rank": 31,
+      "title": "Baldur's Gate 3",
+      "metricValue": 24020,
+      "aliases": [
+        "BG3",
+        "Baldur's Gate III"
+      ]
+    },
+    {
+      "rank": 32,
+      "title": "Zenless Zone Zero",
+      "metricValue": 23843,
+      "aliases": [
+        "ZZZ"
+      ]
+    },
+    {
+      "rank": 33,
+      "title": "WARDOGS",
+      "metricValue": 23503,
+      "aliases": []
+    },
+    {
+      "rank": 34,
+      "title": "Don't Starve Together",
+      "metricValue": 22513,
+      "aliases": [
+        "DST"
+      ]
+    },
+    {
+      "rank": 35,
+      "title": "Geometry Dash",
+      "metricValue": 21762,
+      "aliases": []
+    },
+    {
+      "rank": 36,
+      "title": "Melvor Idle 2: A RuneScape Adventure",
+      "metricValue": 21573,
+      "aliases": []
+    },
+    {
+      "rank": 37,
+      "title": "Football Manager 27",
+      "metricValue": 20607,
+      "aliases": [
+        "FM27",
+        "FM 27"
+      ]
+    },
+    {
+      "rank": 38,
+      "title": "Project Zomboid",
+      "metricValue": 20194,
+      "aliases": [
+        "Zomboid"
+      ]
+    },
+    {
+      "rank": 39,
+      "title": "The Binding of Isaac: Rebirth",
+      "metricValue": 19957,
+      "aliases": [
+        "Binding of Isaac",
+        "Isaac"
+      ]
+    },
+    {
+      "rank": 40,
+      "title": "Sid Meier’s Civilization VI",
+      "metricValue": 19917,
+      "aliases": [
+        "Civilization VI",
+        "Civ 6",
+        "Civ VI",
+        "Civilization 6"
+      ]
+    },
+    {
+      "rank": 41,
+      "title": "RimWorld",
+      "metricValue": 19547,
+      "aliases": []
+    },
+    {
+      "rank": 42,
+      "title": "ARC Raiders",
+      "metricValue": 19468,
+      "aliases": []
+    },
+    {
+      "rank": 43,
+      "title": "NARAKA: BLADEPOINT",
+      "metricValue": 18496,
+      "aliases": [
+        "Naraka"
+      ]
+    },
+    {
+      "rank": 44,
+      "title": "Terraria",
+      "metricValue": 18359,
+      "aliases": []
+    },
+    {
+      "rank": 45,
+      "title": "Hearts of Iron IV",
+      "metricValue": 18347,
+      "aliases": [
+        "HOI4",
+        "Hearts of Iron 4"
+      ]
+    },
+    {
+      "rank": 46,
+      "title": "The Elder Scrolls V: Skyrim Special Edition",
+      "metricValue": 18290,
+      "aliases": [
+        "Skyrim",
+        "Skyrim Special Edition",
+        "Elder Scrolls V: Skyrim"
+      ]
+    },
+    {
+      "rank": 47,
+      "title": "Palworld",
+      "metricValue": 18052,
+      "aliases": []
+    },
+    {
+      "rank": 48,
+      "title": "MapleStory",
+      "metricValue": 17708,
+      "aliases": []
+    },
+    {
+      "rank": 49,
+      "title": "Deskrawl: Idle ARPG",
+      "metricValue": 17065,
+      "aliases": []
+    },
+    {
+      "rank": 50,
+      "title": "Path of Exile",
+      "metricValue": 16667,
+      "aliases": [
+        "POE",
+        "Path of Exile 1"
+      ]
+    },
+    {
+      "rank": 51,
+      "title": "EA SPORTS FC 27",
+      "metricValue": 16535,
+      "aliases": [
+        "FC 27",
+        "FIFA 27",
+        "EA FC 27"
+      ]
+    },
+    {
+      "rank": 52,
+      "title": "Diablo IV",
+      "metricValue": 16177,
+      "aliases": [
+        "Diablo 4"
+      ]
+    },
+    {
+      "rank": 53,
+      "title": "Unturned",
+      "metricValue": 16092,
+      "aliases": []
+    },
+    {
+      "rank": 54,
+      "title": "Left 4 Dead 2",
+      "metricValue": 16075,
+      "aliases": []
+    },
+    {
+      "rank": 55,
+      "title": "DayZ",
+      "metricValue": 15719,
+      "aliases": []
+    },
+    {
+      "rank": 56,
+      "title": "Subnautica 2",
+      "metricValue": 15465,
+      "aliases": []
+    },
+    {
+      "rank": 57,
+      "title": "Escape from Tarkov",
+      "metricValue": 15449,
+      "aliases": [
+        "Tarkov",
+        "EFT"
+      ]
+    },
+    {
+      "rank": 58,
+      "title": "The Sims 4",
+      "metricValue": 15406,
+      "aliases": [
+        "The Sims"
+      ]
+    },
+    {
+      "rank": 59,
+      "title": "Valheim",
+      "metricValue": 15291,
+      "aliases": []
+    },
+    {
+      "rank": 60,
+      "title": "ELDEN RING",
+      "metricValue": 14792,
+      "aliases": []
+    },
+    {
+      "rank": 61,
+      "title": "Destiny 2",
+      "metricValue": 14470,
+      "aliases": []
+    },
+    {
+      "rank": 62,
+      "title": "Mount & Blade II: Bannerlord",
+      "metricValue": 13884,
+      "aliases": [
+        "Bannerlord",
+        "Mount and Blade 2: Bannerlord",
+        "Mount & Blade 2"
+      ]
+    },
+    {
+      "rank": 63,
+      "title": "HELLDIVERS 2",
+      "metricValue": 13759,
+      "aliases": [
+        "Helldivers II"
+      ]
+    },
+    {
+      "rank": 64,
+      "title": "Total War: WARHAMMER III",
+      "metricValue": 13677,
+      "aliases": [
+        "Total War Warhammer 3",
+        "Warhammer III",
+        "TW Warhammer 3"
+      ]
+    },
+    {
+      "rank": 65,
+      "title": "Garry's Mod",
+      "metricValue": 13655,
+      "aliases": [
+        "GMod"
+      ]
+    },
+    {
+      "rank": 66,
+      "title": "Battlefield 6",
+      "metricValue": 12959,
+      "aliases": [
+        "BF6"
+      ]
+    },
+    {
+      "rank": 67,
+      "title": "FINAL FANTASY XIV Online",
+      "metricValue": 12893,
+      "aliases": [
+        "FFXIV",
+        "FF14",
+        "Final Fantasy 14",
+        "Final Fantasy XIV"
+      ]
+    },
+    {
+      "rank": 68,
+      "title": "Crimson Desert",
+      "metricValue": 12574,
+      "aliases": [
+        "Crimson Desert Enhanced"
+      ]
+    },
+    {
+      "rank": 69,
+      "title": "Umamusume: Pretty Derby",
+      "metricValue": 12461,
+      "aliases": [
+        "Umamusume",
+        "Uma Musume"
+      ]
+    },
+    {
+      "rank": 70,
+      "title": "Bloons TD 6",
+      "metricValue": 12440,
+      "aliases": [
+        "BTD6",
+        "Bloons",
+        "Bloons TD"
+      ]
+    },
+    {
+      "rank": 71,
+      "title": "ARK: Survival Ascended",
+      "metricValue": 12075,
+      "aliases": [
+        "ASA",
+        "Ark Ascended"
+      ]
+    },
+    {
+      "rank": 72,
+      "title": "Euro Truck Simulator 2",
+      "metricValue": 11754,
+      "aliases": [
+        "ETS2",
+        "Euro Truck Simulator"
+      ]
+    },
+    {
+      "rank": 73,
+      "title": "7 Days to Die",
+      "metricValue": 11731,
+      "aliases": []
+    },
+    {
+      "rank": 74,
+      "title": "Crusader Kings III",
+      "metricValue": 11728,
+      "aliases": [
+        "CK3",
+        "Crusader Kings 3"
+      ]
+    },
+    {
+      "rank": 75,
+      "title": "NBA 2K27",
+      "metricValue": 11654,
+      "aliases": [
+        "2K27"
+      ]
+    },
+    {
+      "rank": 76,
+      "title": "Black Desert",
+      "metricValue": 11475,
+      "aliases": [
+        "Black Desert Online",
+        "BDO"
+      ]
+    },
+    {
+      "rank": 77,
+      "title": "The Isle",
+      "metricValue": 11427,
+      "aliases": []
+    },
+    {
+      "rank": 78,
+      "title": "[WoG] War of Genesis: Idle Loot",
+      "metricValue": 11357,
+      "aliases": []
+    },
+    {
+      "rank": 79,
+      "title": "PAYDAY 2",
+      "metricValue": 11281,
+      "aliases": []
+    },
+    {
+      "rank": 80,
+      "title": "Aniimo",
+      "metricValue": 11280,
+      "aliases": []
+    },
+    {
+      "rank": 81,
+      "title": "Enshrouded",
+      "metricValue": 11133,
+      "aliases": []
+    },
+    {
+      "rank": 82,
+      "title": "Kingdom Come: Deliverance II",
+      "metricValue": 10933,
+      "aliases": [
+        "KCD2",
+        "Kingdom Come Deliverance 2"
+      ]
+    },
+    {
+      "rank": 83,
+      "title": "Street Fighter 6",
+      "metricValue": 10629,
+      "aliases": [
+        "SF6"
+      ]
+    },
+    {
+      "rank": 84,
+      "title": "Once Human",
+      "metricValue": 10554,
+      "aliases": []
+    },
+    {
+      "rank": 85,
+      "title": "Age of Empires II: Definitive Edition",
+      "metricValue": 10464,
+      "aliases": [
+        "AOE2",
+        "Age of Empires 2",
+        "Age of Empires II",
+        "AoE II"
+      ]
+    },
+    {
+      "rank": 86,
+      "title": "The Witcher 3: Wild Hunt",
+      "metricValue": 10251,
+      "aliases": [
+        "Witcher 3",
+        "The Witcher"
+      ]
+    },
+    {
+      "rank": 87,
+      "title": "Warhammer 40,000: Space Marine 2",
+      "metricValue": 10110,
+      "aliases": [
+        "Space Marine 2"
+      ]
+    },
+    {
+      "rank": 88,
+      "title": "R.E.P.O.",
+      "metricValue": 9975,
+      "aliases": []
+    },
+    {
+      "rank": 89,
+      "title": "Rocket League",
+      "metricValue": 9959,
+      "aliases": [
+        "RL"
+      ]
+    },
+    {
+      "rank": 90,
+      "title": "MIR4",
+      "metricValue": 9929,
+      "aliases": []
+    },
+    {
+      "rank": 91,
+      "title": "It Takes Two",
+      "metricValue": 9850,
+      "aliases": []
+    },
+    {
+      "rank": 92,
+      "title": "Artifact",
+      "metricValue": 9753,
+      "aliases": []
+    },
+    {
+      "rank": 93,
+      "title": "Arena Breakout: Infinite",
+      "metricValue": 9442,
+      "aliases": [
+        "Arena Breakout"
+      ]
+    },
+    {
+      "rank": 94,
+      "title": "Monster Hunter Wilds",
+      "metricValue": 9352,
+      "aliases": [
+        "MH Wilds"
+      ]
+    },
+    {
+      "rank": 95,
+      "title": "Yu-Gi-Oh! Master Duel",
+      "metricValue": 9192,
+      "aliases": [
+        "Master Duel"
+      ]
+    },
+    {
+      "rank": 96,
+      "title": "Stellaris",
+      "metricValue": 9156,
+      "aliases": []
+    },
+    {
+      "rank": 97,
+      "title": "ARK: Survival Evolved",
+      "metricValue": 8950,
+      "aliases": [
+        "ARK"
+      ]
+    },
+    {
+      "rank": 98,
+      "title": "Factorio",
+      "metricValue": 8831,
+      "aliases": []
+    },
+    {
+      "rank": 99,
+      "title": "Hollow Knight: Silksong",
+      "metricValue": 8733,
+      "aliases": [
+        "Silksong"
+      ]
+    },
+    {
+      "rank": 100,
+      "title": "BeamNG.drive",
+      "metricValue": 8596,
+      "aliases": [
+        "BeamNG"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "name": "Brotato",
+      "metricValue": 8537
+    },
+    {
+      "name": "EA SPORTS FC 26",
+      "metricValue": 8353
+    },
+    {
+      "name": "Farming Simulator 25",
+      "metricValue": 8271
+    },
+    {
+      "name": "Sid Meier's Civilization V",
+      "metricValue": 8111
+    },
+    {
+      "name": "Satisfactory",
+      "metricValue": 7749
+    },
+    {
+      "name": "THE FINALS",
+      "metricValue": 7567
+    },
+    {
+      "name": "Forza Horizon 6",
+      "metricValue": 7486
+    },
+    {
+      "name": "eFootball",
+      "metricValue": 7457
+    },
+    {
+      "name": "Monster Hunter: World",
+      "metricValue": 7101
+    },
+    {
+      "name": "PEAK",
+      "metricValue": 6959
+    },
+    {
+      "name": "Black Myth: Wukong",
+      "metricValue": 6932
+    },
+    {
+      "name": "Path of Exile 2",
+      "metricValue": 6921
+    },
+    {
+      "name": "Risk of Rain 2",
+      "metricValue": 6289
+    },
+    {
+      "name": "Hogwarts Legacy",
+      "metricValue": 6207
+    },
+    {
+      "name": "Brawlhalla",
+      "metricValue": 6171
+    },
+    {
+      "name": "World of Warships",
+      "metricValue": 5900
+    },
+    {
+      "name": "Forza Horizon 5",
+      "metricValue": 5665
+    },
+    {
+      "name": "Balatro",
+      "metricValue": 5392
+    },
+    {
+      "name": "Counter-Strike",
+      "metricValue": 5335
+    },
+    {
+      "name": "Cities: Skylines",
+      "metricValue": 5250
+    },
+    {
+      "name": "Phasmophobia",
+      "metricValue": 5056
+    },
+    {
+      "name": "No Man's Sky",
+      "metricValue": 5030
+    },
+    {
+      "name": "Battlefield 1",
+      "metricValue": 4900
+    },
+    {
+      "name": "Resident Evil 4",
+      "metricValue": 4796
+    },
+    {
+      "name": "Slay the Spire",
+      "metricValue": 4742
+    },
+    {
+      "name": "Europa Universalis IV",
+      "metricValue": 4734
+    },
+    {
+      "name": "Battlefield V",
+      "metricValue": 4663
+    },
+    {
+      "name": "Assetto Corsa",
+      "metricValue": 4302
+    },
+    {
+      "name": "Ready or Not",
+      "metricValue": 4228
+    },
+    {
+      "name": "Schedule I",
+      "metricValue": 4200
+    },
+    {
+      "name": "Wuthering Waves",
+      "metricValue": 4020
+    },
+    {
+      "name": "FINAL FANTASY VII REMAKE INTERGRADE",
+      "metricValue": 3710
+    },
+    {
+      "name": "Lost Ark",
+      "metricValue": 3619
+    },
+    {
+      "name": "Hades",
+      "metricValue": 3482
+    },
+    {
+      "name": "Ghost of Tsushima",
+      "metricValue": 3461
+    },
+    {
+      "name": "Aimlabs",
+      "metricValue": 3362
+    },
+    {
+      "name": "Deep Rock Galactic",
+      "metricValue": 3285
+    },
+    {
+      "name": "Sons Of The Forest",
+      "metricValue": 3145
+    },
+    {
+      "name": "Split Fiction",
+      "metricValue": 3068
+    },
+    {
+      "name": "Raft",
+      "metricValue": 2983
+    },
+    {
+      "name": "Arma 3",
+      "metricValue": 2941
+    },
+    {
+      "name": "Hunt: Showdown 1896",
+      "metricValue": 2907
+    },
+    {
+      "name": "Halo: The Master Chief Collection",
+      "metricValue": 2777
+    },
+    {
+      "name": "Marvel’s Spider-Man Remastered",
+      "metricValue": 2594
+    },
+    {
+      "name": "Sea of Thieves",
+      "metricValue": 2492
+    },
+    {
+      "name": "Dying Light",
+      "metricValue": 2379
+    },
+    {
+      "name": "Starfield",
+      "metricValue": 2339
+    },
+    {
+      "name": "Among Us",
+      "metricValue": 2310
+    },
+    {
+      "name": "Clair Obscur: Expedition 33",
+      "metricValue": 2190
+    },
+    {
+      "name": "Dyson Sphere Program",
+      "metricValue": 2074
+    },
+    {
+      "name": "Days Gone",
+      "metricValue": 2068
+    },
+    {
+      "name": "God of War",
+      "metricValue": 2048
+    },
+    {
+      "name": "Guild Wars 2",
+      "metricValue": 2023
+    },
+    {
+      "name": "Lethal Company",
+      "metricValue": 2007
+    },
+    {
+      "name": "HITMAN World of Assassination",
+      "metricValue": 1932
+    },
+    {
+      "name": "ULTRAKILL",
+      "metricValue": 1618
+    },
+    {
+      "name": "Vampire Survivors",
+      "metricValue": 1586
+    },
+    {
+      "name": "ICARUS",
+      "metricValue": 1565
+    },
+    {
+      "name": "God of War Ragnarök",
+      "metricValue": 1558
+    },
+    {
+      "name": "The Forest",
+      "metricValue": 1491
+    },
+    {
+      "name": "The Last of Us Part I",
+      "metricValue": 1444
+    },
+    {
+      "name": "SILENT HILL 2",
+      "metricValue": 1351
+    },
+    {
+      "name": "Counter-Strike: Source",
+      "metricValue": 1241
+    },
+    {
+      "name": "Forza Horizon 4",
+      "metricValue": 1193
+    },
+    {
+      "name": "EA SPORTS FC 25",
+      "metricValue": 1048
+    },
+    {
+      "name": "Halo Infinite",
+      "metricValue": 1036
+    },
+    {
+      "name": "STALZONE",
+      "metricValue": 1033
+    },
+    {
+      "name": "Resident Evil Village",
+      "metricValue": 898
+    },
+    {
+      "name": "STAR WARS Jedi: Survivor",
+      "metricValue": 717
+    },
+    {
+      "name": "Stumble Guys",
+      "metricValue": 669
+    },
+    {
+      "name": "Portal 2",
+      "metricValue": 663
+    },
+    {
+      "name": "Battlefield 2042",
+      "metricValue": 655
+    },
+    {
+      "name": "Marvel’s Spider-Man: Miles Morales",
+      "metricValue": 645
+    },
+    {
+      "name": "Crusader Kings II",
+      "metricValue": 590
+    },
+    {
+      "name": "Undertale",
+      "metricValue": 586
+    },
+    {
+      "name": "Crab Game",
+      "metricValue": 482
+    },
+    {
+      "name": "Dwarf Fortress",
+      "metricValue": 415
+    },
+    {
+      "name": "VEIN",
+      "metricValue": 384
+    },
+    {
+      "name": "Paladins",
+      "metricValue": 381
+    },
+    {
+      "name": "Liar's Bar",
+      "metricValue": 371
+    },
+    {
+      "name": "Content Warning",
+      "metricValue": 345
+    },
+    {
+      "name": "NBA 2K23",
+      "metricValue": 319
+    },
+    {
+      "name": "OMORI",
+      "metricValue": 285
+    },
+    {
+      "name": "Fall Guys",
+      "metricValue": 190
+    },
+    {
+      "name": "New World",
+      "metricValue": 117
+    }
+  ],
+  "review": {
+    "nearTies": [
+      {
+        "ranks": [
+          88,
+          89
+        ],
+        "gapPercent": 0.16
+      },
+      {
+        "ranks": [
+          89,
+          90
+        ],
+        "gapPercent": 0.301
+      },
+      {
+        "ranks": [
+          90,
+          91
+        ],
+        "gapPercent": 0.796
+      },
+      {
+        "ranks": [
+          91,
+          92
+        ],
+        "gapPercent": 0.985
+      },
+      {
+        "ranks": [
+          93,
+          94
+        ],
+        "gapPercent": 0.953
+      },
+      {
+        "ranks": [
+          95,
+          96
+        ],
+        "gapPercent": 0.392
+      }
+    ],
+    "fuzzyCollisions": [],
+    "approvedBy": null
+  }
+}
