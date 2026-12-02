@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useMemo, type ReactNode } from 'react'
+import { useState, useCallback, useEffect, type ReactNode } from 'react'
 import { motion, AnimatePresence, useAnimate, useReducedMotion } from 'framer-motion'
 import { GUESS_SECONDS, type PuzzleInfo, type SessionState } from '../../../supabase/functions/_shared/contracts.ts'
 import { GuessInput } from './components/GuessInput'
@@ -220,10 +220,6 @@ function PlayView({ session, game }: { session: SessionState; game: DailyGame })
 
   const toast = verdict && guesses[verdict.index] ? { id: verdict.id, guess: guesses[verdict.index] } : null
   const title = categoryTitle(category.displayName)
-  const guessed = useMemo(
-    () => guesses.flatMap(g => [g.text, g.title ?? '']).filter(Boolean),
-    [guesses],
-  )
   const error = game.actionError
   const showHint = () => {
     // Tapping the button took focus (and a phone's keyboard) from the field: give it back.
@@ -251,8 +247,6 @@ function PlayView({ session, game }: { session: SessionState; game: DailyGame })
           disabled={!playing}
           busy={game.busy}
           placeholder={guesses.length > 0 ? 'Next guess' : 'Type a guess'}
-          pool={session.suggestionPool}
-          exclude={guessed}
           round={guesses.length}
           adornment={
             timed && playing && session.guessDeadline ? (

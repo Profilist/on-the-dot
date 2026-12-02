@@ -12,7 +12,10 @@ import addFormatsModule from 'ajv-formats'
 import type { ContentSnapshot, MetricFormat } from '../../supabase/functions/_shared/contracts.ts'
 import { compactTitle, normalizeTitle, withFuzzyFlags } from '../../supabase/functions/_shared/matcher.ts'
 
-/** Below this many off-list candidates the autocomplete pool gives answers away. */
+/**
+ * Below this many off-list candidates, plausible wrong guesses are more likely to
+ * be typo-corrected into a list entry instead of being a clean miss.
+ */
 export const MIN_CANDIDATES = 50
 
 /** Placeholder clue the legacy converter writes; schedule refuses it. */

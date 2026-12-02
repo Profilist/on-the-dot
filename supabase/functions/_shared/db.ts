@@ -6,7 +6,7 @@
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.49.1'
 import type { CategoryInfo, GuessResult, MetricFormat, TimerVariant } from './contracts.ts'
 import { serviceCredentials } from './config.ts'
-import { buildGameList, buildSuggestionPool, type GameList, type ListItem } from './game.ts'
+import { buildGameList, type GameList, type ListItem } from './game.ts'
 import { ApiFailure } from './http.ts'
 import { computeStreak, type Streak } from './streak.ts'
 
@@ -97,7 +97,6 @@ export interface Snapshot {
   /** snapshots.anchor_clue: the content file's own clue, if any. */
   anchorClue: string | null
   list: GameList
-  suggestionPool: string[]
 }
 
 const snapshotCache = new Map<number, Promise<Snapshot>>()
@@ -172,10 +171,6 @@ async function fetchSnapshot(db: Db, snapshotId: number): Promise<Snapshot> {
     },
     anchorClue: (snap.anchor_clue as string | null) ?? null,
     list: buildGameList(items, candidateRows.map((c) => String(c.normalized))),
-    suggestionPool: buildSuggestionPool(
-      items.map((i) => i.title),
-      candidateRows.map((c) => String(c.name)),
-    ),
   }
 }
 

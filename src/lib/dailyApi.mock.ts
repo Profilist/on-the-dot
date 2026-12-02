@@ -19,7 +19,6 @@ import {
 } from '../../supabase/functions/_shared/contracts.ts'
 import {
   buildGameList,
-  buildSuggestionPool,
   guessDeadline,
   hitItems,
   isFinished,
@@ -197,7 +196,6 @@ interface MockSession {
 
 export function createMockApi(opts: MockOptions): DailyApi {
   const list = buildList()
-  const pool = buildSuggestionPool(list.items.map((i) => i.title), OFF_LIST)
   const clock: ClockConfig = { guessSeconds: opts.guessSeconds, graceSeconds: 3 }
   const sessions = new Map<string, MockSession>()
   const latency = opts.latencyMs ?? 250
@@ -235,7 +233,6 @@ export function createMockApi(opts: MockOptions): DailyApi {
       category: CATEGORY,
       anchorClue: s.hintUsed || finished ? anchorClue : null,
       hintUsed: s.hintUsed,
-      suggestionPool: pool,
       guesses: s.play.guesses,
       status: finished ? 'finished' : 'playing',
       score: s.play.score,

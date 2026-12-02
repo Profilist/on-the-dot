@@ -108,11 +108,6 @@ export interface SessionState {
   anchorClue: string | null
   /** True once the player asked for the hint while playing. */
   hintUsed: boolean
-  /**
-   * Every name the autocomplete may suggest: items and off-list candidates,
-   * mixed and sorted alphabetically, so it never reveals which are on the list.
-   */
-  suggestionPool: string[]
   guesses: GuessResult[]
   status: SessionStatus
   score: number
@@ -240,7 +235,7 @@ export interface ContentSnapshot {
   sources: string[]
   /** Exactly the entries ranked 1–100. Ties share a rank. */
   items: ContentItem[]
-  /** Considered but off the list. At least 50, so autocomplete stays spoiler-free. */
+  /** Considered but off the list. At least 50: an exact match is a clean miss, never corrected into a list entry. */
   candidates: ContentCandidate[]
   /** Overrides the generated "#100 has …" clue. Required when metricFormat is 'none'. */
   anchorClue?: string
