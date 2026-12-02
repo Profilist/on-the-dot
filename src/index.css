@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 /*
- * One red, and it belongs to the dot. Everything else is paper, ink and
- * the greys between them, so red only shows up when you are close to #100.
+ * The page is quiet paper and ink so the board can be loud. The board is a
+ * dark pegboard; guesses light up on it from cold slate, through amber and
+ * orange, to the dot's red. Red still only means one thing: close to #100.
  */
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
@@ -17,6 +18,17 @@
   --color-line: #e7e6e1;
   --color-line-on: #d3d2cc;
   --color-dot: #ff2c2c;
+
+  /* heat, coldest to hottest: an unlit bulb warming up to the dot */
+  --color-cold: #9aa0ab;
+  --color-warm: #f7cf48;
+  --color-hot: #ff8a2a;
+
+  /* the pegboard */
+  --color-board: #161618;
+  --color-board-edge: #2a2a2e;
+  --color-hole: rgb(255 255 255 / 0.12);
+  --color-board-mute: rgb(255 255 255 / 0.38);
 
   --ease-dot: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-raise: cubic-bezier(0.2, 0.9, 0.3, 1.25);
@@ -81,8 +93,60 @@ body {
   animation: dot-in 0.7s var(--ease-dot) both;
 }
 
+/* An empty hole on the pegboard: a little recessed. */
+.hole {
+  background: var(--color-hole);
+  box-shadow: inset 0 1px 1.5px rgb(0 0 0 / 0.7);
+}
+
+/* #100 breathes slowly until something lands on it. */
+@keyframes target-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgb(255 44 44 / 0), 0 0 10px 1px rgb(255 44 44 / 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgb(255 44 44 / 0.12), 0 0 18px 4px rgb(255 44 44 / 0.45);
+  }
+}
+.target-pulse {
+  animation: target-pulse 2.6s ease-in-out infinite;
+}
+
+/* Sparks thrown off a peg that lands on the dot (direction set inline). */
+@keyframes spark {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(0.2);
+  }
+}
+.spark {
+  animation: spark 0.75s cubic-bezier(0.15, 0.7, 0.3, 1) both;
+}
+
+/* A bullseye on #100 sends a wave across every hole on the board. */
+@keyframes hole-wave {
+  0%, 100% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(2.1);
+    background: var(--color-dot);
+    box-shadow: 0 0 10px 2px rgb(255 44 44 / 0.6);
+  }
+}
+.hole-wave {
+  animation: hole-wave 0.9s var(--ease-dot) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .dot-in {
+  .dot-in,
+  .target-pulse,
+  .spark,
+  .hole-wave {
     animation: none;
   }
   .raise {

@@ -13,13 +13,15 @@ interface GameBarProps {
   helpOpen: boolean
   onHelpChange: (open: boolean) => void
   category: string
+  /** Days in a row played. */
+  streak?: number
 }
 
 /**
  * Floating pill at the top: the mark, your four guesses as coloured pips,
  * a new-category control and help. It stays put while the page changes.
  */
-export function GameBar({ guesses, inProgress, onNewCategory, helpOpen, onHelpChange, category }: GameBarProps) {
+export function GameBar({ guesses, inProgress, onNewCategory, helpOpen, onHelpChange, category, streak = 0 }: GameBarProps) {
   const [confirming, setConfirming] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
 
@@ -70,6 +72,22 @@ export function GameBar({ guesses, inProgress, onNewCategory, helpOpen, onHelpCh
           return <Pip key={i} guess={g} />
         })}
       </div>
+
+      {streak > 0 && (
+        <span
+          className="hidden items-center gap-1 font-tech-mono text-sm tabular text-hot sm:inline-flex"
+          title={`${streak} day streak`}
+          aria-label={`${streak} day streak`}
+        >
+          <svg viewBox="0 0 12 14" className="h-3.5 w-3" aria-hidden>
+            <path
+              d="M6 0c.4 2.2 2 3.3 3.2 4.8A5 5 0 0 1 6 14a5 5 0 0 1-4.9-6.1C1.5 6 2.6 5 3.3 3.9c.2 1 .7 1.8 1.5 2.2C4.6 3.9 5 1.8 6 0Z"
+              fill="currentColor"
+            />
+          </svg>
+          {streak}
+        </span>
+      )}
 
       <div className="flex items-center">
         <button

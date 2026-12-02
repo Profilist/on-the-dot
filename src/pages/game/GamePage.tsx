@@ -1,8 +1,9 @@
 import { useState, useCallback, useEffect, useRef } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useAnimate, useReducedMotion } from 'framer-motion'
 import { GuessInput } from './components/GuessInput'
 import { GuessSlots } from './components/GuessSlots'
 import { Board } from './components/Board'
+import { Verdict } from './components/Verdict'
 import { GameBar } from './components/GameBar'
 import { Finished } from './components/Finished'
 import { DottedBackground } from '../../components/DottedBackground'
@@ -67,6 +68,9 @@ export function GamePage() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const [helpOpen, setHelpOpen] = useState(false)
   const flashTimers = useRef<number[]>([])
+  const [verdict, setVerdict] = useState<{ id: number; index: number } | null>(null)
+  const [inputScope, animateInput] = useAnimate()
+  const reduceMotion = useReducedMotion()
 
   useEffect(() => {
     const newUserId = initializeUser()
@@ -90,17 +94,14 @@ export function GamePage() {
 
   useEffect(() => () => flashTimers.current.forEach(clearTimeout), [])
 
-  // After a guess lands, raise its dot for a moment so you see where it went.
+  // After a guess lands, stamp the verdict on the board for a moment.
   const flash = useCallback((index: number) => {
     flashTimers.current.forEach(clearTimeout)
-    flashTimers.current = [
-      window.setTimeout(() => setActiveIndex(index), 450),
-      window.setTimeout(() => setActiveIndex(cur => (cur === index ? null : cur)), 2600),
-    ]
+    setVerdict({ id: Date.now(), index })
+    flashTimers.current = [window.setTimeout(() => setVerdict(null), 2800)]
   }, [])
 
   const handleActiveChange = useCallback((index: number | null) => {
-    flashTimers.current.forEach(clearTimeout)
     setActiveIndex(index)
   }, [])
 
@@ -140,6 +141,9 @@ export function GamePage() {
       isGameOver: prev.remainingGuesses - 1 === 0,
     }))
     flash(newGuesses.length - 1)
+    if (!newGuess.isInTop100 && !reduceMotion && inputScope.current) {
+      animateInput(inputScope.current, { x: [0, -10, 9, -6, 4, 0] }, { duration: 0.42, delay: 0.25 })
+    }
 
     if (isGameOver) {
       // Let the last dot land and be read before the results come in.
@@ -149,7 +153,7 @@ export function GamePage() {
         loadCategoryStats(gameState.currentCategory)
       })
     }
-  }, [gameState, checkRank, getGuessCount, incrementGuessCount, savePlay, loadStats, loadCategoryStats, flash])
+  }, [gameState, checkRank, getGuessCount, incrementGuessCount, savePlay, loadStats, loadCategoryStats, flash, reduceMotion, animateInput, inputScope])
 
   const startNewGame = useCallback(() => {
     flashTimers.current.forEach(clearTimeout)
@@ -157,6 +161,7 @@ export function GamePage() {
     setShowResults(false)
     setHasSeenFinished(false)
     setActiveIndex(null)
+    setVerdict(null)
   }, [getRandomCategory])
 
   const handleShare = useCallback(() => {
@@ -180,6 +185,7 @@ export function GamePage() {
         helpOpen={helpOpen}
         onHelpChange={setHelpOpen}
         category={gameState.currentCategory}
+        streak={streak}
       />
 
       <main className="relative z-10 mx-auto flex w-full max-w-[36rem] flex-1 items-center pb-5 pt-[4.75rem] sm:pb-8 sm:pt-24">
@@ -201,7 +207,11 @@ export function GamePage() {
                 className="text-center"
               >
                 <p className="font-tech-mono text-xs text-mute sm:text-sm">top 100</p>
-                <h1 className="mt-0.5 text-3xl font-medium leading-[1.05] tracking-[-0.02em] [text-wrap:balance] sm:text-4xl">
+                <h1
+                  className={`mt-0.5 font-medium leading-[1.05] tracking-[-0.02em] [text-wrap:balance] ${
+                    gameState.currentCategory.length > 22 ? 'text-[1.7rem] sm:text-3xl' : 'text-3xl sm:text-4xl'
+                  }`}
+                >
                   {gameState.currentCategory}
                 </h1>
               </motion.header>
@@ -211,9 +221,10 @@ export function GamePage() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: T_IN, ease: EASE, delay: stagger(1) }}
-                className="w-[min(100%,max(15rem,calc(100dvh-26.5rem)))] sm:w-[min(100%,max(15rem,calc(100dvh-27.5rem)))]"
+                className="relative w-[min(100%,max(15rem,calc(100dvh-27.5rem)))] sm:w-[min(100%,max(13rem,calc(100dvh-29rem)))]"
               >
                 <Board guesses={gameState.guesses} activeIndex={activeIndex} onActiveChange={handleActiveChange} />
+                <Verdict id={verdict?.id ?? 0} guess={verdict ? gameState.guesses[verdict.index] ?? null : null} />
               </motion.div>
 
               <motion.div
@@ -222,6 +233,7 @@ export function GamePage() {
                 transition={{ duration: T_IN, ease: EASE, delay: stagger(2) }}
                 className="w-full"
               >
+                <div ref={inputScope}>
                 {gameState.isGameOver && hasSeenFinished ? (
                   <button
                     type="button"
@@ -237,6 +249,7 @@ export function GamePage() {
                     placeholder={hasGuesses ? 'next guess' : 'type a guess'}
                   />
                 )}
+                </div>
               </motion.div>
 
               <motion.div
