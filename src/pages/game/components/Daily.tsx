@@ -85,15 +85,16 @@ export function TargetDot({ className = 'h-4 w-4' }: { className?: string }) {
   )
 }
 
-const LOW_SECONDS = 10
+/** The arc turns red once this much of the clock is left. */
+const LOW_FRACTION = 0.25
 /** The clock ticks, softly, only for these last seconds. */
 const TICK_SECONDS = 5
 const RING = 2 * Math.PI * 7
 
 /**
  * The per-guess clock, kept small and quiet: a thin ring inside the guess
- * field that empties as time runs down, turning the dot's red only for the
- * last few seconds. It only shows the server's deadline (corrected for clock
+ * field that empties as time runs down, turning the dot's red for the last
+ * quarter of the clock. It only shows the server's deadline (corrected for clock
  * skew); it never decides anything.
  */
 export function ClockRing({
@@ -112,7 +113,7 @@ export function ClockRing({
   const left = msUntil(deadline, offsetMs, now) ?? 0
   const seconds = secondsShown(left)
   const fraction = Math.min(1, left / (totalSeconds * 1000))
-  const low = seconds <= LOW_SECONDS
+  const low = fraction <= LOW_FRACTION
 
   // A soft tick for each of the last few seconds, once per second.
   const ticked = useRef<number | null>(null)
