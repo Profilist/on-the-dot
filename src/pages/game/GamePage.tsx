@@ -1,9 +1,10 @@
 import { useState, useCallback, useEffect, useRef } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useAnimate, useReducedMotion } from 'framer-motion'
 import { GuessInput } from './components/GuessInput'
-import { GuessSlots } from './components/GuessSlots'
+import { GuessList } from './components/GuessList'
 import { Board } from './components/Board'
-import { GameBar } from './components/GameBar'
+import { Header } from './components/Header'
+import { HelpModal } from './components/Instructions'
 import { Finished } from './components/Finished'
 import { DottedBackground } from '../../components/DottedBackground'
 import { useSupabase, type Category } from '../../hooks/useSupabase'
@@ -11,6 +12,7 @@ import { useGame } from '../../hooks/useGame'
 import { useAnonymousId } from '../../hooks/useAnonymousId'
 import { useUserStats } from '../../hooks/useUserStats'
 import { useGuessStats } from '../../hooks/useGuessStats'
+import { challengeNumber, longDate, shortDate } from '../../lib/daily'
 import type { Guess } from '../../types/game'
 import { EASE, T_IN, stagger } from '../../lib/motion'
 import { calculateScore, MAX_GUESSES, MAX_SCORE, ON_THE_DOT } from '../../lib/score'
@@ -53,6 +55,12 @@ function buildShareText(guesses: Guess[], category: string): string {
   ].join('\n')
 }
 
+/** Sentence case for a category, keeping acronyms upper case. */
+function displayTitle(category: string): string {
+  const text = category.replace(/\bespn\b/g, 'ESPN')
+  return text.charAt(0).toUpperCase() + text.slice(1)
+}
+
 export function GamePage() {
   const { checkRank, getRandomCategory } = useSupabase()
   const { initializeUser } = useGame()
@@ -65,8 +73,26 @@ export function GamePage() {
   const [streak, setStreak] = useState(0)
   const [maxStreak, setMaxStreak] = useState(0)
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
-  const [helpOpen, setHelpOpen] = useState(false)
+  // Like any daily puzzle, show how to play on the first visit.
+  const [helpOpen, setHelpOpen] = useState(() => {
+    try {
+      return !localStorage.getItem('otd-seen-help')
+    } catch {
+      return false
+    }
+  })
+  const closeHelp = useCallback(() => {
+    setHelpOpen(false)
+    try {
+      localStorage.setItem('otd-seen-help', '1')
+    } catch {
+      /* private mode: show it again next time */
+    }
+  }, [])
   const flashTimers = useRef<number[]>([])
+  const [verdict, setVerdict] = useState<{ id: number; index: number } | null>(null)
+  const [inputScope, animateInput] = useAnimate()
+  const reduceMotion = useReducedMotion()
 
   useEffect(() => {
     const newUserId = initializeUser()
@@ -90,17 +116,14 @@ export function GamePage() {
 
   useEffect(() => () => flashTimers.current.forEach(clearTimeout), [])
 
-  // After a guess lands, raise its dot for a moment so you see where it went.
+  // After a guess lands, stick its verdict on the board for a moment.
   const flash = useCallback((index: number) => {
     flashTimers.current.forEach(clearTimeout)
-    flashTimers.current = [
-      window.setTimeout(() => setActiveIndex(index), 450),
-      window.setTimeout(() => setActiveIndex(cur => (cur === index ? null : cur)), 2600),
-    ]
+    setVerdict({ id: Date.now(), index })
+    flashTimers.current = [window.setTimeout(() => setVerdict(null), 2600)]
   }, [])
 
   const handleActiveChange = useCallback((index: number | null) => {
-    flashTimers.current.forEach(clearTimeout)
     setActiveIndex(index)
   }, [])
 
@@ -140,6 +163,9 @@ export function GamePage() {
       isGameOver: prev.remainingGuesses - 1 === 0,
     }))
     flash(newGuesses.length - 1)
+    if (!newGuess.isInTop100 && !reduceMotion && inputScope.current) {
+      animateInput(inputScope.current, { x: [0, -10, 9, -6, 4, 0] }, { duration: 0.42, delay: 0.2 })
+    }
 
     if (isGameOver) {
       // Let the last dot land and be read before the results come in.
@@ -149,7 +175,7 @@ export function GamePage() {
         loadCategoryStats(gameState.currentCategory)
       })
     }
-  }, [gameState, checkRank, getGuessCount, incrementGuessCount, savePlay, loadStats, loadCategoryStats, flash])
+  }, [gameState, checkRank, getGuessCount, incrementGuessCount, savePlay, loadStats, loadCategoryStats, flash, reduceMotion, animateInput, inputScope])
 
   const startNewGame = useCallback(() => {
     flashTimers.current.forEach(clearTimeout)
@@ -157,6 +183,7 @@ export function GamePage() {
     setShowResults(false)
     setHasSeenFinished(false)
     setActiveIndex(null)
+    setVerdict(null)
   }, [getRandomCategory])
 
   const handleShare = useCallback(() => {
@@ -169,83 +196,94 @@ export function GamePage() {
   const hasGuesses = gameState.guesses.length > 0
   const inProgress = hasGuesses && !gameState.isGameOver
 
+  const toast = verdict && gameState.guesses[verdict.index] ? { id: verdict.id, guess: gameState.guesses[verdict.index] } : null
+  const title = displayTitle(gameState.currentCategory)
+  const today = new Date()
+
   return (
-    <div className="relative flex min-h-dvh w-full flex-col px-4">
+    <div className="relative flex min-h-dvh w-full flex-col">
       <DottedBackground fade />
+      <Header inProgress={inProgress} onNewCategory={startNewGame} onHelp={() => setHelpOpen(true)} />
 
-      <GameBar
-        guesses={gameState.guesses}
-        inProgress={inProgress}
-        onNewCategory={startNewGame}
-        helpOpen={helpOpen}
-        onHelpChange={setHelpOpen}
-        category={gameState.currentCategory}
-      />
-
-      <main className="relative z-10 mx-auto flex w-full max-w-[36rem] flex-1 items-center pb-5 pt-[4.75rem] sm:pb-8 sm:pt-24">
+      <main className="relative z-10 mx-auto flex w-full max-w-[32rem] flex-1 flex-col px-4 pb-5 pt-5 sm:pt-7">
         <AnimatePresence mode="wait">
           {!showResults ? (
             <motion.div
               key={`game-${gameState.currentCategory}`}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.35, ease: EASE }}
-              className="mx-auto flex w-full max-w-[32rem] flex-col items-center gap-4"
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3, ease: EASE }}
+              className="flex w-full flex-col gap-4"
             >
-              {/* One column, top to bottom like any daily game: what, board, guess, guesses. */}
               <motion.header
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: T_IN, ease: EASE }}
-                className="text-center"
               >
-                <p className="font-tech-mono text-xs text-mute sm:text-sm">top 100</p>
-                <h1 className="mt-0.5 text-3xl font-medium leading-[1.05] tracking-[-0.02em] [text-wrap:balance] sm:text-4xl">
-                  {gameState.currentCategory}
+                {/* The daily challenge */}
+                <p className="text-[13px]">
+                  <span className="font-bold">No. {challengeNumber(today)}</span>
+                  <span className="text-mute">
+                    {' · '}
+                    <span className="hidden sm:inline">{longDate(today)}</span>
+                    <span className="sm:hidden">{shortDate(today)}</span>
+                  </span>
+                </p>
+                <h1
+                  className={`mt-1.5 font-extrabold leading-[1.05] tracking-[-0.02em] [text-wrap:balance] ${
+                    gameState.currentCategory.length > 22 ? 'text-[1.75rem] sm:text-[2rem]' : 'text-[2rem] sm:text-[2.5rem]'
+                  }`}
+                >
+                  {title}
                 </h1>
+                <p className="mt-1.5 text-[15px] text-mute sm:text-base">Guess as close to the target rank as possible.</p>
               </motion.header>
+
+              <motion.div
+                ref={inputScope}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: T_IN, ease: EASE, delay: stagger(1) }}
+              >
+                {gameState.isGameOver && hasSeenFinished ? (
+                  <button
+                    type="button"
+                    onClick={() => setShowResults(true)}
+                    className="h-12 w-full rounded-full bg-ink text-[17px] font-semibold text-white sm:h-13"
+                  >
+                    See results
+                  </button>
+                ) : (
+                  <GuessInput
+                    onSubmit={handleGuess}
+                    disabled={gameState.isGameOver}
+                    placeholder={hasGuesses ? 'Next guess' : 'Type a guess'}
+                  />
+                )}
+              </motion.div>
 
               {/* Sized from the viewport height, so the whole game fits on one screen. */}
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: T_IN, ease: EASE, delay: stagger(1) }}
-                className="w-[min(100%,max(15rem,calc(100dvh-26.5rem)))] sm:w-[min(100%,max(15rem,calc(100dvh-27.5rem)))]"
+                className="mx-auto w-[min(100%,max(12.5rem,calc(100dvh-30.5rem)))]"
               >
-                <Board guesses={gameState.guesses} activeIndex={activeIndex} onActiveChange={handleActiveChange} />
+                <Board
+                  guesses={gameState.guesses}
+                  activeIndex={activeIndex}
+                  onActiveChange={handleActiveChange}
+                  toast={toast}
+                />
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: T_IN, ease: EASE, delay: stagger(2) }}
-                className="w-full"
               >
-                {gameState.isGameOver && hasSeenFinished ? (
-                  <button
-                    type="button"
-                    onClick={() => setShowResults(true)}
-                    className="h-13 w-full rounded-2xl bg-ink text-lg text-white transition-colors duration-150 ease-dot hover:bg-black sm:h-14"
-                  >
-                    see results
-                  </button>
-                ) : (
-                  <GuessInput
-                    onSubmit={handleGuess}
-                    disabled={gameState.isGameOver}
-                    placeholder={hasGuesses ? 'next guess' : 'type a guess'}
-                  />
-                )}
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: T_IN, ease: EASE, delay: stagger(3) }}
-                className="w-full"
-              >
-                <GuessSlots
+                <GuessList
                   guesses={gameState.guesses}
                   score={score}
                   activeIndex={activeIndex}
@@ -277,6 +315,8 @@ export function GamePage() {
           )}
         </AnimatePresence>
       </main>
+
+      <HelpModal open={helpOpen} onClose={closeHelp} />
     </div>
   )
 }

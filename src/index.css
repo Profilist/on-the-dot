@@ -1,32 +1,36 @@
 @import "tailwindcss";
 
 /*
- * One red, and it belongs to the dot. Everything else is paper, ink and
- * the greys between them, so red only shows up when you are close to #100.
+ * A daily puzzle page: white paper, near-black ink, one plain grey rule.
+ * Colour is saved for the board, where guesses warm from pale yellow to the
+ * dot's red the closer they land to #100. Flat fills only.
  */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Libre Franklin", "Franklin Gothic Medium", "Helvetica Neue", Arial, sans-serif;
   --font-tech-mono: "Share Tech Mono", ui-monospace, monospace;
 
-  --color-paper: #fbfaf7;
-  --color-ink: #141414;
-  --color-mute: rgb(20 20 20 / 0.48);
-  --color-faint: rgb(20 20 20 / 0.16);
-  --color-soft: #f1f0ec;
-  --color-soft-hover: #e8e7e2;
-  --color-line: #e7e6e1;
-  --color-line-on: #d3d2cc;
+  --color-paper: #ffffff;
+  --color-ink: #121212;
+  --color-mute: #6e6e6e;
+  --color-faint: #d3d6da;
+  --color-soft: #f2f2f0;
+  --color-line: #d3d6da;
   --color-dot: #ff2c2c;
 
+  /* Closeness, far to near: pale yellow, amber, orange, red-orange. */
+  --color-heat-1: #f5df94;
+  --color-heat-2: #f6b245;
+  --color-heat-3: #f27a35;
+  --color-heat-4: #e5472b;
+
   --ease-dot: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-raise: cubic-bezier(0.2, 0.9, 0.3, 1.25);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 html {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  letter-spacing: 0.003em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scrollbar-gutter: stable;
@@ -41,36 +45,27 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Underlined text links: quiet until hovered. */
 .link {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  text-decoration-color: var(--color-faint);
-  transition: text-decoration-color 0.15s var(--ease-dot), color 0.15s var(--ease-dot);
-}
-.link:hover {
-  text-decoration-color: currentColor;
 }
 
-/* The raised tooltip above a dot: comes in from a little small and blurred. */
+/* The tooltip above a guessed dot. */
 .raise {
   opacity: 0;
-  filter: blur(2px);
-  transform: translate(calc(-50% + var(--dx, 0px)), 6px) scale(0.94);
+  transform: translate(calc(-50% + var(--dx, 0px)), 4px) scale(0.96);
   transform-origin: 50% 100%;
   transition:
-    opacity 0.18s ease,
-    transform 0.32s var(--ease-raise),
-    filter 0.25s ease;
+    opacity 0.15s ease,
+    transform 0.25s var(--ease-dot);
 }
 .raise[data-on="true"] {
   opacity: 1;
-  filter: none;
   transform: translate(calc(-50% + var(--dx, 0px)), 0) scale(1);
 }
 
-/* Empty board dots arrive in a diagonal wave (delay set inline). */
+/* Empty dots arrive in a diagonal wave (delay set inline). */
 @keyframes dot-in {
   from {
     opacity: 0;
@@ -78,15 +73,29 @@ body {
   }
 }
 .dot-in {
-  animation: dot-in 0.7s var(--ease-dot) both;
+  animation: dot-in 0.6s var(--ease-dot) both;
+}
+
+/* Dead on: the bottom row bounces, one dot after another, like a solved row. */
+@keyframes row-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-9px);
+  }
+}
+.row-hop {
+  animation: row-hop 0.5s var(--ease-pop) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dot-in {
+  .dot-in,
+  .row-hop {
     animation: none;
   }
   .raise {
-    filter: none;
-    transition: opacity 0.18s ease;
+    transition: opacity 0.15s ease;
   }
 }
