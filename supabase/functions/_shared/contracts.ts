@@ -16,7 +16,7 @@
 
 export const LIST_SIZE = 100
 export const MAX_GUESSES = 4
-/** Per guess, like Krillion's per-prompt clock. */
+/** Per guess: the clock restarts for each one. */
 export const GUESS_SECONDS = 60
 /** Allowance for network lag before the server rejects a late guess. */
 export const GUESS_GRACE_SECONDS = 3
@@ -55,6 +55,11 @@ export interface CategoryInfo {
   /** 'followers'; null when the list has no number behind it. */
   metricLabel: string | null
   metricFormat: MetricFormat
+  /**
+   * What one entry is called, singular and lowercase ("company", "streamer"),
+   * for the guess field: "Name a company…". Null falls back to a generic prompt.
+   */
+  itemNoun: string | null
   /** When the numbers were fetched, shown as "as of …" on results. */
   asOf: Instant
   /**
@@ -232,6 +237,8 @@ export interface ContentSnapshot {
     family: string
     metricLabel: string | null
     metricFormat: MetricFormat
+    /** One entry, singular and lowercase, no article: "company", "game". */
+    itemNoun?: string
     /** 1 easiest … 5 hardest. */
     difficulty: number
     sourceNote?: string

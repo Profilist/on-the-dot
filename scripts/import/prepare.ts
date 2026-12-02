@@ -55,6 +55,7 @@ export interface PreparedSnapshot {
     family: string
     metricLabel: string | null
     metricFormat: MetricFormat
+    itemNoun: string | null
     difficulty: number
     sourceNote: string | null
   }
@@ -257,6 +258,7 @@ export function prepareSnapshot(raw: unknown, options: PrepareOptions = {}): Pre
       family: file.category.family,
       metricLabel: file.category.metricLabel,
       metricFormat: file.category.metricFormat,
+      itemNoun: file.category.itemNoun ?? null,
       difficulty: file.category.difficulty,
       sourceNote: file.category.sourceNote ?? null,
     },

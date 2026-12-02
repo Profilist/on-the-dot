@@ -4,6 +4,7 @@
     "displayName": "test: CSS colour names by (fake) popularity",
     "family": "design",
     "metricLabel": null,
+    "itemNoun": "colour",
     "metricFormat": "none",
     "difficulty": 2,
     "sourceNote": "Local seed. CSS named colours, made-up order."

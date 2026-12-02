@@ -6,6 +6,7 @@
     "metricLabel": "players online",
     "metricFormat": "compact",
     "difficulty": 3,
+    "itemNoun": "game",
     "sourceNote": "Players in game on Steam at the snapshot time, from the Steam Web API. Software and tools are left out. Data from Steam; not endorsed by Valve."
   },
   "asOf": "2026-12-02T06:33:24Z",

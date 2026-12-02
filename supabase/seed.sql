@@ -9,7 +9,7 @@
 do $$
 declare cat bigint; snap bigint; it bigint;
 begin
-  insert into categories (slug, display_name, family, metric_label, metric_format, difficulty, source_note) values ('test-colours', 'test: CSS colour names by (fake) popularity', 'design', null, 'none', 2, 'Local seed. CSS named colours, made-up order.') returning id into cat;
+  insert into categories (slug, display_name, family, metric_label, metric_format, difficulty, source_note, item_noun) values ('test-colours', 'test: CSS colour names by (fake) popularity', 'design', null, 'none', 2, 'Local seed. CSS named colours, made-up order.', 'colour') returning id into cat;
   insert into snapshots (category_id, as_of, source_urls, status, review_notes, anchor_clue) values (cat, '2026-11-30T23:00:00Z', array['https://developer.mozilla.org/en-US/docs/Web/CSS/named-color']::text[], 'approved', '{"nearTies":[],"fuzzyCollisions":[],"approvedBy":"seed"}'::jsonb, '#100 is a pale grey named after something drifting from a chimney') returning id into snap;
   insert into items (snapshot_id, rank, title, metric_value, fuzzy_ok) values (snap, 1, 'Red', null, true) returning id into it;
   insert into item_aliases (item_id, snapshot_id, alias, normalized) values (it, snap, 'Red', 'red');
@@ -273,7 +273,7 @@ $$;
 do $$
 declare cat bigint; snap bigint; it bigint;
 begin
-  insert into categories (slug, display_name, family, metric_label, metric_format, difficulty, source_note) values ('test-countries', 'test: countries by (fake) population', 'geography', 'people', 'compact', 1, 'Local seed. Real country names, made-up numbers.') returning id into cat;
+  insert into categories (slug, display_name, family, metric_label, metric_format, difficulty, source_note, item_noun) values ('test-countries', 'test: countries by (fake) population', 'geography', 'people', 'compact', 1, 'Local seed. Real country names, made-up numbers.', 'country') returning id into cat;
   insert into snapshots (category_id, as_of, source_urls, status, review_notes, anchor_clue) values (cat, '2026-11-30T23:00:00Z', array['https://example.com/seed/test-countries']::text[], 'approved', '{"nearTies":[{"ranks":[99,100],"gapPercent":0.26}],"fuzzyCollisions":[["Iran","Iraq"],["Ireland","Iceland"]],"approvedBy":"seed"}'::jsonb, null) returning id into snap;
   insert into items (snapshot_id, rank, title, metric_value, fuzzy_ok) values (snap, 1, 'United States', 1400000000, true) returning id into it;
   insert into item_aliases (item_id, snapshot_id, alias, normalized) values (it, snap, 'United States', 'united states'), (it, snap, 'USA', 'usa'), (it, snap, 'US', 'us'), (it, snap, 'United States of America', 'united states of america'), (it, snap, 'America', 'america');
@@ -541,7 +541,7 @@ $$;
 do $$
 declare cat bigint; snap bigint; it bigint;
 begin
-  insert into categories (slug, display_name, family, metric_label, metric_format, difficulty, source_note) values ('test-numbers', 'test: the numbers one to one hundred, biggest first', 'maths', 'points', 'count', 3, 'Local seed. #1 is One Hundred, #100 is One.') returning id into cat;
+  insert into categories (slug, display_name, family, metric_label, metric_format, difficulty, source_note, item_noun) values ('test-numbers', 'test: the numbers one to one hundred, biggest first', 'maths', 'points', 'count', 3, 'Local seed. #1 is One Hundred, #100 is One.', 'number') returning id into cat;
   insert into snapshots (category_id, as_of, source_urls, status, review_notes, anchor_clue) values (cat, '2026-11-30T23:00:00Z', array['https://example.com/seed/test-numbers']::text[], 'approved', '{"nearTies":[],"fuzzyCollisions":[],"approvedBy":"seed"}'::jsonb, '#100 is the loneliest number') returning id into snap;
   insert into items (snapshot_id, rank, title, metric_value, fuzzy_ok) values (snap, 1, 'One Hundred', 100, true) returning id into it;
   insert into item_aliases (item_id, snapshot_id, alias, normalized) values (it, snap, 'One Hundred', 'one hundred'), (it, snap, '100', '100');
