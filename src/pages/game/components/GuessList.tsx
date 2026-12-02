@@ -1,11 +1,13 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import type { Guess } from '../../../types/game'
+import type { CategoryInfo, GuessResult } from '../../../../supabase/functions/_shared/contracts.ts'
 import { EASE, T_UI } from '../../../lib/motion'
-import { heatColor, isOnTheDot, MAX_GUESSES, MAX_SCORE } from '../../../lib/score'
+import { closestFirst, heatColor, hitRank, isOnTheDot, MAX_GUESSES, MAX_SCORE } from '../../../lib/score'
+import { formatMetric } from '../../../lib/metric'
 import { useTicker } from '../../../hooks/useCountUp'
 
 interface GuessListProps {
-  guesses: Guess[]
+  guesses: GuessResult[]
+  category: Pick<CategoryInfo, 'metricFormat'>
   score: number
   activeIndex: number | null
   onActiveChange: (index: number | null) => void
@@ -15,12 +17,10 @@ interface GuessListProps {
  * Your guesses, closest to #100 first, the way a hot/cold game lists them.
  * Misses sit at the bottom. The header keeps count and score.
  */
-export function GuessList({ guesses, score, activeIndex, onActiveChange }: GuessListProps) {
+export function GuessList({ guesses, category, score, activeIndex, onActiveChange }: GuessListProps) {
   const shown = useTicker(score)
   const dimOthers = activeIndex !== null
-  const order = guesses
-    .map((g, i) => ({ g, i }))
-    .sort((a, b) => (b.g.isInTop100 ? b.g.rank ?? 0 : -1) - (a.g.isInTop100 ? a.g.rank ?? 0 : -1))
+  const order = closestFirst(guesses)
 
   return (
     <div className="w-full" onPointerLeave={() => onActiveChange(null)}>
@@ -43,7 +43,9 @@ export function GuessList({ guesses, score, activeIndex, onActiveChange }: Guess
         <ul>
           <AnimatePresence initial={false}>
             {order.map(({ g, i }) => {
-              const hit = g.isInTop100 && g.rank
+              const rank = hitRank(g)
+              const hit = rank !== null
+              const metric = hit ? formatMetric(g.metricValue, category.metricFormat) : null
               return (
                 <motion.li
                   key={i}
@@ -58,18 +60,19 @@ export function GuessList({ guesses, score, activeIndex, onActiveChange }: Guess
                     <span
                       className="block h-3.5 w-3.5 flex-none rounded-full"
                       style={{
-                        background: heatColor(g.rank!),
-                        boxShadow: isOnTheDot(g.rank) ? '0 0 0 1.5px var(--color-paper), 0 0 0 2.5px var(--color-dot)' : undefined,
+                        background: heatColor(rank),
+                        boxShadow: isOnTheDot(rank) ? '0 0 0 1.5px var(--color-paper), 0 0 0 2.5px var(--color-dot)' : undefined,
                       }}
                     />
                   ) : (
                     <span className="flex h-3.5 w-3.5 flex-none items-center justify-center text-sm font-bold leading-none text-mute">✕</span>
                   )}
                   <span className={`min-w-0 flex-1 truncate text-[15px] sm:text-base ${hit ? 'font-medium text-ink' : 'text-mute'}`}>
-                    {hit ? g.originalTitle : g.item}
+                    {hit ? g.title : <MissText guess={g} />}
                   </span>
+                  {metric && <span className="font-tech-mono text-[13px] text-mute tabular sm:text-sm">{metric}</span>}
                   <span className={`font-tech-mono text-base tabular sm:text-lg ${hit ? 'text-ink' : 'text-mute'}`}>
-                    {hit ? `#${g.rank}` : '—'}
+                    {hit ? `#${rank}` : '—'}
                   </span>
                 </motion.li>
               )
@@ -79,4 +82,17 @@ export function GuessList({ guesses, score, activeIndex, onActiveChange }: Guess
       )}
     </div>
   )
+}
+
+/** A row that scored nothing: what was typed, or why it scored nothing. */
+function MissText({ guess }: { guess: GuessResult }) {
+  if (guess.outcome === 'timeout') return <>Time's up</>
+  if (guess.outcome === 'duplicate') {
+    return (
+      <>
+        {guess.title ?? guess.text} <span className="text-[13px]">· already guessed</span>
+      </>
+    )
+  }
+  return <>{guess.text}</>
 }
