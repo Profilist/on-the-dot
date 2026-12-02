@@ -37,7 +37,7 @@ export function Footer({ className = '' }: FooterProps) {
         </div> */}
 
         <p className="text-sm text-gray-600">
-        © 2025 11213Labs |{" "}
+        © {new Date().getFullYear()} 11213Labs |{" "}
         <a href="https://x.com/larrisx" target="_blank" rel="noopener noreferrer">
           x
         </a>
