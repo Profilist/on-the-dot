@@ -1,8 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import type { GuessResult } from '../../supabase/functions/_shared/contracts.ts'
-import { MAX_SCORE, scoreTitle, verdictFor } from './score'
+import { isOnTheDot, MAX_SCORE, scoreTitle, verdictFor } from './score'
 
 const g = (outcome: GuessResult['outcome'], rank: number | null = null) => ({ outcome, rank })
+
+it('counts any rank from #90 through #100 as on the dot', () => {
+  expect(isOnTheDot(89)).toBe(false)
+  expect(isOnTheDot(null)).toBe(false)
+  expect(isOnTheDot(90)).toBe(true)
+  expect(isOnTheDot(100)).toBe(true)
+})
 
 describe('verdictFor', () => {
   it('uses the game words across the scale', () => {

@@ -21,26 +21,10 @@ import { playGuess, playHint, playReveal, startRiser } from '../../lib/sfx'
 const RESULTS_DELAY_MS = 1800
 
 export function GamePage() {
-  // Like any daily puzzle, show how to play on the first visit.
-  const [needsIntro, setNeedsIntro] = useState(() => {
-    try {
-      return !localStorage.getItem('otd-seen-help')
-    } catch {
-      return false
-    }
-  })
   const [helpOpen, setHelpOpen] = useState(false)
-  const game = useDailyGame(!needsIntro, playReveal)
+  const game = useDailyGame(playReveal)
   const { view } = game
-  const closeHelp = useCallback(() => {
-    setNeedsIntro(false)
-    setHelpOpen(false)
-    try {
-      localStorage.setItem('otd-seen-help', '1')
-    } catch {
-      /* private mode: show it again next time */
-    }
-  }, [])
+  const closeHelp = useCallback(() => setHelpOpen(false), [])
 
   // The day rolled over while this tab was open.
   const [stale, setStale] = useState(false)
@@ -48,6 +32,11 @@ export function GamePage() {
 
   // After the fourth guess lands here, let it be read before the results.
   const [resultsReady, setResultsReady] = useState(false)
+  const openPuzzle = () => {
+    setStale(false)
+    setResultsReady(false)
+    game.reload()
+  }
   useEffect(() => {
     if (!game.finishedHere) return
     const t = window.setTimeout(() => setResultsReady(true), RESULTS_DELAY_MS)
@@ -61,13 +50,13 @@ export function GamePage() {
   let key: string
   if (view.kind === 'new-puzzle' || (stale && session?.status === 'finished')) {
     key = 'stale'
-    body = <NewPuzzleNotice />
+    body = <NewPuzzleNotice onPlay={openPuzzle} />
   } else if (view.kind === 'loading') {
     key = 'loading'
-    body = needsIntro ? null : <p className="pt-[18vh] text-center text-[15px] text-mute" role="status">Loading today's puzzle…</p>
+    body = <p className="pt-[18vh] text-center text-[15px] text-mute" role="status">Loading today's puzzle…</p>
   } else if (view.kind === 'error') {
     key = 'error'
-    body = <ErrorNotice error={view.error} onRetry={game.reload} />
+    body = <ErrorNotice error={view.error} onRetry={openPuzzle} />
   } else if (view.session.status === 'finished' && (!game.finishedHere || resultsReady)) {
     key = 'results'
     body = (
@@ -93,12 +82,14 @@ export function GamePage() {
     body = <PlayView session={view.session} game={game} />
   }
 
+  const isResults = key === 'results'
+
   return (
     <div className="relative flex min-h-dvh w-full flex-col">
-      <DottedBackground fade />
-      <Header onHelp={() => setHelpOpen(true)} />
+      {!isResults && <DottedBackground fade />}
+      <Header onHelp={() => setHelpOpen(true)} wide={isResults} />
 
-      <main className="relative z-10 mx-auto flex w-full max-w-[32rem] flex-1 flex-col px-4 pb-5 pt-5 sm:pt-7">
+      <main className={`relative z-10 flex w-full flex-1 flex-col pb-5 ${isResults ? 'pt-4 sm:pt-5' : 'pt-5 sm:pt-7'}`}>
         <AnimatePresence mode="wait">
           <motion.div
             key={key}
@@ -106,14 +97,14 @@ export function GamePage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: EASE }}
-            className="flex w-full flex-col"
+            className={`mx-auto flex w-full flex-col px-4 ${isResults ? 'max-w-[52rem] sm:px-6' : 'max-w-[32rem]'}`}
           >
             {body}
           </motion.div>
         </AnimatePresence>
       </main>
 
-      <HelpModal open={needsIntro || helpOpen} onClose={closeHelp} timed={timed} />
+      <HelpModal open={helpOpen} onClose={closeHelp} timed={timed} />
     </div>
   )
 }
@@ -229,9 +220,9 @@ function errorLine(error: DailyApiError): string {
   return error.message
 }
 
-function NewPuzzleNotice() {
+function NewPuzzleNotice({ onPlay }: { onPlay: () => void }) {
   return (
-    <Notice title="A new Dot is out" action={{ label: 'Play it', onClick: () => window.location.reload() }}>
+    <Notice title="A new Dot is out" action={{ label: 'Play it', onClick: onPlay }}>
       That list has closed. Today's is ready.
     </Notice>
   )
@@ -240,7 +231,7 @@ function NewPuzzleNotice() {
 function ErrorNotice({ error, onRetry }: { error: DailyApiError; onRetry: () => void }) {
   switch (error.code) {
     case 'puzzle_not_live':
-      return <NewPuzzleNotice />
+      return <NewPuzzleNotice onPlay={onRetry} />
     case 'no_puzzle_today':
       return (
         <Notice title="No Dot yet today" action={{ label: 'Check again', onClick: onRetry }}>

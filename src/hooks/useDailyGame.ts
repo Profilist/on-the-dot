@@ -5,7 +5,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { RevealResponse, SessionState } from '../../supabase/functions/_shared/contracts.ts'
-import { asDailyError, getDailyApi, type DailyApi, type DailyApiError } from '../lib/dailyApi'
+import { asDailyError, DailyApiError, getDailyApi, type DailyApi } from '../lib/dailyApi'
 import { clockOffsetMs, msUntil } from '../lib/clock'
 import { getAnonId, rememberVariant } from '../lib/player'
 
@@ -48,7 +48,7 @@ export interface DailyGame {
   retryReveal: () => void
 }
 
-export function useDailyGame(readyToPlay: boolean, onStarted: () => void): DailyGame {
+export function useDailyGame(onStarted: () => void): DailyGame {
   const [anonId] = useState(getAnonId)
   const apiRef = useRef<Promise<DailyApi>>(null)
   apiRef.current ??= getDailyApi()
@@ -93,8 +93,13 @@ export function useDailyGame(readyToPlay: boolean, onStarted: () => void): Daily
   const load = useCallback(async () => {
     if (loadingRef.current) return
     loadingRef.current = true
+    sessionRef.current = null
     setView({ kind: 'loading' })
     setActionError(null)
+    setLastEvent(null)
+    setFinishedHere(false)
+    setReveal(null)
+    setRevealError(null)
     try {
       const res = await timed((api) => api.today({ anonId }), (r) => r.serverNow)
       if (res.session) {
@@ -114,19 +119,22 @@ export function useDailyGame(readyToPlay: boolean, onStarted: () => void): Daily
     }
   }, [anonId, timed, applySession, onStarted])
 
-  // Keep the first clock from running behind the first-visit help dialog.
   useEffect(() => {
-    if (readyToPlay) load()
-  }, [readyToPlay, load])
+    load()
+  }, [load])
 
   const resync = useCallback(async () => {
     setActionError(null)
     try {
       const res = await timed((api) => api.today({ anonId }), (r) => r.serverNow)
-      if (res.session) applySession(res.session, { announce: true })
-      else {
+      if (res.puzzle.puzzleNo !== sessionRef.current?.puzzle.puzzleNo) {
         sessionRef.current = null
         setView({ kind: 'new-puzzle' })
+      } else if (res.session) {
+        applySession(res.session, { announce: true })
+      } else {
+        sessionRef.current = null
+        setView({ kind: 'error', error: new DailyApiError('session_not_found', 'The session could not be resumed.') })
       }
     } catch (err) {
       setActionError(asDailyError(err))

@@ -19,7 +19,7 @@ const SCALE: [number, string][] = [
   [95, TERMS.onTheDot],
 ]
 
-/** "How to play", as a puzzle page shows it: a card over the board, opened on your first visit. */
+/** The rules, available from the game's Help button. */
 export function HelpModal({ open, onClose, timed }: HelpModalProps) {
   useEffect(() => {
     if (!open) return

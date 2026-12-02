@@ -6,6 +6,7 @@ import { heatColor, hitRank, isOnTheDot, isRareFind, ON_THE_DOT, verdictFor } fr
 import { formatPercent, hitLine, metricText } from '../../../lib/metric'
 import { useCountUp } from '../../../hooks/useCountUp'
 import { TERMS } from '../../../lib/terms'
+import { ConstellationLines } from './Constellation'
 
 type Guess = GuessResult
 type MetricCategory = Pick<CategoryInfo, 'metricLabel' | 'metricFormat'>
@@ -25,18 +26,21 @@ interface BoardProps {
   foundByRank?: number[] | null
   /** The guess to call out in a toast, and an id that changes per guess. */
   toast: { id: number; guess: Guess } | null
+  /** Join the hits in the order played: the finished board as your constellation. */
+  constellation?: boolean
 }
 
 const RANKS = Array.from({ length: 100 }, (_, i) => i + 1)
 const ROW_STARTS = Array.from({ length: 10 }, (_, i) => i * 10 + 1)
 const POP = [0.34, 1.56, 0.64, 1] as const
+const TOOLTIP = 'board-tooltip pointer-events-none absolute z-10 flex flex-col items-start gap-0.5 rounded-md bg-ink px-3 py-2 text-left text-[13px] leading-5 text-white/70 [overflow-wrap:anywhere]'
 
 /**
  * The 100-dot board. Ranks run left to right, top to bottom, so #100 is the
  * last dot. Each guess fills its dot in a warm colour: pale for the famous
  * picks, red once you are on the dot. Misses are not on the board.
  */
-export function Board({ guesses, category, activeIndex, onActiveChange, toast, foundByRank = null }: BoardProps) {
+export function Board({ guesses, category, activeIndex, onActiveChange, toast, foundByRank = null, constellation = false }: BoardProps) {
   const [activeRank, setActiveRank] = useState<number | null>(null)
   const byRank = new Map<number, number>()
   guesses.forEach((g, i) => {
@@ -69,7 +73,8 @@ export function Board({ guesses, category, activeIndex, onActiveChange, toast, f
           ))}
         </div>
 
-        <div className="grid grid-cols-10">
+        <div className="relative grid grid-cols-10 [container-type:inline-size]">
+          {constellation && <ConstellationLines ranks={guesses.map(hitRank)} draw />}
           {RANKS.map(rank => {
             const guessIndex = byRank.get(rank)
             const row = Math.floor((rank - 1) / 10)
@@ -78,7 +83,8 @@ export function Board({ guesses, category, activeIndex, onActiveChange, toast, f
               <div
                 key={rank}
                 className={`relative flex aspect-square items-center justify-center ${dotted && row === 9 ? 'row-hop' : ''}`}
-                style={{ animationDelay: dotted && row === 9 ? `${350 + col * 70}ms` : undefined }}
+                data-tooltip-below={row < 2 || undefined}
+                style={{ ['--board-col' as string]: col, animationDelay: dotted && row === 9 ? `${350 + col * 70}ms` : undefined }}
               >
                 {guessIndex === undefined ? (
                   foundByRank ? (
@@ -102,7 +108,6 @@ export function Board({ guesses, category, activeIndex, onActiveChange, toast, f
                     guess={guesses[guessIndex]}
                     category={category}
                     index={guessIndex}
-                    col={col}
                     active={activeIndex === guessIndex}
                     dim={dimOthers && activeIndex !== guessIndex}
                     onActiveChange={i => {
@@ -171,7 +176,6 @@ function CrowdDot({
   dim: boolean
   onActiveChange: (rank: number | null) => void
 }) {
-  const dx = col <= 1 ? 72 - col * 28 : col >= 8 ? -72 + (9 - col) * 28 : 0
   const shown = useCountUp(Math.round(found), active)
   return (
     <>
@@ -180,7 +184,7 @@ function CrowdDot({
         aria-label={`#${rank}: ${found === 0 ? 'no one found it today' : `${formatPercent(found)} of players found it today`}`}
         onPointerEnter={e => e.pointerType === 'mouse' && onActiveChange(rank)}
         onClick={() => onActiveChange(active ? null : rank)}
-        onFocus={() => onActiveChange(rank)}
+        onFocus={e => e.currentTarget.matches(':focus-visible') && onActiveChange(rank)}
         onBlur={() => onActiveChange(null)}
         className="absolute inset-0 flex cursor-default items-center justify-center rounded-full outline-none transition-[opacity,scale] duration-200 ease-out focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
         style={{ opacity: dim && !active ? 0.35 : 1, scale: active ? 1.6 : 1 }}
@@ -190,8 +194,7 @@ function CrowdDot({
       <span
         role="tooltip"
         data-on={active}
-        className="raise pointer-events-none absolute bottom-[calc(100%+2px)] left-1/2 z-10 flex flex-col items-start gap-0.5 whitespace-nowrap rounded-md bg-ink px-3 py-2 text-left text-[13px] leading-5 text-white/70"
-        style={{ ['--dx' as string]: `${dx}px` }}
+        className={TOOLTIP}
       >
         <strong className="font-tech-mono font-normal text-white tabular">#{rank}</strong>
         <span>
@@ -212,36 +215,40 @@ interface GuessDotProps {
   guess: Guess
   category: MetricCategory
   index: number
-  col: number
   active: boolean
   dim: boolean
   onActiveChange: (index: number | null) => void
 }
 
-function GuessDot({ guess, category, index, col, active, dim, onActiveChange }: GuessDotProps) {
+function GuessDot({ guess, category, index, active, dim, onActiveChange }: GuessDotProps) {
   const reduce = useReducedMotion()
   const rank = guess.rank!
   const onDot = isOnTheDot(rank)
 
   return (
     <>
-      <motion.button
+      <button
         type="button"
         aria-label={`Guess ${index + 1}: ${guess.title}, rank ${rank}`}
         onPointerEnter={e => e.pointerType === 'mouse' && onActiveChange(index)}
         onClick={() => onActiveChange(active ? null : index)}
-        onFocus={() => onActiveChange(index)}
+        onFocus={e => e.currentTarget.matches(':focus-visible') && onActiveChange(index)}
         onBlur={() => onActiveChange(null)}
-        className="relative h-[60%] w-[60%] cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
-        style={{
-          background: heatColor(rank),
-          boxShadow: onDot ? '0 0 0 2.5px var(--color-paper), 0 0 0 4px var(--color-dot)' : undefined,
-        }}
-        initial={reduce ? { opacity: 0 } : { scale: 0 }}
-        animate={{ scale: active ? 1.12 : 1, opacity: dim ? 0.35 : 1 }}
-        transition={{ scale: { duration: 0.4, ease: POP }, opacity: { duration: T_UI, ease: EASE } }}
-      />
-      <Raise active={active} col={col} guess={guess} category={category} />
+        className="absolute inset-0 flex cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
+      >
+        <motion.span
+          aria-hidden
+          className="block h-[60%] w-[60%] rounded-full"
+          style={{
+            background: heatColor(rank),
+            boxShadow: onDot ? '0 0 0 2.5px var(--color-paper), 0 0 0 4px var(--color-dot)' : undefined,
+          }}
+          initial={reduce ? { opacity: 0 } : { scale: 0 }}
+          animate={{ scale: active ? 1.12 : 1, opacity: dim ? 0.35 : 1 }}
+          transition={{ scale: { duration: 0.4, ease: POP }, opacity: { duration: T_UI, ease: EASE } }}
+        />
+      </button>
+      <Raise active={active} guess={guess} category={category} />
     </>
   )
 }
@@ -272,7 +279,7 @@ function ToastStack({ guess, category }: { guess: Guess; category: MetricCategor
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.3 } }}
-      className="absolute top-0 flex flex-col items-center gap-1.5"
+      className="absolute top-0 flex max-w-full flex-col items-center gap-1.5"
     >
       <motion.span
         initial={{ opacity: 0, y: -6, scale: 0.92 }}
@@ -288,7 +295,7 @@ function ToastStack({ guess, category }: { guess: Guess; category: MetricCategor
           initial={{ opacity: 0, y: -6, scale: 0.92 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.3, ease: POP, delay: 0.55 }}
-          className="whitespace-nowrap rounded-md bg-ink px-3 py-1.5 text-[13px] font-semibold text-white shadow-[0_4px_14px_rgb(0_0_0/0.18)]"
+          className="max-w-full rounded-md bg-ink px-3 py-1.5 text-center text-[13px] font-semibold text-white shadow-[0_4px_14px_rgb(0_0_0/0.18)] [overflow-wrap:anywhere]"
         >
           <span className="font-tech-mono font-normal tabular">{hitLine(rank, guess.metricValue, category)}</span>
         </motion.span>
@@ -308,25 +315,23 @@ function ToastStack({ guess, category }: { guess: Guess; category: MetricCategor
 }
 
 /** Tooltip above a guessed dot: the hit, its number, and the crowd's share ticking up. */
-function Raise({ active, col, guess, category }: { active: boolean; col: number; guess: Guess; category: MetricCategory }) {
+function Raise({ active, guess, category }: { active: boolean; guess: Guess; category: MetricCategory }) {
   const crowd = guess.crowdPercent
   const shown = useCountUp(Math.round(crowd ?? 0), active)
-  const dx = col <= 1 ? 72 - col * 28 : col >= 8 ? -72 + (9 - col) * 28 : 0
   const metric = metricText(guess.metricValue, category)
 
   return (
     <span
       role="tooltip"
       data-on={active}
-      className="raise pointer-events-none absolute bottom-[calc(100%+2px)] left-1/2 z-10 flex max-w-[15rem] flex-col items-start gap-0.5 rounded-md bg-ink px-3 py-2 text-left text-[13px] leading-5 text-white/70"
-      style={{ ['--dx' as string]: `${dx}px` }}
+      className={TOOLTIP}
     >
-      <span className="flex w-full items-baseline gap-2 whitespace-nowrap">
-        <strong className="font-tech-mono font-normal text-white tabular">#{guess.rank}</strong>
-        <span className="truncate font-semibold text-white">{guess.title}</span>
+      <span className="flex w-full items-baseline gap-2">
+        <strong className="flex-none font-tech-mono font-normal text-white tabular">#{guess.rank}</strong>
+        <span className="min-w-0 font-semibold text-white">{guess.title}</span>
       </span>
-      {metric && <span className="whitespace-nowrap tabular">{metric}</span>}
-      <span className="whitespace-nowrap">
+      {metric && <span className="tabular">{metric}</span>}
+      <span>
         {crowd === null ? (
           'No one else has finished yet'
         ) : (
