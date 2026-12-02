@@ -13,7 +13,6 @@ import { useDailyGame, type DailyGame, type GuessEvent } from '../../hooks/useDa
 import type { DailyApiError } from '../../lib/dailyApi'
 import { expectedVariant } from '../../lib/player'
 import { buildShareText, categoryTitle } from '../../lib/share'
-import { guessPrompt } from '../../lib/terms'
 import { EASE, T_IN, stagger } from '../../lib/motion'
 import { hitRank, MAX_GUESSES } from '../../lib/score'
 
@@ -95,7 +94,7 @@ export function GamePage() {
 
   return (
     <div className="relative flex min-h-dvh w-full flex-col">
-      <DottedBackground />
+      <DottedBackground fade />
       <Header onHelp={() => setHelpOpen(true)} />
 
       <main className="relative z-10 mx-auto flex w-full max-w-[32rem] flex-1 flex-col px-4 pb-5 pt-5 sm:pt-7">
@@ -251,7 +250,7 @@ function PlayView({ session, game }: { session: SessionState; game: DailyGame })
           onSubmit={game.guess}
           disabled={!playing}
           busy={game.busy}
-          placeholder={guessPrompt(category.itemNoun, guesses.length === 0)}
+          placeholder={guesses.length > 0 ? 'Next guess' : 'Type a guess'}
           pool={session.suggestionPool}
           exclude={guessed}
           round={guesses.length}
@@ -267,7 +266,7 @@ function PlayView({ session, game }: { session: SessionState; game: DailyGame })
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: T_IN, ease: EASE, delay: stagger(1) }}
-        className={`mx-auto ${timed ? 'w-[min(100%,max(12.5rem,calc(100dvh-34.5rem)))]' : 'w-[min(100%,max(12.5rem,calc(100dvh-33rem)))]'}`}
+        className={`mx-auto ${timed ? 'w-[min(100%,max(12.5rem,calc(100dvh-33rem)))]' : 'w-[min(100%,max(12.5rem,calc(100dvh-31.5rem)))]'}`}
       >
         <Board guesses={guesses} category={category} activeIndex={activeIndex} onActiveChange={setActiveIndex} toast={toast} />
       </motion.div>

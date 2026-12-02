@@ -4,7 +4,6 @@
     "displayName": "test: the numbers one to one hundred, biggest first",
     "family": "maths",
     "metricLabel": "points",
-    "itemNoun": "number",
     "metricFormat": "count",
     "difficulty": 3,
     "sourceNote": "Local seed. #1 is One Hundred, #100 is One."

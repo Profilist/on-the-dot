@@ -17,7 +17,6 @@
         "family": { "type": "string", "minLength": 1 },
         "metricLabel": { "type": ["string", "null"] },
         "metricFormat": { "enum": ["compact", "currency_usd", "count", "year", "none"] },
-        "itemNoun": { "type": "string", "pattern": "^[a-z0-9][a-z0-9 '\\-]*$", "description": "One entry, singular and lowercase, no article: \"company\", \"game\". The guess field says \"Name a company…\"." },
         "difficulty": { "type": "integer", "minimum": 1, "maximum": 5 },
         "sourceNote": { "type": "string" }
       }

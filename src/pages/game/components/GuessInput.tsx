@@ -22,7 +22,7 @@ export function GuessInput({
   onSubmit,
   disabled = false,
   busy = false,
-  placeholder = 'Name something on the list…',
+  placeholder = 'Type a guess',
   pool = [],
   exclude = [],
   round = 0,
@@ -131,14 +131,15 @@ export function GuessInput({
         disabled={disabled}
         readOnly={busy}
         placeholder={placeholder}
-        className="guess-field h-12 w-full rounded-full border-2 bg-paper pl-5 pr-28 text-[17px] text-ink outline-none
-                   placeholder:text-mute disabled:cursor-not-allowed disabled:opacity-60 sm:h-13"
+        className="h-12 w-full rounded-full border-2 border-line bg-paper pl-5 pr-28 text-[17px] text-ink outline-none
+                   transition-colors duration-150 placeholder:text-mute focus:border-ink
+                   disabled:cursor-not-allowed disabled:opacity-60 sm:h-13"
       />
       <button
         type="submit"
         disabled={!canSubmit}
-        data-ready={canSubmit || busy}
-        className="guess-send absolute right-1.5 top-1/2 inline-flex h-9 -translate-y-1/2 items-center rounded-full px-5 text-[15px] font-semibold text-white sm:h-10"
+        className="absolute right-1.5 top-1/2 inline-flex h-9 -translate-y-1/2 items-center rounded-full bg-ink px-5 text-[15px] font-semibold text-white
+                   transition-opacity duration-150 disabled:opacity-20 sm:h-10"
       >
         {busy ? (
           <span className="inline-flex items-center gap-1" aria-label="Checking">
@@ -169,9 +170,8 @@ export function GuessInput({
               onPointerDown={e => e.preventDefault()}
               onClick={() => choose(s.name)}
               onPointerEnter={e => e.pointerType === 'mouse' && setHighlight(i)}
-              className="suggestion flex h-11 cursor-pointer items-center gap-3 truncate px-5 text-[16px]"
+              className={`flex h-11 cursor-pointer items-center truncate px-5 text-[16px] ${i === highlight ? 'bg-soft' : ''}`}
             >
-              <span aria-hidden className="suggestion-dot h-2 w-2 flex-none rounded-full" />
               <Highlighted suggestion={s} />
             </li>
           ))}

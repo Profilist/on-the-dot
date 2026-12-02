@@ -29,22 +29,3 @@ export const PITCH = 'Name the least famous thing that still makes the top 100.'
 
 /** The risk, said short: under the empty guess list and in the rules. */
 export const RISK_LINE = 'Go obscure, but stay on the board.'
-
-/** "a" or "an" by how the word sounds, for the few cases spelling gets wrong. */
-function article(noun: string): 'a' | 'an' {
-  const w = noun.toLowerCase()
-  if (/^(uni|use|usu|uti|eu|one|once)/.test(w)) return 'a'
-  if (/^(hour|honest|honou?r|heir)/.test(w)) return 'an'
-  return /^[aeiou]/.test(w) ? 'an' : 'a'
-}
-
-/**
- * The guess field's prompt, in the category's own words: "Name a company…",
- * then "Name another company…". Falls back to a generic prompt when the
- * category has no noun.
- */
-export function guessPrompt(itemNoun: string | null | undefined, first: boolean): string {
-  const noun = itemNoun?.trim()
-  if (!noun) return first ? 'Name something on the list…' : 'Name another…'
-  return first ? `Name ${article(noun)} ${noun}…` : `Name another ${noun}…`
-}

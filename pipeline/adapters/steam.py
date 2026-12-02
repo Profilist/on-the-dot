@@ -69,7 +69,6 @@ class SteamMostPlayed(Adapter):
         display_name="Most-played Steam games",
         family="gaming",
         metric_label="players online",
-        item_noun="game",
         metric_format="compact",
         difficulty=3,
         sources=(

@@ -72,7 +72,6 @@ const CATEGORY: CategoryInfo = {
   displayName: 'things in the night sky (mock)',
   metricLabel: 'sightings',
   metricFormat: 'compact',
-  itemNoun: 'thing in the sky',
   asOf: '2026-11-30T23:00:00Z',
   sourceNote: 'Mock data for local play. Not endorsed by Steam or anyone.',
 }
