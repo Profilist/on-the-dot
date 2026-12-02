@@ -115,7 +115,7 @@ export function loadSnapshot(db: Db, snapshotId: number): Promise<Snapshot> {
 async function fetchSnapshot(db: Db, snapshotId: number): Promise<Snapshot> {
   const { data: snap, error } = await db
     .from('snapshots')
-    .select('id, as_of, anchor_clue, categories(slug, display_name, metric_label, metric_format, item_noun, source_note)')
+    .select('id, as_of, anchor_clue, categories(slug, display_name, metric_label, metric_format, source_note)')
     .eq('id', snapshotId)
     .single()
   if (error || !snap) fail(`snapshot ${snapshotId}`, error)
@@ -167,7 +167,6 @@ async function fetchSnapshot(db: Db, snapshotId: number): Promise<Snapshot> {
       displayName: String(cat.display_name),
       metricLabel: (cat.metric_label as string | null) ?? null,
       metricFormat: cat.metric_format as MetricFormat,
-      itemNoun: (cat.item_noun as string | null) ?? null,
       asOf: toIso(String(snap.as_of)),
       sourceNote: (cat.source_note as string | null) ?? null,
     },

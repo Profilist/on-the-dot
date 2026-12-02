@@ -23,22 +23,22 @@ import { prepareSnapshot, SnapshotError, TODO_CLUE } from './prepare.ts'
  * not import the client). Slug and family are new; the display name is the
  * table name, which is what the old game showed.
  */
-export const LEGACY_TABLES: Array<{ table: string; slug: string; family: string; itemNoun: string }> = [
-  { table: 'grossing movies', slug: 'highest-grossing-movies', family: 'movies', itemNoun: 'movie' },
-  { table: 'most streamed songs', slug: 'most-streamed-songs', family: 'music', itemNoun: 'song' },
-  { table: 'most followed instagram accounts', slug: 'most-followed-instagram-accounts', family: 'social', itemNoun: 'account' },
-  { table: 'most visited countries', slug: 'most-visited-countries', family: 'geography', itemNoun: 'country' },
-  { table: 'espn athletes', slug: 'espn-athletes', family: 'sports', itemNoun: 'athlete' },
-  { table: 'most popular boy names', slug: 'most-popular-boy-names', family: 'names', itemNoun: 'name' },
-  { table: 'most popular girl names', slug: 'most-popular-girl-names', family: 'names', itemNoun: 'name' },
-  { table: 'companies by market cap', slug: 'companies-by-market-cap', family: 'business', itemNoun: 'company' },
-  { table: 'most common words', slug: 'most-common-words', family: 'language', itemNoun: 'word' },
-  { table: 'video games', slug: 'video-games', family: 'gaming', itemNoun: 'video game' },
-  { table: 'most streamed artists', slug: 'most-streamed-artists', family: 'music', itemNoun: 'artist' },
-  { table: 'universities', slug: 'universities', family: 'education', itemNoun: 'university' },
-  { table: 'most popular anime', slug: 'most-popular-anime', family: 'anime', itemNoun: 'anime' },
-  { table: 'most populated cities', slug: 'most-populated-cities', family: 'geography', itemNoun: 'city' },
-  { table: 'largest subreddits', slug: 'largest-subreddits', family: 'social', itemNoun: 'subreddit' },
+export const LEGACY_TABLES: Array<{ table: string; slug: string; family: string }> = [
+  { table: 'grossing movies', slug: 'highest-grossing-movies', family: 'movies' },
+  { table: 'most streamed songs', slug: 'most-streamed-songs', family: 'music' },
+  { table: 'most followed instagram accounts', slug: 'most-followed-instagram-accounts', family: 'social' },
+  { table: 'most visited countries', slug: 'most-visited-countries', family: 'geography' },
+  { table: 'espn athletes', slug: 'espn-athletes', family: 'sports' },
+  { table: 'most popular boy names', slug: 'most-popular-boy-names', family: 'names' },
+  { table: 'most popular girl names', slug: 'most-popular-girl-names', family: 'names' },
+  { table: 'companies by market cap', slug: 'companies-by-market-cap', family: 'business' },
+  { table: 'most common words', slug: 'most-common-words', family: 'language' },
+  { table: 'video games', slug: 'video-games', family: 'gaming' },
+  { table: 'most streamed artists', slug: 'most-streamed-artists', family: 'music' },
+  { table: 'universities', slug: 'universities', family: 'education' },
+  { table: 'most popular anime', slug: 'most-popular-anime', family: 'anime' },
+  { table: 'most populated cities', slug: 'most-populated-cities', family: 'geography' },
+  { table: 'largest subreddits', slug: 'largest-subreddits', family: 'social' },
 ]
 
 export interface LegacyRow {
@@ -68,7 +68,7 @@ export interface ConvertReport {
 
 /** Builds the snapshot for one legacy table. Pure, for testing. */
 export function legacyRowsToSnapshot(
-  spec: { table: string; slug: string; family: string; itemNoun?: string },
+  spec: { table: string; slug: string; family: string },
   rows: LegacyRow[],
   asOf: string,
 ): { snapshot: ContentSnapshot; notes: string[] } {
@@ -109,7 +109,6 @@ export function legacyRowsToSnapshot(
       family: spec.family,
       metricLabel: null,
       metricFormat: 'none',
-      ...(spec.itemNoun ? { itemNoun: spec.itemNoun } : {}),
       difficulty: 3,
       sourceNote:
         `Converted on ${date} from the legacy table "${spec.table}". ` +

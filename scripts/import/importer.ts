@@ -28,18 +28,17 @@ export async function importSnapshot(
   return inTransaction(db, async () => {
     const c = snap.category
     const category = await db.query(
-      `insert into categories (slug, display_name, family, metric_label, metric_format, difficulty, source_note, item_noun)
-       values ($1, $2, $3, $4, $5, $6, $7, $8)
+      `insert into categories (slug, display_name, family, metric_label, metric_format, difficulty, source_note)
+       values ($1, $2, $3, $4, $5, $6, $7)
        on conflict (slug) do update set
          display_name = excluded.display_name,
          family = excluded.family,
          metric_label = excluded.metric_label,
          metric_format = excluded.metric_format,
          difficulty = excluded.difficulty,
-         source_note = excluded.source_note,
-         item_noun = excluded.item_noun
+         source_note = excluded.source_note
        returning id`,
-      [c.slug, c.displayName, c.family, c.metricLabel, c.metricFormat, c.difficulty, c.sourceNote, c.itemNoun],
+      [c.slug, c.displayName, c.family, c.metricLabel, c.metricFormat, c.difficulty, c.sourceNote],
     )
     const categoryId = Number(category.rows[0].id)
 

@@ -4,7 +4,6 @@
     "displayName": "test: countries by (fake) population",
     "family": "geography",
     "metricLabel": "people",
-    "itemNoun": "country",
     "metricFormat": "compact",
     "difficulty": 1,
     "sourceNote": "Local seed. Real country names, made-up numbers."

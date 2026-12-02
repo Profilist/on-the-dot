@@ -33,8 +33,8 @@ function snapshotSql(s: PreparedSnapshot): string {
   out.push('declare cat bigint; snap bigint; it bigint;')
   out.push('begin')
   out.push(
-    `  insert into categories (slug, display_name, family, metric_label, metric_format, difficulty, source_note, item_noun)` +
-      ` values (${[c.slug, c.displayName, c.family, c.metricLabel, c.metricFormat, c.difficulty, c.sourceNote, c.itemNoun].map(lit).join(', ')})` +
+    `  insert into categories (slug, display_name, family, metric_label, metric_format, difficulty, source_note)` +
+      ` values (${[c.slug, c.displayName, c.family, c.metricLabel, c.metricFormat, c.difficulty, c.sourceNote].map(lit).join(', ')})` +
       ` returning id into cat;`,
   )
   out.push(

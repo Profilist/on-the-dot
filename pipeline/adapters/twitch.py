@@ -83,7 +83,6 @@ class TwitchFollowers(Adapter):
         display_name="Most-followed Twitch channels",
         family="creators",
         metric_label="followers",
-        item_noun="streamer",
         metric_format="compact",
         difficulty=3,
         sources=(
