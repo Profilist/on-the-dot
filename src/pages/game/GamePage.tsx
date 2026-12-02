@@ -1,7 +1,8 @@
 import { useState, useCallback, useEffect, useRef } from 'react'
 import { motion, AnimatePresence, useAnimate, useReducedMotion } from 'framer-motion'
 import { GuessInput } from './components/GuessInput'
-import { GuessList } from './components/GuessList'
+import { ResultsFeed } from './components/ResultsFeed'
+import { StatsRow } from './components/StatsRow'
 import { Board } from './components/Board'
 import { Header } from './components/Header'
 import { HelpModal } from './components/Instructions'
@@ -12,6 +13,8 @@ import { useGame } from '../../hooks/useGame'
 import { useAnonymousId } from '../../hooks/useAnonymousId'
 import { useUserStats } from '../../hooks/useUserStats'
 import { useGuessStats } from '../../hooks/useGuessStats'
+import { useReveal, type RevealState } from '../../hooks/useReveal'
+import { challengeNumber, longDate, placeholderFor, shortDate } from '../../lib/daily'
 import type { Guess } from '../../types/game'
 import { EASE, T_IN, stagger } from '../../lib/motion'
 import { calculateScore, MAX_GUESSES, MAX_SCORE, ON_THE_DOT } from '../../lib/score'
@@ -88,8 +91,19 @@ export function GamePage() {
       /* private mode: show it again next time */
     }
   }, [])
-  const flashTimers = useRef<number[]>([])
-  const [verdict, setVerdict] = useState<{ id: number; index: number } | null>(null)
+  const [revealTrigger, setRevealTrigger] = useState<{ id: number; index: number; to: number } | null>(null)
+  const rawReveal = useReveal(revealTrigger)
+  // Until the hook catches up with a new guess, treat that guess as not yet revealed,
+  // so nothing (dot, score) shows early for a frame.
+  const revealIndex = revealTrigger?.index ?? null
+  const reveal: RevealState | null =
+    revealIndex === null
+      ? null
+      : rawReveal && rawReveal.index === revealIndex
+        ? rawReveal
+        : { index: revealIndex, pos: 0, done: false }
+  const revealing = !!reveal && !reveal.done
+  const resultsTimer = useRef<number | null>(null)
   const [inputScope, animateInput] = useAnimate()
   const reduceMotion = useReducedMotion()
 
@@ -113,14 +127,24 @@ export function GamePage() {
     }
   }, [stats])
 
-  useEffect(() => () => flashTimers.current.forEach(clearTimeout), [])
-
-  // After a guess lands, stick its verdict on the board for a moment.
-  const flash = useCallback((index: number) => {
-    flashTimers.current.forEach(clearTimeout)
-    setVerdict({ id: Date.now(), index })
-    flashTimers.current = [window.setTimeout(() => setVerdict(null), 2600)]
+  useEffect(() => () => {
+    if (resultsTimer.current) clearTimeout(resultsTimer.current)
   }, [])
+
+  // When a reveal lands: a miss shakes the input; the last guess opens results.
+  const landedIndex = reveal?.done ? reveal.index : null
+  useEffect(() => {
+    if (landedIndex === null) return
+    const guess = gameState.guesses[landedIndex]
+    if (guess && !guess.isInTop100 && !reduceMotion && inputScope.current) {
+      animateInput(inputScope.current, { x: [0, -10, 9, -6, 4, 0] }, { duration: 0.42 })
+    }
+    if (gameState.isGameOver && landedIndex === gameState.guesses.length - 1 && !hasSeenFinished) {
+      resultsTimer.current = window.setTimeout(() => setShowResults(true), 1600)
+    }
+    // Only when a new reveal lands.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [landedIndex, revealTrigger])
 
   const handleActiveChange = useCallback((index: number | null) => {
     setActiveIndex(index)
@@ -161,28 +185,24 @@ export function GamePage() {
       remainingGuesses: prev.remainingGuesses - 1,
       isGameOver: prev.remainingGuesses - 1 === 0,
     }))
-    flash(newGuesses.length - 1)
-    if (!newGuess.isInTop100 && !reduceMotion && inputScope.current) {
-      animateInput(inputScope.current, { x: [0, -10, 9, -6, 4, 0] }, { duration: 0.42, delay: 0.2 })
-    }
+    setActiveIndex(null)
+    setRevealTrigger({ id: Date.now(), index: newGuesses.length - 1, to: newGuess.rank ?? 0 })
 
     if (isGameOver) {
-      // Let the last dot land and be read before the results come in.
-      window.setTimeout(() => setShowResults(true), 1800)
       savePlay(calculateScore(newGuesses), gameState.currentCategory, newGuesses).then(() => {
         loadStats()
         loadCategoryStats(gameState.currentCategory)
       })
     }
-  }, [gameState, checkRank, getGuessCount, incrementGuessCount, savePlay, loadStats, loadCategoryStats, flash, reduceMotion, animateInput, inputScope])
+  }, [gameState, checkRank, getGuessCount, incrementGuessCount, savePlay, loadStats, loadCategoryStats])
 
   const startNewGame = useCallback(() => {
-    flashTimers.current.forEach(clearTimeout)
+    if (resultsTimer.current) clearTimeout(resultsTimer.current)
+    setRevealTrigger(null)
     setGameState(freshGame(getRandomCategory()))
     setShowResults(false)
     setHasSeenFinished(false)
     setActiveIndex(null)
-    setVerdict(null)
   }, [getRandomCategory])
 
   const handleShare = useCallback(() => {
@@ -192,18 +212,20 @@ export function GamePage() {
   }, [gameState.guesses, gameState.currentCategory])
 
   const score = calculateScore(gameState.guesses)
+  // The score on screen waits for the reveal to land.
+  const shownScore = calculateScore(gameState.guesses.filter((_, i) => !(revealing && i === reveal!.index)))
+  const today = new Date()
   const hasGuesses = gameState.guesses.length > 0
   const inProgress = hasGuesses && !gameState.isGameOver
 
-  const toast = verdict && gameState.guesses[verdict.index] ? { id: verdict.id, guess: gameState.guesses[verdict.index] } : null
   const title = displayTitle(gameState.currentCategory)
 
   return (
     <div className="relative flex min-h-dvh w-full flex-col">
       <DottedBackground fade />
-      <Header inProgress={inProgress} onNewCategory={startNewGame} onHelp={() => setHelpOpen(true)} streak={streak} />
+      <Header inProgress={inProgress} onNewCategory={startNewGame} onHelp={() => setHelpOpen(true)} />
 
-      <main className="relative z-10 mx-auto flex w-full max-w-[32rem] flex-1 flex-col px-4 pb-5 pt-5 sm:pt-7">
+      <main className="relative z-10 mx-auto flex w-full max-w-[32rem] flex-1 flex-col px-4 pb-4 pt-4 sm:pt-6 [@media(max-height:720px)]:pt-3">
         <AnimatePresence mode="wait">
           {!showResults ? (
             <motion.div
@@ -212,28 +234,49 @@ export function GamePage() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3, ease: EASE }}
-              className="flex w-full flex-col gap-4"
+              className="flex w-full flex-col gap-4 sm:gap-5 [@media(max-height:720px)]:gap-3"
             >
               <motion.header
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: T_IN, ease: EASE }}
               >
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-mute">Top 100</p>
+                {/* The shared daily challenge */}
+                <div className="flex items-center justify-between gap-3 text-[13px]">
+                  <p className="min-w-0 truncate">
+                    <span className="font-bold">No. {challengeNumber(today)}</span>
+                    <span className="text-mute">
+                      {' · '}
+                      <span className="hidden sm:inline">{longDate(today)}</span>
+                      <span className="sm:hidden">{shortDate(today)}</span>
+                    </span>
+                  </p>
+                  <Streak streak={streak} best={maxStreak} />
+                </div>
+
                 <h1
-                  className={`mt-1 font-extrabold leading-[1.05] tracking-[-0.02em] [text-wrap:balance] ${
-                    gameState.currentCategory.length > 22 ? 'text-[1.75rem] sm:text-[2rem]' : 'text-[2rem] sm:text-[2.5rem]'
+                  className={`mt-2 font-extrabold leading-[1.04] tracking-[-0.025em] [text-wrap:balance] ${
+                    gameState.currentCategory.length > 22 ? 'text-[1.75rem] sm:text-[2.1rem]' : 'text-[2rem] sm:text-[2.6rem]'
                   }`}
                 >
                   {title}
                 </h1>
+                <p className="mt-1.5 text-[15px] text-mute sm:text-base">Guess as close to the target rank as possible.</p>
               </motion.header>
+
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: T_IN, ease: EASE, delay: stagger(1) }}
+              >
+                <StatsRow score={shownScore} guessesLeft={gameState.remainingGuesses} />
+              </motion.div>
 
               <motion.div
                 ref={inputScope}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: T_IN, ease: EASE, delay: stagger(1) }}
+                transition={{ duration: T_IN, ease: EASE, delay: stagger(2) }}
               >
                 {gameState.isGameOver && hasSeenFinished ? (
                   <button
@@ -246,38 +289,28 @@ export function GamePage() {
                 ) : (
                   <GuessInput
                     onSubmit={handleGuess}
-                    disabled={gameState.isGameOver}
-                    placeholder={hasGuesses ? 'Next guess' : 'Type a guess'}
+                    disabled={gameState.isGameOver || revealing}
+                    placeholder={placeholderFor(gameState.currentCategory)}
                   />
                 )}
               </motion.div>
 
-              {/* Sized from the viewport height, so the whole game fits on one screen. */}
+              {/* The centrepiece. Sized from the viewport height so the game fits one screen. */}
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ duration: T_IN, ease: EASE, delay: stagger(1) }}
-                className="mx-auto w-[min(100%,max(12.5rem,calc(100dvh-28.5rem)))]"
+                transition={{ duration: T_IN, ease: EASE, delay: stagger(2) }}
+                className="mx-auto w-[min(100%,max(12.5rem,calc(100dvh-31.5rem)))] sm:w-[min(100%,max(12.5rem,calc(100dvh-32rem)))]"
               >
-                <Board
-                  guesses={gameState.guesses}
-                  activeIndex={activeIndex}
-                  onActiveChange={handleActiveChange}
-                  toast={toast}
-                />
+                <Board guesses={gameState.guesses} activeIndex={activeIndex} onActiveChange={handleActiveChange} reveal={reveal} />
               </motion.div>
 
               <motion.div
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: T_IN, ease: EASE, delay: stagger(2) }}
+                transition={{ duration: T_IN, ease: EASE, delay: stagger(3) }}
               >
-                <GuessList
-                  guesses={gameState.guesses}
-                  score={score}
-                  activeIndex={activeIndex}
-                  onActiveChange={handleActiveChange}
-                />
+                <ResultsFeed guesses={gameState.guesses} reveal={reveal} activeIndex={activeIndex} onActiveChange={handleActiveChange} />
               </motion.div>
             </motion.div>
           ) : (
@@ -307,5 +340,25 @@ export function GamePage() {
 
       <HelpModal open={helpOpen} onClose={closeHelp} />
     </div>
+  )
+}
+
+/** The streak: a flame that warms up with the count, and your best beside it. */
+function Streak({ streak, best }: { streak: number; best: number }) {
+  if (streak <= 0 && best <= 0) return null
+  const lit = streak > 0
+  return (
+    <p className="flex flex-none items-center gap-1.5" title={`Current streak ${streak}, best ${best}`}>
+      <svg viewBox="0 0 12 14" className="h-4 w-3.5" aria-hidden>
+        <path
+          d="M6 .5c.5 2.2 2.1 3.3 3.3 4.9A5 5 0 0 1 6 13.5a5 5 0 0 1-4.9-6.1C1.5 5.6 2.6 4.7 3.3 3.6c.2 1 .7 1.8 1.5 2.2C4.6 3.6 5 1.9 6 .5Z"
+          fill={lit ? (streak >= 7 ? 'var(--color-dot)' : 'var(--color-heat-3)') : 'var(--color-faint)'}
+        />
+      </svg>
+      <span className="font-bold tabular">{streak}</span>
+      <span className="text-mute">
+        day streak{best > streak ? <span className="hidden sm:inline"> · best {best}</span> : null}
+      </span>
+    </p>
   )
 }
