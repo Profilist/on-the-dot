@@ -190,6 +190,12 @@ export interface RevealItem {
 export interface RevealResponse {
   /** Only the items this player hit. Unfound answers are never sent: others are still playing. */
   items: RevealItem[]
+  /**
+   * Share (0–100) of today's players in your variant who hit each rank: index 0
+   * is #1 … index 99 is #100. Numbers only, so the board can say "12% found #87"
+   * without naming it.
+   */
+  foundByRank: number[]
   crowd: {
     /** Finished players today in your variant. */
     players: number
