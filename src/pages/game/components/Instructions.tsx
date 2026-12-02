@@ -89,7 +89,7 @@ export function HelpModal({ open, onClose }: HelpModalProps) {
             <p className="mt-4 text-sm text-mute">The most famous answers sit near #1. The deeper the cut, the closer you get.</p>
 
             <div className="mt-6 border-t border-line pt-4 text-sm text-mute">
-              © 2025 11213Labs ·{' '}
+              © {new Date().getFullYear()} 11213Labs ·{' '}
               <a className="link" href="https://x.com/larrisx" target="_blank" rel="noopener noreferrer">
                 x
               </a>{' '}
