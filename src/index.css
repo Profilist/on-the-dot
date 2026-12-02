@@ -11,8 +11,8 @@
 
   --color-paper: #ffffff;
   --color-ink: #121212;
-  --color-mute: #6b6b6b;
-  --color-faint: #c9ccd1;
+  --color-mute: #6e6e6e;
+  --color-faint: #d3d6da;
   --color-soft: #f2f2f0;
   --color-line: #d3d6da;
   --color-dot: #ff2c2c;
@@ -90,70 +90,10 @@ body {
   animation: row-hop 0.5s var(--ease-pop) both;
 }
 
-/* The target: a soft ring keeps rippling out of #100 until it is hit. */
-@keyframes target-ripple {
-  0% {
-    transform: scale(1);
-    opacity: 0.55;
-  }
-  70%,
-  100% {
-    transform: scale(2.1);
-    opacity: 0;
-  }
-}
-.target-ripple {
-  animation: target-ripple 2.4s var(--ease-dot) infinite;
-}
-
-/* A ring that bursts out of a dot as it lands. */
-@keyframes land-burst {
-  from {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  to {
-    transform: scale(var(--burst, 2.4));
-    opacity: 0;
-  }
-}
-.land-burst {
-  animation: land-burst 0.6s var(--ease-dot) both;
-}
-
-/* Points float up off the dot that earned them. */
-@keyframes float-up {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, 0) scale(0.8);
-  }
-  15% {
-    opacity: 1;
-    transform: translate(-50%, -8px) scale(1);
-  }
-  75% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -34px) scale(1);
-  }
-}
-.float-up {
-  animation: float-up 1.25s var(--ease-dot) both;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .dot-in,
-  .row-hop,
-  .target-ripple,
-  .land-burst,
-  .float-up {
+  .row-hop {
     animation: none;
-  }
-  .land-burst,
-  .float-up {
-    display: none;
   }
   .raise {
     transition: opacity 0.15s ease;
