@@ -12,7 +12,7 @@ export function LandingPage({ onStartGame }: LandingPageProps) {
     <div className="relative">
       <DottedBackground />
 
-      <div className="min-h-screen w-screen flex flex-col items-center justify-between bg-white">
+      <div className="min-h-screen w-screen flex flex-col items-center justify-between">
         <div className="flex-1 min-h-[10vh]" />
 
         <div className="flex flex-col items-center justify-center gap-6 sm:gap-8 px-4 w-full max-w-4xl mx-auto">
@@ -52,11 +52,11 @@ export function LandingPage({ onStartGame }: LandingPageProps) {
               whileTap={{ scale: 0.95 }}
               className="bg-white relative px-12 sm:px-24 py-4 sm:py-6 text-2xl sm:text-3xl border-2 border-black rounded-full
                        overflow-hidden transition-all duration-300
-                       hover:text-white hover:border-[#f11d2b] group"
+                       hover:text-white hover:border-dot group"
             >
               <span className="relative z-10">Play</span>
               <div
-                className="absolute inset-0 bg-[#f11d2b] transform scale-x-0 
+                className="absolute inset-0 bg-dot transform scale-x-0 
                             group-hover:scale-x-100 transition-transform duration-300 
                             origin-left"
               />
