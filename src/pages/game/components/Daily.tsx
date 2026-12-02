@@ -8,9 +8,10 @@ import { AnimatePresence, motion } from 'framer-motion'
 import type { PuzzleInfo } from '../../../../supabase/functions/_shared/contracts.ts'
 import { formatCountdown, msUntil, puzzleDateLabel, secondsShown } from '../../../lib/clock'
 import { useNow } from '../../../hooks/useNow'
+import { dotName, TERMS } from '../../../lib/terms'
 
 /**
- * The top of every daily screen: a small label ("NO. 12 · TUESDAY, DECEMBER 1",
+ * The top of every daily screen: a small label ("DOT #12 · TUESDAY, DECEMBER 1",
  * short date on phones) set like the list headers, then the title.
  */
 export function PuzzleHeading({ puzzle, title, children }: { puzzle: PuzzleInfo; title: string; children?: ReactNode }) {
@@ -18,7 +19,7 @@ export function PuzzleHeading({ puzzle, title, children }: { puzzle: PuzzleInfo;
   return (
     <>
       <p className="text-[12px] font-semibold uppercase leading-none tracking-[0.08em] text-mute">
-        <span className="text-ink">No. {puzzle.puzzleNo}</span>
+        <span className="text-ink">{dotName(puzzle.puzzleNo)}</span>
         <span aria-hidden className="mx-1">
           ·
         </span>
@@ -57,7 +58,7 @@ export function Hint({ clue, loading, onShow }: { clue: string | null; loading: 
           >
             <TargetDot className="mt-[2px] h-4 w-4 sm:mt-[3px]" />
             <span>
-              <span className="sr-only">Hint: </span>
+              <span className="sr-only">Peek: </span>
               {clue}
             </span>
           </motion.p>
@@ -72,7 +73,7 @@ export function Hint({ clue, loading, onShow }: { clue: string | null; loading: 
             className="inline-flex h-8 items-center gap-2 rounded-full border border-line pl-2.5 pr-3.5 text-[14px] font-semibold text-ink transition-colors hover:bg-soft disabled:opacity-60"
           >
             <TargetDot className="h-3.5 w-3.5" />
-            Show hint
+            {TERMS.peek}
           </motion.button>
         )}
       </AnimatePresence>
@@ -130,7 +131,7 @@ export function GuessClock({
   )
 }
 
-/** "Next puzzle in 4:05:09". Calls onElapsed once when it reaches zero. */
+/** "Next Dot in 4:05:09". Calls onElapsed once when it reaches zero. */
 export function NextPuzzleCountdown({
   endsAt,
   offsetMs,
@@ -154,7 +155,7 @@ export function NextPuzzleCountdown({
 
   return (
     <p className={`text-[15px] text-mute ${className}`}>
-      Next puzzle in <span className="font-tech-mono text-ink tabular">{formatCountdown(left)}</span>
+      Next Dot in <span className="font-tech-mono text-ink tabular">{formatCountdown(left)}</span>
     </p>
   )
 }

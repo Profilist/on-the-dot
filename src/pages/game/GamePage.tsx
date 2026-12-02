@@ -135,7 +135,7 @@ function StartScreen({
     <div className="flex w-full flex-col gap-4">
       <motion.header initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: T_IN, ease: EASE }}>
         <PuzzleHeading puzzle={puzzle} title="Today's top 100">
-          <p className="mt-2 text-[15px] leading-snug text-mute sm:text-base">The category is a secret until you press Start.</p>
+          <p className="mt-2 text-[15px] leading-snug text-mute sm:text-base">The category drops when you press Start. Then find the least famous thing on the list.</p>
         </PuzzleHeading>
       </motion.header>
 
@@ -158,11 +158,11 @@ function StartScreen({
           <p className="mt-2.5 text-center text-sm text-mute [text-wrap:balance]">
             {timed ? (
               <>
-                You get <strong className="font-semibold text-ink">{GUESS_SECONDS} seconds</strong> per guess, starting with the category.
+                The clock starts with the category: <strong className="font-semibold text-ink">{GUESS_SECONDS} seconds</strong> a guess.
               </>
             ) : (
               <>
-                {MAX_GUESSES} guesses. Make them count.
+                {MAX_GUESSES} guesses. No clock. Make them count.
               </>
             )}
           </p>
@@ -296,8 +296,8 @@ function errorLine(error: DailyApiError): string {
 
 function NewPuzzleNotice() {
   return (
-    <Notice title="A new puzzle is out" action={{ label: 'Play it', onClick: () => window.location.reload() }}>
-      Today's list has closed. A fresh one is ready.
+    <Notice title="A new Dot is out" action={{ label: 'Play it', onClick: () => window.location.reload() }}>
+      That list has closed. Today's is ready.
     </Notice>
   )
 }
@@ -308,8 +308,8 @@ function ErrorNotice({ error, onRetry }: { error: DailyApiError; onRetry: () => 
       return <NewPuzzleNotice />
     case 'no_puzzle_today':
       return (
-        <Notice title="No puzzle today" action={{ label: 'Check again', onClick: onRetry }}>
-          We're putting the next list together. Come back a little later.
+        <Notice title="No Dot yet today" action={{ label: 'Check again', onClick: onRetry }}>
+          Today's list is still being put together. Check back soon.
         </Notice>
       )
     default:

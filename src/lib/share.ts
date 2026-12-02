@@ -1,7 +1,8 @@
 /**
  * The share text: spoiler-free, so ranks and dots only, never a name.
  */
-import { MAX_SCORE, ON_THE_DOT } from './score'
+import { MAX_SCORE, ON_THE_DOT, scoreTitle } from './score'
+import { dotName, PEEK_MARK } from './terms'
 import type { GuessResult } from '../../supabase/functions/_shared/contracts.ts'
 
 export const SITE_URL = 'https://www.playonthedot.com'
@@ -14,18 +15,19 @@ export function categoryTitle(displayName: string): string {
 
 /**
  * e.g.
- *   on the dot #12 · Most followed Twitch streamers
- *   183 / 394 💡
+ *   On the Dot #12 · Most followed Twitch streamers
+ *   283/394 · Hot 👀
  *
  *   ⚪⚪⚪⚪⚪⚪⚪🟠⚪⚪
- *   ⚪🔴⚪⚪⚪⚪⚪⚪⚪⚪
- *   #88 #92 ✕ ✕
+ *   ⚪🔴⚪⚪⚪⚪⚪⚪⚪🎯
+ *   #92 #100 #88 ✕
  *
  *   https://www.playonthedot.com
  *
- * The last two board rows (#81–#100), then each guess in the order played:
- * its rank, or ✕ for a miss, a repeat or a timeout. 💡 after the score means
- * the hint was used.
+ * The result in the game's own words, 👀 if the player peeked at #100, the
+ * last two board rows (#81–#100; 🎯 is a dotted #100), then each guess in
+ * the order played: its rank, or ✕ for a miss, a repeat or a timeout.
+ * Spoiler-free: never an answer's name.
  */
 export function buildShareText(opts: {
   puzzleNo: number
@@ -41,13 +43,14 @@ export function buildShareText(opts: {
     Array.from({ length: 10 }, (_, i) => {
       const rank = from + i
       if (!hits.has(rank)) return '⚪'
+      if (rank === 100) return '🎯'
       return rank >= ON_THE_DOT ? '🔴' : '🟠'
     }).join('')
   const ranks = opts.guesses.map((g) => (g.outcome === 'hit' && g.rank !== null ? `#${g.rank}` : '✕')).join(' ')
 
   return [
-    `on the dot #${opts.puzzleNo} · ${categoryTitle(opts.category)}`,
-    `${opts.score} / ${MAX_SCORE}${opts.hintUsed ? ' 💡' : ''}`,
+    `On the ${dotName(opts.puzzleNo)} · ${categoryTitle(opts.category)}`,
+    `${opts.score}/${MAX_SCORE} · ${scoreTitle(opts.score, opts.guesses)}${opts.hintUsed ? ` ${PEEK_MARK}` : ''}`,
     '',
     row(81),
     row(91),

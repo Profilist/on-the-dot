@@ -4,6 +4,7 @@ import { EASE, T_UI } from '../../../lib/motion'
 import { heatColor, hitRank, isOnTheDot, isRareFind, ON_THE_DOT, verdictFor } from '../../../lib/score'
 import { formatPercent, hitLine, metricText } from '../../../lib/metric'
 import { useCountUp } from '../../../hooks/useCountUp'
+import { TERMS } from '../../../lib/terms'
 
 type Guess = GuessResult
 type MetricCategory = Pick<CategoryInfo, 'metricLabel' | 'metricFormat'>
@@ -34,7 +35,7 @@ export function Board({ guesses, category, activeIndex, onActiveChange, toast }:
     const rank = hitRank(g)
     if (rank !== null) byRank.set(rank, i)
   })
-  const bullseye = byRank.has(100)
+  const dotted = byRank.has(100)
   const dimOthers = activeIndex !== null
 
   return (
@@ -42,7 +43,7 @@ export function Board({ guesses, category, activeIndex, onActiveChange, toast }:
       className="relative w-full select-none"
       onPointerLeave={() => onActiveChange(null)}
       role="group"
-      aria-label="Top 100 board. Rank 100 is the last dot."
+      aria-label="The top 100 board. #100, the dot, is the last one."
     >
       <div className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-2 sm:grid-cols-[1.75rem_minmax(0,1fr)]">
         <div className="grid grid-rows-10">
@@ -65,8 +66,8 @@ export function Board({ guesses, category, activeIndex, onActiveChange, toast }:
             return (
               <div
                 key={rank}
-                className={`relative flex aspect-square items-center justify-center ${bullseye && row === 9 ? 'row-hop' : ''}`}
-                style={{ animationDelay: bullseye && row === 9 ? `${350 + col * 70}ms` : undefined }}
+                className={`relative flex aspect-square items-center justify-center ${dotted && row === 9 ? 'row-hop' : ''}`}
+                style={{ animationDelay: dotted && row === 9 ? `${350 + col * 70}ms` : undefined }}
               >
                 {guessIndex === undefined ? (
                   <EmptyDot rank={rank} row={row} col={col} />
@@ -211,7 +212,7 @@ function ToastStack({ guess, category }: { guess: Guess; category: MetricCategor
           transition={{ duration: 0.3, ease: POP, delay: 0.85 }}
           className="whitespace-nowrap rounded-md bg-ink px-3 py-1.5 text-[13px] font-semibold text-white shadow-[0_4px_14px_rgb(0_0_0/0.18)]"
         >
-          Rare find
+          {TERMS.rareDot}
         </motion.span>
       )}
     </motion.div>

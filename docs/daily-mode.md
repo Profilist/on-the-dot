@@ -22,6 +22,28 @@ parallel build tracks work from.
 | Freshness | Each puzzle uses a snapshot fetched about an hour before release and frozen for the whole day. Results say "as of …". |
 | Content | Candidates from anywhere (AI, Wikipedia, trackers); numbers from official APIs; we rank them. AI never decides the order. |
 
+## Our words
+
+The game has its own vocabulary, defined in `src/lib/terms.ts` and used the
+same way on every screen and in the share text. Players repeat these in posts
+and videos, so we keep them consistent and borrow nothing from other games.
+
+| Term | Means | Where players see it |
+|---|---|---|
+| **Dot #142** | Today's puzzle | Heading, share text ("On the Dot #142"), "Next Dot in …" |
+| **The dot** | #100, the target | Everywhere; the last dot on the board |
+| **Dotted** | Hit exactly #100. "I dotted it." | Verdict toast, How To Play, 🎯 in the share board |
+| **On the dot** | #90–99 (and a score of 360+) | Verdict, results, 🔴 in the share board |
+| **Hot / Warm / Cold** | #75–89 / #50–74 / #25–49 | Verdicts, results title, How To Play scale |
+| **Too famous** | #1–24: everyone knows it | Verdict, results title |
+| **Off the board** | Not in the top 100: zero points | Verdict, results title |
+| **Peek** / **No peek** | Show the #100 clue / a game without it | "Peek at #100" button, "No peek" on results, 👀 in the share text, "38% peeked" |
+| **Rare dot** | A hit 5% or fewer of today's players found | Toast after the guess |
+| **Perfect 394** | #100 + #99 + #98 + #97 | Results title |
+
+The pitch, word for word: *Name the least famous thing that still makes the top 100.*
+The risk, word for word: *Go obscure, but stay on the board.*
+
 ## Architecture
 
 ```
@@ -113,7 +135,7 @@ Owns: `pipeline/` (Python), `content/snapshots/`. Move `scripts/add_category.py`
 
 ## Merge order
 
-1. Step 0 (this file and the contracts) on `t3/krillion-style-game-redesign-plan`.
+1. Step 0 (this file and the contracts) on the plan branch.
 2. A, B and E in parallel from Step 0. B's client fix can ship on its own.
 3. C from A + B. D in parallel against the mock.
 4. D switches to C. Then the results screen and the A/B readout.

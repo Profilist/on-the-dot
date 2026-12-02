@@ -4,6 +4,7 @@ import { EASE, T_UI } from '../../../lib/motion'
 import { closestFirst, heatColor, hitRank, isOnTheDot, MAX_GUESSES, MAX_SCORE } from '../../../lib/score'
 import { formatMetric } from '../../../lib/metric'
 import { useTicker } from '../../../hooks/useCountUp'
+import { RISK_LINE } from '../../../lib/terms'
 
 interface GuessListProps {
   guesses: GuessResult[]
@@ -38,7 +39,7 @@ export function GuessList({ guesses, category, score, activeIndex, onActiveChang
       </div>
 
       {guesses.length === 0 ? (
-        <p className="py-4 text-center text-[15px] text-mute">The more obscure the pick, the closer to #100.</p>
+        <p className="py-4 text-center text-[15px] text-mute">{RISK_LINE}</p>
       ) : (
         <ul>
           <AnimatePresence initial={false}>
@@ -90,7 +91,7 @@ function MissText({ guess }: { guess: GuessResult }) {
   if (guess.outcome === 'duplicate') {
     return (
       <>
-        {guess.title ?? guess.text} <span className="text-[13px]">· already guessed</span>
+        {guess.title ?? guess.text} <span className="text-[13px]">· already on the board</span>
       </>
     )
   }

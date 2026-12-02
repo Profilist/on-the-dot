@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { FadeIn } from "./components/FadeIn";
 import { Footer } from "../../components/Footer";
 import { DottedBackground } from "../../components/DottedBackground";
+import { PITCH } from "../../lib/terms";
 
 interface LandingPageProps {
   onStartGame: () => void;
@@ -34,9 +35,12 @@ export function LandingPage({ onStartGame }: LandingPageProps) {
 
           {/* Game description */}
           <FadeIn delay={0.4}>
-            <h1 className="text-2xl sm:text-3xl md:text-4xl text-center font-normal max-w-[100%] l:max-w-[90%] mx-auto">
-              Guess the item closest to #100.
+            <h1 className="text-2xl sm:text-3xl md:text-4xl text-center font-normal max-w-[100%] l:max-w-[90%] mx-auto [text-wrap:balance]">
+              {PITCH}
             </h1>
+            <p className="mt-3 text-center text-base sm:text-lg text-mute">
+              One top 100 a day. Four guesses. Find the dot.
+            </p>
           </FadeIn>
 
           {/* Bottom divider */}
@@ -54,7 +58,7 @@ export function LandingPage({ onStartGame }: LandingPageProps) {
                        overflow-hidden transition-all duration-300
                        hover:text-white hover:border-dot group"
             >
-              <span className="relative z-10">Play</span>
+              <span className="relative z-10">Play today's Dot</span>
               <div
                 className="absolute inset-0 bg-dot transform scale-x-0 
                             group-hover:scale-x-100 transition-transform duration-300 

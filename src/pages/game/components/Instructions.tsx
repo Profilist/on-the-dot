@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { GUESS_SECONDS } from '../../../../supabase/functions/_shared/contracts.ts'
 import { heatColor, MAX_GUESSES, MAX_SCORE } from '../../../lib/score'
+import { PITCH, TERMS } from '../../../lib/terms'
 
 interface HelpModalProps {
   open: boolean
@@ -11,11 +12,11 @@ interface HelpModalProps {
 }
 
 const SCALE: [number, string][] = [
-  [12, 'Too famous'],
-  [38, 'Cool'],
+  [12, TERMS.tooFamous],
+  [38, 'Cold'],
   [62, 'Warm'],
   [82, 'Hot'],
-  [95, 'On the dot'],
+  [95, TERMS.onTheDot],
 ]
 
 /** "How to play", as a puzzle page shows it: a card over the board, opened on your first visit. */
@@ -61,24 +62,26 @@ export function HelpModal({ open, onClose, timed }: HelpModalProps) {
             <h2 id="help-title" className="text-[28px] font-extrabold leading-tight tracking-[-0.01em]">
               How To Play
             </h2>
-            <p className="mt-1 text-xl font-medium leading-snug">Name something in the top 100, as close to #100 as you can.</p>
+            <p className="mt-1 text-xl font-medium leading-snug">{PITCH}</p>
 
             <ul className="mt-5 list-disc space-y-1.5 pl-5 text-base">
-              <li>One new list a day. The category is a secret until you press Start.</li>
+              <li>One top 100 a day, the same for everyone. The category stays hidden until you press Start.</li>
               <li>
-                You get {MAX_GUESSES} guesses{timed ? <>, <Num>{GUESS_SECONDS}</Num> seconds each</> : null}.
-              </li>
-              <li>Each guess lands on the board at its rank.</li>
-              <li>
-                Your score is your ranks added up. A perfect game is <Num>{MAX_SCORE}</Num>.
+                {MAX_GUESSES} guesses{timed ? <>, <Num>{GUESS_SECONDS}</Num> seconds each</> : null}. Each one lands on the board at its rank.
               </li>
               <li>
-                Anything from <Num>#90</Num> up is <strong>on the dot</strong>.
+                You score the rank you hit: <Num>#92</Num> is <Num>92</Num> points. A perfect game is <Num>{MAX_SCORE}</Num>.
               </li>
-              <li>Stuck? Show the hint for a clue about <Num>#100</Num>.</li>
+              <li>
+                Famous picks sit near <Num>#1</Num> and score little. Too obscure and you're <strong>{TERMS.offTheBoard.toLowerCase()}</strong>: zero.
+              </li>
+              <li>
+                <Num>#90</Num>–<Num>99</Num> is <strong>{TERMS.onTheDot.toLowerCase()}</strong>. Exactly <Num>#100</Num> and you've <strong>dotted</strong> it.
+              </li>
+              <li>Stuck? Peek at <Num>#100</Num> for a clue. Your share will show you peeked.</li>
             </ul>
 
-            <p className="mt-6 text-base font-bold">The closer, the redder</p>
+            <p className="mt-6 text-base font-bold">The closer to #100, the redder</p>
             <div className="mt-3 grid grid-cols-5 gap-1 text-center">
               {SCALE.map(([rank, label]) => (
                 <div key={rank} className="flex flex-col items-center gap-1.5">
@@ -93,7 +96,7 @@ export function HelpModal({ open, onClose, timed }: HelpModalProps) {
                 </div>
               ))}
             </div>
-            <p className="mt-4 text-sm text-mute">The most famous answers sit near #1. The deeper the cut, the closer you get.</p>
+            <p className="mt-4 text-sm text-mute">Everyone knows the answers near #1. The dot is the one most people forget.</p>
 
             <div className="mt-6 border-t border-line pt-4 text-sm text-mute">
               © 2025 11213Labs ·{' '}

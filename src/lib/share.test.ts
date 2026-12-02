@@ -19,17 +19,17 @@ describe('buildShareText', () => {
   const guesses = [hit(0, 92, 'Papua New Guinea'), miss(1, 'Atlantis'), hit(2, 88, 'Uranus'), timeout(3)]
   const text = buildShareText({ puzzleNo: 12, category: 'countries by population', score: 180, guesses })
 
-  it('marks a game played with the hint', () => {
-    const withHint = buildShareText({ puzzleNo: 12, category: 'countries by population', score: 180, guesses, hintUsed: true })
-    expect(withHint.split('\n')[1]).toBe('180 / 394 💡')
-    expect(text.split('\n')[1]).toBe('180 / 394')
+  it('marks a game where the player peeked at #100', () => {
+    const peeked = buildShareText({ puzzleNo: 12, category: 'countries by population', score: 180, guesses, hintUsed: true })
+    expect(peeked.split('\n')[1]).toBe('180/394 · Cold 👀')
+    expect(text.split('\n')[1]).toBe('180/394 · Cold')
   })
 
   it('has the puzzle number, category, score, board rows, ranks and URL', () => {
     expect(text).toBe(
       [
-        'on the dot #12 · Countries by population',
-        '180 / 394',
+        'On the Dot #12 · Countries by population',
+        '180/394 · Cold',
         '',
         '⚪⚪⚪⚪⚪⚪⚪🟠⚪⚪',
         '⚪🔴⚪⚪⚪⚪⚪⚪⚪⚪',
@@ -52,7 +52,8 @@ describe('buildShareText', () => {
       guesses: [hit(0, 100, 'A'), dup(1, 'A'), timeout(2), timeout(3)],
     })
     expect(t.split('\n')[5]).toBe('#100 ✕ ✕ ✕')
-    expect(t.split('\n')[4]).toBe('⚪⚪⚪⚪⚪⚪⚪⚪⚪🔴')
+    // A dotted #100 gets its own mark.
+    expect(t.split('\n')[4]).toBe('⚪⚪⚪⚪⚪⚪⚪⚪⚪🎯')
   })
 })
 

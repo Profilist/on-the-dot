@@ -16,7 +16,7 @@
 
 export const LIST_SIZE = 100
 export const MAX_GUESSES = 4
-/** Per guess, like Krillion's per-prompt clock. */
+/** Per guess: the clock restarts for each one. */
 export const GUESS_SECONDS = 60
 /** Allowance for network lag before the server rejects a late guess. */
 export const GUESS_GRACE_SECONDS = 3

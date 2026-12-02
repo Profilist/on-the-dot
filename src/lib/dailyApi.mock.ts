@@ -134,7 +134,7 @@ function buildList() {
   return buildGameList(items, OFF_LIST.map(normalizeTitle))
 }
 
-/** A fake crowd: famous picks are common, deep cuts are rare. */
+/** A fake crowd: famous picks are common, picks near the dot are rare. */
 function crowdShare(rank: number): number {
   return Math.round(Math.max(0.3, 62 * Math.exp(-rank / 22)) * 10) / 10
 }

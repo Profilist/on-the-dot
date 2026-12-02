@@ -2,7 +2,8 @@ import { motion } from 'framer-motion'
 import { useCallback, useRef, useState, type ReactNode } from 'react'
 import type { GuessResult, RevealItem, RevealResponse, SessionState } from '../../../../supabase/functions/_shared/contracts.ts'
 import type { DailyApiError } from '../../../lib/dailyApi'
-import { closestFirst, heatColor, hitRank, isOnTheDot, MAX_SCORE, ON_THE_DOT } from '../../../lib/score'
+import { closestFirst, heatColor, hitRank, isOnTheDot, MAX_SCORE, ON_THE_DOT, scoreTitle } from '../../../lib/score'
+import { TERMS } from '../../../lib/terms'
 import { formatMetric, formatPercent } from '../../../lib/metric'
 import { asOfLabel } from '../../../lib/clock'
 import { categoryTitle, splitSteamCredit, STEAM_URL } from '../../../lib/share'
@@ -19,18 +20,6 @@ interface FinishedProps {
   shareText: string
   /** The countdown reached the next puzzle. */
   onNextPuzzle: () => void
-}
-
-function messageFor(score: number): string {
-  if (score <= 24) return 'Wrong category?'
-  if (score <= 49) return 'Interesting score'
-  if (score <= 99) return 'Need a teammate?'
-  if (score <= 149) return 'Insightful'
-  if (score <= 199) return 'Congrats!'
-  if (score <= 249) return 'Kudos to you!'
-  if (score <= 299) return 'Love this!'
-  if (score <= 384) return 'Luck or genius?'
-  return 'GOAT'
 }
 
 const rise = (i: number) => ({
@@ -67,7 +56,12 @@ export function Finished({ session, reveal, revealError, onRetryReveal, offsetMs
           {score}
           <span className="text-2xl text-mute">/{MAX_SCORE}</span>
         </p>
-        <p className="mt-2 text-xl font-bold">{messageFor(score)}</p>
+        <p className="mt-2 text-xl font-bold">
+          {scoreTitle(score, guesses)}
+          {!session.hintUsed && (
+            <span className="ml-2 align-middle text-[12px] font-semibold uppercase tracking-[0.08em] text-mute">No peek</span>
+          )}
+        </p>
         <Placing reveal={reveal} score={score} />
       </motion.section>
 
@@ -99,7 +93,7 @@ export function Finished({ session, reveal, revealError, onRetryReveal, offsetMs
 
       <motion.section {...rise(5)} aria-labelledby="top-of-list">
         <SectionTitle id="top-of-list" right="Found by">
-          The top of the list
+          {TERMS.onTheDot} today
         </SectionTitle>
         {revealError ? (
           <InlineError message="Couldn't load the full list." onRetry={onRetryReveal} />
@@ -136,7 +130,7 @@ function Placing({ reveal, score }: { reveal: RevealResponse | null; score: numb
             At or above <span className="font-semibold text-ink tabular">{formatPercent(yourPercentile)}</span> of{' '}
             <span className="tabular">{players.toLocaleString()}</span> players today
             <span className="block text-[13px]">
-              <span className="tabular">{formatPercent(hintPercent)}</span> used the hint
+              <span className="tabular">{formatPercent(hintPercent)}</span> peeked
             </span>
           </>
         )}
@@ -201,7 +195,7 @@ function ShareButton({ text }: { text: string }) {
       onClick={share}
       className="inline-flex h-12 w-full max-w-[20rem] items-center justify-center gap-2 rounded-full bg-ink text-[17px] font-semibold text-white"
     >
-      <span aria-live="polite">{state === 'copied' ? 'Copied to clipboard' : state === 'failed' ? "Couldn't copy" : 'Share'}</span>
+      <span aria-live="polite">{state === 'copied' ? 'Copied. Paste it anywhere' : state === 'failed' ? "Couldn't copy" : 'Share your Dot'}</span>
       {state === 'idle' && (
         <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <path d="M12 3v12" />
@@ -242,7 +236,7 @@ function YourGuessRow({ guess }: { guess: GuessResult }) {
       : guess.outcome === 'timeout'
         ? "Time's up"
         : guess.outcome === 'duplicate'
-          ? `${guess.title ?? guess.text} · already guessed`
+          ? `${guess.title ?? guess.text} · already on the board`
           : guess.text
   return (
     <li className="flex h-10 items-center gap-3 border-b border-line sm:h-11">
