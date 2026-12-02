@@ -1,6 +1,92 @@
-@import url("https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap");
 @import "tailwindcss";
 
+/*
+ * One red, and it belongs to the dot. Everything else is paper, ink and
+ * the greys between them, so red only shows up when you are close to #100.
+ */
 @theme {
-    --font-tech-mono: "Share Tech Mono", monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-tech-mono: "Share Tech Mono", ui-monospace, monospace;
+
+  --color-paper: #fbfaf7;
+  --color-ink: #141414;
+  --color-mute: rgb(20 20 20 / 0.48);
+  --color-faint: rgb(20 20 20 / 0.16);
+  --color-soft: #f1f0ec;
+  --color-soft-hover: #e8e7e2;
+  --color-line: #e7e6e1;
+  --color-line-on: #d3d2cc;
+  --color-dot: #ff2c2c;
+
+  --ease-dot: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-raise: cubic-bezier(0.2, 0.9, 0.3, 1.25);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  letter-spacing: 0.003em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scrollbar-gutter: stable;
+}
+
+body {
+  background: var(--color-paper);
+}
+
+/* Ranks and scores line up digit for digit. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Underlined text links: quiet until hovered. */
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--color-faint);
+  transition: text-decoration-color 0.15s var(--ease-dot), color 0.15s var(--ease-dot);
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* The raised tooltip above a dot: comes in from a little small and blurred. */
+.raise {
+  opacity: 0;
+  filter: blur(2px);
+  transform: translate(calc(-50% + var(--dx, 0px)), 6px) scale(0.94);
+  transform-origin: 50% 100%;
+  transition:
+    opacity 0.18s ease,
+    transform 0.32s var(--ease-raise),
+    filter 0.25s ease;
+}
+.raise[data-on="true"] {
+  opacity: 1;
+  filter: none;
+  transform: translate(calc(-50% + var(--dx, 0px)), 0) scale(1);
+}
+
+/* Empty board dots arrive in a diagonal wave (delay set inline). */
+@keyframes dot-in {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+.dot-in {
+  animation: dot-in 0.7s var(--ease-dot) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-in {
+    animation: none;
+  }
+  .raise {
+    filter: none;
+    transition: opacity 0.18s ease;
+  }
 }

@@ -1,137 +1,62 @@
+import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
+import { EASE, T_IN, stagger } from '../../../lib/motion'
+import { MAX_GUESSES } from '../../../lib/score'
 
 interface InstructionsProps {
-  category: string;
+  category: string
 }
 
 export function Instructions({ category }: InstructionsProps) {
-  return (
-    <motion.div 
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      className="w-full max-w-2xl border-3 border-black rounded-3xl p-8 mt-8 bg-white"
-    >
-      <motion.div 
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.5, delay: 0.2 }}
-        className="flex items-center gap-2 mb-4"
-      >
-        <h2 className="text-2xl font-bold">How to play</h2>
-        <motion.div 
-          whileHover={{ rotate: 180 }}
-          transition={{ duration: 0.3 }}
-          className="w-6 h-6 rounded-full flex items-center justify-center"
-        >
-          <img src="question.svg" />
-        </motion.div>
-      </motion.div>
+  const rows: [string, ReactNode][] = [
+    ['aim', <>name {category.toLowerCase()} in the top 100, as close to <Num>#100</Num> as you can.</>],
+    ['guesses', <>you get {MAX_GUESSES}. each one lands on the board at its rank.</>],
+    ['score', <>your score is the ranks added up. <Num>#100</Num>, <Num>#99</Num>, <Num>#98</Num>, <Num>#97</Num> is a perfect game.</>],
+    [
+      'on the dot',
+      <>
+        anything from <Num>#90</Num> up is on the dot{' '}
+        <span className="relative -top-px ml-0.5 inline-block h-2.5 w-2.5 rounded-full bg-dot align-middle" />
+      </>,
+    ],
+  ]
 
-      <motion.div 
+  return (
+    <section aria-label="How to play" className="w-full">
+      <dl className="flex flex-col">
+        {rows.map(([label, body], i) => (
+          <motion.div
+            key={label}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: T_IN, ease: EASE, delay: stagger(i) }}
+            className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-4 border-b border-line py-3 sm:grid-cols-[6.5rem_minmax(0,1fr)]"
+          >
+            <dt className="text-mute">{label}</dt>
+            <dd>{body}</dd>
+          </motion.div>
+        ))}
+      </dl>
+      <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.4 }}
-        className="space-y-4 text-lg"
+        transition={{ duration: T_IN, ease: EASE, delay: stagger(rows.length) }}
+        className="pt-3 text-sm text-mute"
       >
-        <motion.p
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-        >
-          Guess the {category.toLowerCase()} in the top 100 closest to the 100th
-          spot.
-        </motion.p>
+        follow us on{' '}
+        <a className="link" href="https://x.com/larrisx" target="_blank" rel="noopener noreferrer">
+          x
+        </a>{' '}
+        and{' '}
+        <a className="link" href="https://www.linkedin.com/in/dnlwu" target="_blank" rel="noopener noreferrer">
+          linkedin
+        </a>{' '}
+        for new categories.
+      </motion.p>
+    </section>
+  )
+}
 
-        <motion.p
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.6 }}
-        >
-          You have 4 guesses.
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.7 }}
-        >
-          After submitting a guess, you will see its position in the top 100.
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.8 }}
-        >
-          Try to get #100, #99, #98, and #97 for the max score!
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.9 }}
-          className="flex items-center"
-        >
-          <span>
-            Scores of 90 and above are{" "}
-            <span className="font-bold">ON THE DOT</span>{" "}
-            <motion.span
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              whileHover={{ 
-                scale: [1, 1.1, 1],
-                transition: {
-                  duration: 1,
-                  repeat: Infinity
-                }
-              }}
-              transition={{ 
-                type: "spring",
-                stiffness: 500,
-                delay: 1.1
-              }}
-              style={{ 
-                display: "inline-block", 
-                width: "16px", 
-                height: "16px", 
-                backgroundColor: "#FF2C2C", 
-                borderRadius: "9999px", 
-                verticalAlign: "middle",
-                marginLeft: "4px", 
-                position: "relative",
-                top: "-2px"
-              }}
-            />
-          </span>
-        </motion.div>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 1.2 }}
-        className="mt-8 pt-6 border-t border-black italic text-gray-600"
-      >
-        follow us on{" "}
-        <motion.span
-          whileHover={{ scale: 1.1 }}
-          transition={{ duration: 0.2 }}
-        >
-          <a href="https://x.com/larrisx" target="_blank" rel="noopener noreferrer">
-            x
-          </a>
-        </motion.span>{" and "}
-        <motion.span
-          whileHover={{ scale: 1.1 }}
-          transition={{ duration: 0.2 }}
-        >
-          <a href="https://www.linkedin.com/in/dnlwu" target="_blank" rel="noopener noreferrer">
-            linkedin
-          </a>
-        </motion.span>{" "}
-        for the latest updates!
-      </motion.div>
-    </motion.div>
-  );
+function Num({ children }: { children: ReactNode }) {
+  return <span className="font-tech-mono tabular">{children}</span>
 }
