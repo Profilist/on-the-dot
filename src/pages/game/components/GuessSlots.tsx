@@ -22,7 +22,7 @@ export function GuessSlots({ guesses, score, activeIndex, onActiveChange }: Gues
 
   return (
     <div className="w-full" onPointerLeave={() => onActiveChange(null)}>
-      <ol className="grid grid-cols-2 gap-x-4 lg:grid-cols-1">
+      <ol className="grid grid-cols-2 gap-x-4 sm:gap-x-6">
         {Array.from({ length: MAX_GUESSES }, (_, i) => {
           const guess = guesses[i]
           const isNext = i === guesses.length
@@ -32,7 +32,7 @@ export function GuessSlots({ guesses, score, activeIndex, onActiveChange }: Gues
               animate={{ opacity: guess && dimOthers && activeIndex !== i ? 0.4 : 1 }}
               transition={{ duration: T_UI, ease: EASE }}
               onPointerEnter={e => guess && e.pointerType === 'mouse' && onActiveChange(i)}
-              className="grid h-11 grid-cols-[1.1rem_minmax(0,1fr)_auto] items-center gap-x-2 border-b border-line lg:h-12 lg:grid-cols-[1.5rem_minmax(0,1fr)_auto] lg:gap-x-3"
+              className="grid h-11 grid-cols-[1.1rem_minmax(0,1fr)_auto] items-center gap-x-2 border-b border-line sm:h-12 sm:grid-cols-[1.25rem_minmax(0,1fr)_auto]"
             >
               <Marker guess={guess} index={i} isNext={isNext} />
               <span className="relative h-6 min-w-0 overflow-hidden">
@@ -43,7 +43,7 @@ export function GuessSlots({ guesses, score, activeIndex, onActiveChange }: Gues
                     animate={{ y: 0, opacity: 1 }}
                     exit={{ y: -14, opacity: 0 }}
                     transition={{ duration: 0.45, ease: EASE }}
-                    className={`absolute inset-0 truncate text-sm leading-6 lg:text-base ${
+                    className={`absolute inset-0 truncate text-sm leading-6 sm:text-base ${
                       guess ? (guess.isInTop100 ? 'text-ink' : 'text-mute') : 'text-mute'
                     }`}
                   >
@@ -52,7 +52,7 @@ export function GuessSlots({ guesses, score, activeIndex, onActiveChange }: Gues
                 </AnimatePresence>
               </span>
               <span
-                className={`font-tech-mono text-base tabular lg:text-lg ${
+                className={`font-tech-mono text-base tabular sm:text-lg ${
                   !guess ? '' : !guess.isInTop100 ? 'text-mute' : isOnTheDot(guess.rank) ? 'text-dot' : 'text-ink'
                 }`}
               >
@@ -64,8 +64,8 @@ export function GuessSlots({ guesses, score, activeIndex, onActiveChange }: Gues
       </ol>
 
       <div className="flex items-baseline justify-between pt-3">
-        <span className="text-sm text-mute lg:text-base">score</span>
-        <span className="font-tech-mono text-base tabular lg:text-lg">
+        <span className="text-sm text-mute sm:text-base">score</span>
+        <span className="font-tech-mono text-base tabular sm:text-lg">
           <motion.span
             key={score}
             initial={{ opacity: 0, y: 6 }}
