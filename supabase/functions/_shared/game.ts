@@ -48,24 +48,6 @@ export function buildGameList(items: ListItem[], offListNormalized: Iterable<str
   }
 }
 
-/**
- * Every name the autocomplete may offer: item titles and off-list candidate
- * names, deduplicated by their compact spelling and sorted alphabetically, so
- * nothing about the order or the set says which are on the list.
- */
-export function buildSuggestionPool(titles: readonly string[], candidateNames: readonly string[]): string[] {
-  const seen = new Set<string>()
-  const pool: string[] = []
-  for (const name of [...titles, ...candidateNames]) {
-    const trimmed = name.trim()
-    const key = compactTitle(normalizeTitle(trimmed))
-    if (trimmed === '' || seen.has(key)) continue
-    seen.add(key)
-    pool.push(trimmed)
-  }
-  return pool.sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }) || (a < b ? -1 : a > b ? 1 : 0))
-}
-
 // ---------------------------------------------------------------------------
 // The clock
 // ---------------------------------------------------------------------------

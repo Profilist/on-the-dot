@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest'
 import { GUESS_GRACE_SECONDS, GUESS_SECONDS, type GuessResult } from './contracts.ts'
 import {
   buildGameList,
-  buildSuggestionPool,
   DEFAULT_CLOCK,
   editDistance,
   guessDeadline,
@@ -46,18 +45,6 @@ const fresh = (variant: 'timed' | 'untimed' = 'timed'): PlayState => ({
   guesses: [],
   score: 0,
   clockStartedAt: t0,
-})
-
-describe('buildSuggestionPool', () => {
-  it('mixes, dedupes and sorts', () => {
-    expect(buildSuggestionPool(['Zed', 'beyoncé', 'Apple'], ['Beyonce', 'apple pie', ' Mango ', ''])).toEqual([
-      'Apple',
-      'apple pie',
-      'beyoncé',
-      'Mango',
-      'Zed',
-    ])
-  })
 })
 
 describe('settleTimeouts', () => {

@@ -64,7 +64,7 @@ function blockers(s: SnapshotFacts, role: string, options: ScheduleOptions): str
   if (s.candidates < MIN_CANDIDATES && !options.allowFewCandidates) {
     out.push(
       `${role} snapshot ${s.id} (${s.slug}) has ${s.candidates} off-list candidates; ` +
-        `with fewer than ${MIN_CANDIDATES} the autocomplete gives the answers away (pass --allow-few-candidates to override)`,
+        `with fewer than ${MIN_CANDIDATES} near-miss guesses can be corrected into list entries (pass --allow-few-candidates to override)`,
     )
   }
   return out

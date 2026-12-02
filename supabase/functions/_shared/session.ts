@@ -43,7 +43,6 @@ export function toSessionState(
         })
       : null,
     hintUsed,
-    suggestionPool: snapshot.suggestionPool,
     guesses: state.guesses,
     status: finished ? 'finished' : 'playing',
     score: row.score,
