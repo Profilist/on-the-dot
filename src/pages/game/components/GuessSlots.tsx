@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import type { Guess } from '../../../types/game'
 import { EASE, T_UI } from '../../../lib/motion'
-import { heatColor, MAX_GUESSES, MAX_SCORE } from '../../../lib/score'
+import { MAX_GUESSES, MAX_SCORE, tierColors, tierFor } from '../../../lib/score'
 import { useTicker } from '../../../hooks/useCountUp'
 
 interface GuessSlotsProps {
@@ -11,10 +11,12 @@ interface GuessSlotsProps {
   onActiveChange: (index: number | null) => void
 }
 
+const POP = [0.34, 1.56, 0.64, 1] as const
+
 /**
- * Four fixed slots, one per guess. Before you play, each empty slot holds one
- * line of the rules; every guess replaces a rule, so the rules leave exactly
- * when you no longer need them, and nothing on the page moves.
+ * Four tiles, one per guess. Before you play, each empty tile holds one line
+ * of the rules; every guess replaces a rule with your pick, filled in its
+ * tier's colour, so the rules leave exactly when you no longer need them.
  */
 const RULES = ['aim for #100', 'it lands at its rank', 'the ranks add up', '#90+ is on the dot']
 
@@ -26,58 +28,44 @@ export function GuessSlots({ guesses, score, activeIndex, onActiveChange }: Gues
 
   return (
     <div className="w-full" onPointerLeave={() => onActiveChange(null)}>
-      <ol className="grid grid-cols-2 gap-x-4 sm:gap-x-6">
+      <ol className="grid grid-cols-2 gap-2 sm:gap-2.5">
         {Array.from({ length: MAX_GUESSES }, (_, i) => {
           const guess = guesses[i]
           const isNext = i === guesses.length
-          return (
-            <motion.li
-              key={i}
-              animate={{ opacity: guess && dimOthers && activeIndex !== i ? 0.4 : 1 }}
-              transition={{ duration: T_UI, ease: EASE }}
-              onPointerEnter={e => guess && e.pointerType === 'mouse' && onActiveChange(i)}
-              className="grid h-11 grid-cols-[1.1rem_minmax(0,1fr)_auto] items-center gap-x-2 border-b border-line sm:h-12 sm:grid-cols-[1.25rem_minmax(0,1fr)_auto]"
+          return guess ? (
+            <FilledTile
+              key={`g${i}`}
+              guess={guess}
+              dim={dimOthers && activeIndex !== i}
+              onEnter={() => onActiveChange(i)}
+            />
+          ) : (
+            <li
+              key={`r${i}`}
+              className={`flex h-11 items-center gap-2 rounded-xl border-2 border-dashed px-3 sm:h-12 ${
+                isNext ? 'border-ink/60' : 'border-line-on'
+              }`}
             >
-              <Marker guess={guess} index={i} isNext={isNext} />
-              <span className="relative h-6 min-w-0 overflow-hidden">
-                <AnimatePresence initial={false} mode="popLayout">
-                  <motion.span
-                    key={guess ? 'guess' : 'rule'}
-                    initial={{ y: 14, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: -14, opacity: 0 }}
-                    transition={{ duration: 0.45, ease: EASE }}
-                    className={`absolute inset-0 truncate text-sm leading-6 sm:text-base ${
-                      guess ? (guess.isInTop100 ? 'text-ink' : 'text-mute') : 'text-mute'
-                    }`}
-                  >
-                    {guess ? (guess.isInTop100 ? guess.originalTitle : guess.item) : <RuleText text={RULES[i]} />}
-                  </motion.span>
-                </AnimatePresence>
+              <span className={`font-tech-mono text-xs tabular ${isNext ? 'text-ink' : 'text-mute'}`}>{i + 1}</span>
+              <span className="truncate text-sm text-mute sm:text-[15px]">
+                <RuleText text={RULES[i]} />
               </span>
-              <span
-                className={`font-tech-mono text-base tabular sm:text-lg ${guess && !guess.isInTop100 ? 'text-mute' : ''}`}
-                style={{ color: guess?.isInTop100 && guess.rank ? heatColor(guess.rank) : undefined }}
-              >
-                {guess ? (guess.isInTop100 ? `#${guess.rank}` : 'off') : null}
-              </span>
-            </motion.li>
+            </li>
           )
         })}
       </ol>
 
-      <div className="flex items-baseline justify-between pt-3">
+      <div className="flex items-baseline justify-between px-1 pt-3">
         <span className="text-sm text-mute sm:text-base">score</span>
         <span className="relative font-tech-mono text-lg tabular sm:text-xl">
           <AnimatePresence>
             {gained > 0 && (
               <motion.span
                 key={guesses.length}
-                initial={{ opacity: 0, y: 4 }}
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: [0, 1, 1, 0], y: [6, 0, -4, -14] }}
                 transition={{ duration: 1.4, times: [0, 0.2, 0.7, 1], delay: 0.35 }}
-                className="pointer-events-none absolute right-[calc(100%+0.75rem)] top-0.5 text-sm"
-                style={{ color: heatColor(gained) }}
+                className="pointer-events-none absolute right-[calc(100%+0.75rem)] top-0.5 text-sm text-ink"
               >
                 +{gained}
               </motion.span>
@@ -88,6 +76,39 @@ export function GuessSlots({ guesses, score, activeIndex, onActiveChange }: Gues
         </span>
       </div>
     </div>
+  )
+}
+
+function FilledTile({ guess, dim, onEnter }: { guess: Guess; dim: boolean; onEnter: () => void }) {
+  const tier = tierFor(guess)
+  const { fill, mark } = tierColors(guess)
+  const hit = tier !== 'off'
+  const bullseye = tier === 'bullseye'
+
+  return (
+    <motion.li
+      onPointerEnter={e => e.pointerType === 'mouse' && onEnter()}
+      initial={{ scale: 0.85, opacity: 0 }}
+      animate={{ scale: 1, opacity: dim ? 0.45 : 1 }}
+      transition={{ scale: { duration: 0.4, ease: POP }, opacity: { duration: T_UI, ease: EASE } }}
+      className={`inked-sm flex h-11 items-center gap-2 rounded-xl px-3 sm:h-12 ${bullseye ? 'text-white' : 'text-ink'}`}
+      style={{ background: hit ? fill : 'var(--color-card)' }}
+    >
+      {hit ? (
+        <span
+          className="block h-3 w-3 flex-none rounded-full border-2 border-ink"
+          style={{ background: bullseye ? 'var(--color-card)' : mark }}
+        />
+      ) : (
+        <span className="relative block h-3 w-3 flex-none rounded-full border-2 border-ink">
+          <span className="absolute left-1/2 top-1/2 h-[2px] w-[120%] -translate-x-1/2 -translate-y-1/2 -rotate-45 bg-ink" />
+        </span>
+      )}
+      <span className={`min-w-0 flex-1 truncate text-sm font-medium sm:text-[15px] ${hit ? '' : 'text-mute line-through decoration-1'}`}>
+        {hit ? guess.originalTitle : guess.item}
+      </span>
+      <span className="font-tech-mono text-base tabular sm:text-lg">{hit ? `#${guess.rank}` : 'off'}</span>
+    </motion.li>
   )
 }
 
@@ -105,31 +126,5 @@ function RuleText({ text }: { text: string }) {
         )
       )}
     </>
-  )
-}
-
-function Marker({ guess, index, isNext }: { guess?: Guess; index: number; isNext: boolean }) {
-  if (!guess) {
-    return (
-      <span className={`font-tech-mono text-xs tabular transition-colors duration-150 ${isNext ? 'text-ink' : 'text-faint'}`}>
-        {index + 1}
-      </span>
-    )
-  }
-  if (!guess.isInTop100 || !guess.rank) {
-    return (
-      <span className="relative block h-2.5 w-2.5 rounded-full border border-ink">
-        <span className="absolute left-1/2 top-1/2 h-px w-[140%] -translate-x-1/2 -translate-y-1/2 -rotate-45 bg-ink" />
-      </span>
-    )
-  }
-  return (
-    <motion.span
-      initial={{ scale: 0 }}
-      animate={{ scale: 1 }}
-      transition={{ duration: 0.4, ease: EASE }}
-      className="block h-2.5 w-2.5 rounded-full"
-      style={{ background: heatColor(guess.rank) }}
-    />
   )
 }
