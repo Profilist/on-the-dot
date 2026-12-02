@@ -3,7 +3,7 @@
 interface ImportMetaEnv {
   readonly VITE_SUPABASE_URL?: string
   readonly VITE_SUPABASE_ANON_KEY?: string
-  /** 'mock' plays against the in-memory fake server (src/lib/dailyApi.mock.ts). */
+  /** Production defaults to classic. 'live' enables daily play, 'mock' enables the daily demo. */
   readonly VITE_DAILY_API?: string
   /** Mock only: 'timed' (default) or 'untimed'. */
   readonly VITE_MOCK_VARIANT?: string

@@ -1,0 +1,82 @@
+import { AnimatePresence, motion } from 'framer-motion'
+import type { Guess } from '../../../types/game'
+import { EASE, T_UI } from '../../../lib/motion'
+import { heatColor, isOnTheDot, MAX_GUESSES, MAX_SCORE } from '../../../lib/classicScore'
+import { useTicker } from '../../../hooks/useCountUp'
+
+interface GuessListProps {
+  guesses: Guess[]
+  score: number
+  activeIndex: number | null
+  onActiveChange: (index: number | null) => void
+}
+
+/**
+ * Your guesses, closest to #100 first, the way a hot/cold game lists them.
+ * Misses sit at the bottom. The header keeps count and score.
+ */
+export function GuessList({ guesses, score, activeIndex, onActiveChange }: GuessListProps) {
+  const shown = useTicker(score)
+  const dimOthers = activeIndex !== null
+  const order = guesses
+    .map((g, i) => ({ g, i }))
+    .sort((a, b) => (b.g.isInTop100 ? b.g.rank ?? 0 : -1) - (a.g.isInTop100 ? a.g.rank ?? 0 : -1))
+
+  return (
+    <div className="w-full" onPointerLeave={() => onActiveChange(null)}>
+      <div className="flex items-baseline justify-between border-b border-line pb-1.5 text-[13px] font-semibold uppercase tracking-[0.06em] text-mute">
+        <span>
+          Guesses <span className="font-tech-mono font-normal normal-case tracking-normal text-ink tabular">{guesses.length}/{MAX_GUESSES}</span>
+        </span>
+        <span>
+          Score{' '}
+          <span className="font-tech-mono font-normal normal-case tracking-normal text-ink tabular">
+            {shown}
+            <span className="text-mute">/{MAX_SCORE}</span>
+          </span>
+        </span>
+      </div>
+
+      {guesses.length === 0 ? (
+        <p className="py-4 text-center text-[15px] text-mute">The more obscure the pick, the closer to #100.</p>
+      ) : (
+        <ul>
+          <AnimatePresence initial={false}>
+            {order.map(({ g, i }) => {
+              const hit = g.isInTop100 && g.rank
+              return (
+                <motion.li
+                  key={i}
+                  layout
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: dimOthers && activeIndex !== i ? 0.4 : 1, y: 0 }}
+                  transition={{ layout: { duration: 0.35, ease: EASE }, opacity: { duration: T_UI }, y: { duration: 0.3, ease: EASE } }}
+                  onPointerEnter={e => hit && e.pointerType === 'mouse' && onActiveChange(i)}
+                  className="flex h-10 items-center gap-3 border-b border-line sm:h-11"
+                >
+                  {hit ? (
+                    <span
+                      className="block h-3.5 w-3.5 flex-none rounded-full"
+                      style={{
+                        background: heatColor(g.rank!),
+                        boxShadow: isOnTheDot(g.rank) ? '0 0 0 1.5px var(--color-paper), 0 0 0 2.5px var(--color-dot)' : undefined,
+                      }}
+                    />
+                  ) : (
+                    <span className="flex h-3.5 w-3.5 flex-none items-center justify-center text-sm font-bold leading-none text-mute">✕</span>
+                  )}
+                  <span className={`min-w-0 flex-1 truncate text-[15px] sm:text-base ${hit ? 'font-medium text-ink' : 'text-mute'}`}>
+                    {hit ? g.originalTitle : g.item}
+                  </span>
+                  <span className={`font-tech-mono text-base tabular sm:text-lg ${hit ? 'text-ink' : 'text-mute'}`}>
+                    {hit ? `#${g.rank}` : '—'}
+                  </span>
+                </motion.li>
+              )
+            })}
+          </AnimatePresence>
+        </ul>
+      )}
+    </div>
+  )
+}

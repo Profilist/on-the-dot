@@ -4,6 +4,10 @@ On The Dot is becoming a daily game. Everyone plays the same category once a day
 with a 60-second countdown and five extra seconds on the first guess. This file
 is the spec that the parallel build tracks work from.
 
+Production serves the classic game by default. After deploying the daily Edge
+Functions, applying the migrations and scheduling a puzzle, build with
+`VITE_DAILY_API=live` to enable daily play. Development opens the daily game.
+
 ## Decisions
 
 | Topic | Decision |
