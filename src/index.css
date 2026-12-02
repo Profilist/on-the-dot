@@ -1,46 +1,36 @@
 @import "tailwindcss";
 
 /*
- * Flat and inked, like a printed puzzle: cream paper, ink outlines, solid
- * offset shadows, and flat fills for each tier. No gradients, no glow.
- * Red belongs to the dot and only shows up when you are close to #100.
+ * A daily puzzle page: white paper, near-black ink, one plain grey rule.
+ * Colour is saved for the board, where guesses warm from pale yellow to the
+ * dot's red the closer they land to #100. Flat fills only.
  */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Libre Franklin", "Franklin Gothic Medium", "Helvetica Neue", Arial, sans-serif;
   --font-tech-mono: "Share Tech Mono", ui-monospace, monospace;
 
-  --color-paper: #fbf7ef;
-  --color-card: #ffffff;
-  --color-ink: #161412;
-  --color-mute: rgb(22 20 18 / 0.52);
-  --color-faint: rgb(22 20 18 / 0.16);
-  --color-soft: #f2ede3;
-  --color-soft-hover: #e9e3d7;
-  --color-line: #e8e1d4;
-  --color-line-on: #d2cabb;
+  --color-paper: #ffffff;
+  --color-ink: #121212;
+  --color-mute: #6e6e6e;
+  --color-faint: #d3d6da;
+  --color-soft: #f2f2f0;
+  --color-line: #d3d6da;
   --color-dot: #ff2c2c;
 
-  /* Tiers: a flat fill for the cell, a strong colour for the mark. */
-  --color-famous: #ece8e0;
-  --color-famous-mark: #9b958a;
-  --color-cool: #dcefff;
-  --color-cool-mark: #3d9be9;
-  --color-warm: #fff0a6;
-  --color-warm-mark: #efb912;
-  --color-hot: #ffdcc6;
-  --color-hot-mark: #ff7a33;
-  --color-near: #ffd9d6;
+  /* Closeness, far to near: pale yellow, amber, orange, red-orange. */
+  --color-heat-1: #f5df94;
+  --color-heat-2: #f6b245;
+  --color-heat-3: #f27a35;
+  --color-heat-4: #e5472b;
 
   --ease-dot: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-raise: cubic-bezier(0.2, 0.9, 0.3, 1.25);
 }
 
 html {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  letter-spacing: 0.003em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scrollbar-gutter: stable;
@@ -55,48 +45,27 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/*
- * An inked object: outline plus a solid offset shadow, like a printed sticker.
- * In the components layer so state utilities (focus:, active:) can override it.
- */
-@layer components {
-  .inked {
-    border: 2.5px solid var(--color-ink);
-    box-shadow: 4px 4px 0 var(--color-ink);
-  }
-  .inked-sm {
-    border: 2px solid var(--color-ink);
-    box-shadow: 2px 2px 0 var(--color-ink);
-  }
-}
-
-/* Underlined text links: quiet until hovered. */
 .link {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  text-decoration-color: var(--color-faint);
-  transition: text-decoration-color 0.15s var(--ease-dot), color 0.15s var(--ease-dot);
-}
-.link:hover {
-  text-decoration-color: currentColor;
 }
 
-/* The raised tooltip above a cell: pops in from a little small. */
+/* The tooltip above a guessed dot. */
 .raise {
   opacity: 0;
-  transform: translate(calc(-50% + var(--dx, 0px)), 6px) scale(0.9);
+  transform: translate(calc(-50% + var(--dx, 0px)), 4px) scale(0.96);
   transform-origin: 50% 100%;
   transition:
     opacity 0.15s ease,
-    transform 0.3s var(--ease-pop);
+    transform 0.25s var(--ease-dot);
 }
 .raise[data-on="true"] {
   opacity: 1;
   transform: translate(calc(-50% + var(--dx, 0px)), 0) scale(1);
 }
 
-/* Empty board dots arrive in a diagonal wave (delay set inline). */
+/* Empty dots arrive in a diagonal wave (delay set inline). */
 @keyframes dot-in {
   from {
     opacity: 0;
@@ -104,21 +73,21 @@ body {
   }
 }
 .dot-in {
-  animation: dot-in 0.6s var(--ease-pop) both;
+  animation: dot-in 0.6s var(--ease-dot) both;
 }
 
-/* A dead-on hit makes the bottom row hop, one cell after another. */
+/* Dead on: the bottom row bounces, one dot after another, like a solved row. */
 @keyframes row-hop {
   0%,
   100% {
     transform: translateY(0);
   }
   40% {
-    transform: translateY(-7px);
+    transform: translateY(-9px);
   }
 }
 .row-hop {
-  animation: row-hop 0.45s var(--ease-pop) both;
+  animation: row-hop 0.5s var(--ease-pop) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
