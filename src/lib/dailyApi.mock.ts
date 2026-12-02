@@ -318,8 +318,9 @@ export function createMockApi(opts: MockOptions): DailyApi {
       const histogram = Array.from({ length: 40 }, (_, i) => Math.round(220 * Math.exp(-(((i - 9) / 7) ** 2))))
       const atOrBelow = histogram.slice(0, Math.floor(s.play.score / 10) + 1).reduce((a, b) => a + b, 0)
       const players = histogram.reduce((a, b) => a + b, 0) || PLAYERS
+      const found = new Set(s.play.guesses.filter((g) => g.outcome === 'hit').map((g) => g.rank))
       return {
-        items: list.items.map((item) => ({
+        items: list.items.filter((item) => found.has(item.rank)).map((item) => ({
           rank: item.rank,
           title: item.title,
           metricValue: item.metricValue,

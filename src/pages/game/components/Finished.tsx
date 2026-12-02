@@ -1,16 +1,15 @@
 import { motion } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import type { GuessResult, RevealItem, RevealResponse, SessionState } from '../../../../supabase/functions/_shared/contracts.ts'
+import type { GuessResult, RevealResponse, SessionState } from '../../../../supabase/functions/_shared/contracts.ts'
 import type { DailyApiError } from '../../../lib/dailyApi'
-import { closestFirst, heatColor, hitRank, isOnTheDot, MAX_SCORE, ON_THE_DOT, scoreTitle } from '../../../lib/score'
-import { TERMS } from '../../../lib/terms'
+import { closestFirst, heatColor, hitRank, isOnTheDot, MAX_SCORE, scoreTitle } from '../../../lib/score'
 import { formatMetric, formatPercent } from '../../../lib/metric'
 import { asOfLabel } from '../../../lib/clock'
 import { categoryTitle, splitSteamCredit, STEAM_URL } from '../../../lib/share'
 import { EASE, T_IN, stagger } from '../../../lib/motion'
 import { playCopied, playResults } from '../../../lib/sfx'
 import { Board } from './Board'
-import { InlineError, NextPuzzleCountdown, PuzzleHeading, TargetDot } from './Daily'
+import { InlineError, NextPuzzleCountdown, PuzzleHeading } from './Daily'
 
 interface FinishedProps {
   session: SessionState
@@ -33,7 +32,8 @@ const rise = (i: number) => ({
 
 /**
  * The day's results, locked until the next puzzle: the score and where it
- * placed, the board with your hits, the top of the list, and the credits.
+ * placed, the board with your hits, your guesses, and the credits. Only what
+ * you found is named: the rest of the list stays secret while others play.
  */
 export function Finished({ session, reveal, revealError, onRetryReveal, offsetMs, shareText, celebrate = false, onNextPuzzle }: FinishedProps) {
   const { category, guesses, score } = session
@@ -50,8 +50,6 @@ export function Finished({ session, reveal, revealError, onRetryReveal, offsetMs
   const shown: GuessResult[] = guesses.map(g =>
     g.outcome === 'hit' && g.title !== null && crowdByTitle.has(g.title) ? { ...g, crowdPercent: crowdByTitle.get(g.title)! } : g,
   )
-  const hitTitles = new Set(shown.filter(g => hitRank(g) !== null).map(g => g.title))
-  const top = reveal ? reveal.items.filter(i => i.rank >= ON_THE_DOT).sort((a, b) => b.rank - a.rank) : []
 
   return (
     <div className="flex w-full flex-col gap-6">
@@ -95,29 +93,13 @@ export function Finished({ session, reveal, revealError, onRetryReveal, offsetMs
         </SectionTitle>
         <ul>
           {closestFirst(shown).map(({ g, i }) => (
-            <YourGuessRow key={i} guess={g} />
+            <YourGuessRow key={i} guess={g} format={category.metricFormat} />
           ))}
         </ul>
+        {revealError && <InlineError message="Couldn't load today's numbers." onRetry={onRetryReveal} />}
       </motion.section>
 
-      <motion.section {...rise(5)} aria-labelledby="top-of-list">
-        <SectionTitle id="top-of-list" right="Found by">
-          {TERMS.onTheDot} today
-        </SectionTitle>
-        {revealError ? (
-          <InlineError message="Couldn't load the full list." onRetry={onRetryReveal} />
-        ) : !reveal ? (
-          <p className="py-4 text-center text-[15px] text-mute">Loading the list…</p>
-        ) : (
-          <ul>
-            {top.map(item => (
-              <TopRow key={`${item.rank}-${item.title}`} item={item} format={category.metricFormat} mine={hitTitles.has(item.title)} />
-            ))}
-          </ul>
-        )}
-      </motion.section>
-
-      <motion.footer {...rise(6)} className="pb-2 text-center text-[13px] leading-5 text-mute">
+      <motion.footer {...rise(5)} className="pb-2 text-center text-[13px] leading-5 text-mute">
         <p>Numbers as of {asOfLabel(category.asOf)}.</p>
         {category.sourceNote && <SourceCredit note={category.sourceNote} />}
       </motion.footer>
@@ -238,8 +220,9 @@ function HitDot({ rank }: { rank: number }) {
   )
 }
 
-function YourGuessRow({ guess }: { guess: GuessResult }) {
+function YourGuessRow({ guess, format }: { guess: GuessResult; format: SessionState['category']['metricFormat'] }) {
   const rank = hitRank(guess)
+  const metric = rank !== null ? formatMetric(guess.metricValue, format) : null
   const label =
     rank !== null
       ? guess.title
@@ -255,7 +238,10 @@ function YourGuessRow({ guess }: { guess: GuessResult }) {
       ) : (
         <span className="flex h-3.5 w-3.5 flex-none items-center justify-center text-sm font-bold leading-none text-mute">✕</span>
       )}
-      <span className={`min-w-0 flex-1 truncate text-[15px] sm:text-base ${rank !== null ? 'font-medium text-ink' : 'text-mute'}`}>{label}</span>
+      <span className={`min-w-0 flex-1 truncate text-[15px] sm:text-base ${rank !== null ? 'font-medium text-ink' : 'text-mute'}`}>
+        {label}
+        {metric && <span className="ml-2 font-tech-mono text-[13px] font-normal text-mute tabular sm:text-sm">{metric}</span>}
+      </span>
       <span className="font-tech-mono text-[13px] text-mute tabular sm:text-sm">
         {rank !== null && guess.crowdPercent !== null ? formatPercent(guess.crowdPercent) : ''}
       </span>
@@ -266,20 +252,6 @@ function YourGuessRow({ guess }: { guess: GuessResult }) {
   )
 }
 
-function TopRow({ item, format, mine }: { item: RevealItem; format: SessionState['category']['metricFormat']; mine: boolean }) {
-  const metric = formatMetric(item.metricValue, format)
-  return (
-    <li className="flex h-10 items-center gap-3 border-b border-line sm:h-11">
-      {mine ? <HitDot rank={item.rank} /> : item.rank === 100 ? <TargetDot className="h-3.5 w-3.5" /> : <span className="w-3.5 flex-none" />}
-      <span className={`min-w-0 flex-1 truncate text-[15px] sm:text-base ${mine ? 'font-bold' : 'font-medium'}`}>
-        {item.title}
-        {metric && <span className="ml-2 font-tech-mono text-[13px] font-normal text-mute tabular sm:text-sm">{metric}</span>}
-      </span>
-      <span className="font-tech-mono text-[13px] text-mute tabular sm:text-sm">{formatPercent(item.crowdPercent)}</span>
-      <span className="w-11 text-right font-tech-mono text-base tabular sm:text-lg">#{item.rank}</span>
-    </li>
-  )
-}
 
 /** The data source's credit; "Steam" links to the store, as Steam's terms ask. */
 function SourceCredit({ note }: { note: string }) {

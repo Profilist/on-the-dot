@@ -1,6 +1,7 @@
 /**
- * POST /functions/v1/reveal: the full list with each item's crowd share, and
- * the crowd's scores, for a finished session only.
+ * POST /functions/v1/reveal: your hits with each one's crowd share, and the
+ * crowd's scores, for a finished session only. The rest of the list stays on
+ * the server: the puzzle is live for other players until the day ends.
  */
 import type { RevealRequest, RevealResponse } from '../_shared/contracts.ts'
 import { clockConfig } from '../_shared/config.ts'
@@ -42,8 +43,9 @@ Deno.serve(
         finishedHintUsers(db, row.puzzle_no, row.variant),
       ])
 
+      const hitRanks = new Set(row.guesses.filter((g) => g.outcome === 'hit' && g.rank !== null).map((g) => g.rank))
       return {
-        items: snapshot.list.items.map((item) => ({
+        items: snapshot.list.items.filter((item) => hitRanks.has(item.rank)).map((item) => ({
           rank: item.rank,
           title: item.title,
           metricValue: item.metricValue,
