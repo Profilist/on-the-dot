@@ -74,7 +74,7 @@ export async function loadPuzzle(db: Db, puzzleNo?: number): Promise<PuzzleRow |
 
 export async function loadTodaysPuzzle(db: Db): Promise<PuzzleRow> {
   const puzzle = await loadPuzzle(db)
-  if (!puzzle) throw new ApiFailure('internal', 'No puzzle is scheduled for today.', 503)
+  if (!puzzle) throw new ApiFailure('no_puzzle_today', 'No puzzle is scheduled for today.')
   return puzzle
 }
 
@@ -115,7 +115,7 @@ export function loadSnapshot(db: Db, snapshotId: number): Promise<Snapshot> {
 async function fetchSnapshot(db: Db, snapshotId: number): Promise<Snapshot> {
   const { data: snap, error } = await db
     .from('snapshots')
-    .select('id, as_of, anchor_clue, categories(slug, display_name, metric_label, metric_format)')
+    .select('id, as_of, anchor_clue, categories(slug, display_name, metric_label, metric_format, source_note)')
     .eq('id', snapshotId)
     .single()
   if (error || !snap) fail(`snapshot ${snapshotId}`, error)
@@ -168,6 +168,7 @@ async function fetchSnapshot(db: Db, snapshotId: number): Promise<Snapshot> {
       metricLabel: (cat.metric_label as string | null) ?? null,
       metricFormat: cat.metric_format as MetricFormat,
       asOf: toIso(String(snap.as_of)),
+      sourceNote: (cat.source_note as string | null) ?? null,
     },
     anchorClue: (snap.anchor_clue as string | null) ?? null,
     list: buildGameList(items, candidateRows.map((c) => String(c.normalized))),

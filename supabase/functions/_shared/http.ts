@@ -6,6 +6,7 @@ import type { ApiError, ApiErrorCode } from './contracts.ts'
 const STATUS: Record<ApiErrorCode, number> = {
   bad_request: 400,
   puzzle_not_live: 409,
+  no_puzzle_today: 503,
   session_not_found: 404,
   session_finished: 409,
   not_finished: 409,

@@ -57,6 +57,11 @@ export interface CategoryInfo {
   metricFormat: MetricFormat
   /** When the numbers were fetched, shown as "as of …" on results. */
   asOf: Instant
+  /**
+   * Credit for the data source, shown on results (e.g. "Data from Steam; not
+   * endorsed by Valve"). Some sources' terms require it. Null when none.
+   */
+  sourceNote: string | null
 }
 
 /**
@@ -183,6 +188,7 @@ export interface RevealResponse {
 export type ApiErrorCode =
   | 'bad_request'
   | 'puzzle_not_live'   // not today's puzzle (stale tab across the reset)
+  | 'no_puzzle_today'   // nothing scheduled for today (a content gap); show a friendly message
   | 'session_not_found'
   | 'session_finished'  // guess after the 4th guess
   | 'not_finished'      // reveal before the game ended
