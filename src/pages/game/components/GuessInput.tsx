@@ -79,7 +79,7 @@ export function GuessInput({
           type="submit"
           disabled={!canSubmit}
           className="inline-flex h-9 items-center rounded-full bg-ink px-5 text-[15px] font-semibold text-white
-                     transition-opacity duration-150 disabled:opacity-20 sm:h-10"
+                     transition-colors duration-150 disabled:bg-faint disabled:text-ink/70 sm:h-10"
         >
           {busy ? (
             <span className="inline-flex items-center gap-1" aria-label="Checking">

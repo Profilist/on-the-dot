@@ -18,6 +18,24 @@ interface GuessListProps {
  * Your guesses, closest to #100 first, the way a hot/cold game lists them.
  * Misses sit at the bottom. The header keeps count and score.
  */
+/**
+ * One pip per turn: a dot in the hit's colour, a small ✕ for a miss, an empty
+ * ring for a turn still to come. Decorative; the count beside it carries the words.
+ */
+function Pips({ guesses }: { guesses: GuessResult[] }) {
+  return (
+    <span aria-hidden className="inline-flex items-center gap-1 self-center">
+      {Array.from({ length: MAX_GUESSES }, (_, i) => {
+        const g = guesses[i]
+        const rank = g ? hitRank(g) : null
+        if (!g) return <span key={i} className="block h-2 w-2 rounded-full border-[1.5px] border-faint" />
+        if (rank === null) return <span key={i} className="flex h-2 w-2 items-center justify-center text-[10px] font-bold leading-none text-mute">✕</span>
+        return <span key={i} className="block h-2 w-2 rounded-full" style={{ background: heatColor(rank) }} />
+      })}
+    </span>
+  )
+}
+
 export function GuessList({ guesses, category, score, activeIndex, onActiveChange }: GuessListProps) {
   const shown = useTicker(score)
   const dimOthers = activeIndex !== null
@@ -26,12 +44,15 @@ export function GuessList({ guesses, category, score, activeIndex, onActiveChang
   return (
     <div className="w-full" onPointerLeave={() => onActiveChange(null)}>
       <div className="flex items-baseline justify-between border-b border-line pb-2 text-[13px] font-semibold uppercase tracking-[0.06em] text-mute">
-        <span>
-          Guesses{' '}
-          <span className="font-tech-mono text-[19px] font-normal normal-case tracking-normal text-ink tabular">
-            {guesses.length}
-            <span className="text-[14px] text-mute">/{MAX_GUESSES}</span>
+        <span className="inline-flex items-baseline gap-2">
+          <span>
+            Guesses{' '}
+            <span className="font-tech-mono text-[19px] font-normal normal-case tracking-normal text-ink tabular">
+              {guesses.length}
+              <span className="text-[14px] text-mute">/{MAX_GUESSES}</span>
+            </span>
           </span>
+          <Pips guesses={guesses} />
         </span>
         <span>
           Score{' '}
