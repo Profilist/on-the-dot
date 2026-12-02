@@ -7,25 +7,18 @@ interface HeaderProps {
   streak?: number
 }
 
-/** A plain puzzle-page header: help on the left, the mark in the middle, the streak on the right. */
+/**
+ * A plain puzzle-page header on the game's own column: the mark on the left,
+ * help and sound on the right, so its edges line up with the heading below.
+ */
 export function Header({ onHelp, streak = 0 }: HeaderProps) {
   return (
     <header className="relative z-30 w-full border-b border-line bg-paper">
-      <div className="mx-auto grid h-14 max-w-[40rem] grid-cols-[1fr_auto_1fr] items-center px-3">
-        <div className="flex items-center">
-          <IconButton label="How to play" onClick={onHelp}>
-            <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-              <circle cx="12" cy="12" r="9.5" />
-              <path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.8" strokeLinecap="round" />
-              <circle cx="12" cy="17" r="0.6" fill="currentColor" />
-            </svg>
-          </IconButton>
-        </div>
-
+      <div className="mx-auto flex h-14 max-w-[32rem] items-center justify-between px-4">
         <img src="/logo.svg" alt="On the Dot" className="h-[22px] w-auto" />
 
-        <div className="flex items-center justify-end">
-          <SoundToggle />
+        {/* The buttons are wider than their icons; the negative margin puts the icon, not the button, on the column's edge. */}
+        <div className="-mr-[9px] flex items-center">
           {streak > 0 && (
             <span className="mr-2 inline-flex items-center gap-1 text-sm font-bold tabular" title={`${streak} day streak`} aria-label={`${streak} day streak`}>
               <svg viewBox="0 0 12 14" className="h-4 w-3.5" aria-hidden>
@@ -37,6 +30,14 @@ export function Header({ onHelp, streak = 0 }: HeaderProps) {
               {streak}
             </span>
           )}
+          <IconButton label="How to play" onClick={onHelp}>
+            <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.8" strokeLinecap="round" />
+              <circle cx="12" cy="17" r="0.6" fill="currentColor" />
+            </svg>
+          </IconButton>
+          <SoundToggle />
         </div>
       </div>
     </header>
