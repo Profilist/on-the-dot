@@ -15,7 +15,7 @@ export function Header({ onHelp, streak = 0 }: HeaderProps) {
   return (
     <header className="relative z-30 w-full border-b border-line bg-paper">
       <div className="mx-auto flex h-14 max-w-[32rem] items-center justify-between px-4">
-        <img src="/logo.svg" alt="On the Dot" className="h-[22px] w-auto" />
+        <img src="/logo.svg" alt="On the Dot" className="h-6 w-auto" />
 
         {/* The buttons are wider than their icons; the negative margin puts the icon, not the button, on the column's edge. */}
         <div className="-mr-[9px] flex items-center">
