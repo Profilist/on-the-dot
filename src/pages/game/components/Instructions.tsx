@@ -1,10 +1,13 @@
 import { useEffect, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { GUESS_SECONDS } from '../../../../supabase/functions/_shared/contracts.ts'
 import { heatColor, MAX_GUESSES, MAX_SCORE } from '../../../lib/score'
 
 interface HelpModalProps {
   open: boolean
   onClose: () => void
+  /** This player gets the per-guess clock. */
+  timed: boolean
 }
 
 const SCALE: [number, string][] = [
@@ -16,7 +19,7 @@ const SCALE: [number, string][] = [
 ]
 
 /** "How to play", as a puzzle page shows it: a card over the board, opened on your first visit. */
-export function HelpModal({ open, onClose }: HelpModalProps) {
+export function HelpModal({ open, onClose, timed }: HelpModalProps) {
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
@@ -61,7 +64,10 @@ export function HelpModal({ open, onClose }: HelpModalProps) {
             <p className="mt-1 text-xl font-medium leading-snug">Name something in the top 100, as close to #100 as you can.</p>
 
             <ul className="mt-5 list-disc space-y-1.5 pl-5 text-base">
-              <li>You get {MAX_GUESSES} guesses.</li>
+              <li>One new list a day. The category is a secret until you press Start.</li>
+              <li>
+                You get {MAX_GUESSES} guesses{timed ? <>, <Num>{GUESS_SECONDS}</Num> seconds each</> : null}.
+              </li>
               <li>Each guess lands on the board at its rank.</li>
               <li>
                 Your score is your ranks added up. A perfect game is <Num>{MAX_SCORE}</Num>.
@@ -69,6 +75,7 @@ export function HelpModal({ open, onClose }: HelpModalProps) {
               <li>
                 Anything from <Num>#90</Num> up is <strong>on the dot</strong>.
               </li>
+              <li>Stuck? Show the hint for a clue about <Num>#100</Num>.</li>
             </ul>
 
             <p className="mt-6 text-base font-bold">The closer, the redder</p>

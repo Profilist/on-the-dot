@@ -1,6 +1,6 @@
-import type { Guess } from '../types/game'
+import { MAX_GUESSES, type GuessResult } from '../../supabase/functions/_shared/contracts.ts'
 
-export const MAX_GUESSES = 4
+export { MAX_GUESSES }
 
 // The best possible game is #100, #99, #98 and #97.
 export const MAX_SCORE = 100 + 99 + 98 + 97
@@ -8,23 +8,23 @@ export const MAX_SCORE = 100 + 99 + 98 + 97
 // 90 and above is on the dot.
 export const ON_THE_DOT = 90
 
-export function calculateScore(guesses: Guess[]): number {
-  return guesses.reduce((total, guess) => {
-    if (!guess.isInTop100 || !guess.rank) return total
-    return total + guess.rank
-  }, 0)
+type Judged = Pick<GuessResult, 'outcome' | 'rank'>
+
+/** The rank a guess hit, or null for a miss, a repeat or a timeout. */
+export function hitRank(guess: Judged): number | null {
+  return guess.outcome === 'hit' && guess.rank !== null ? guess.rank : null
 }
 
-export function isOnTheDot(rank?: number): boolean {
-  return rank !== undefined && rank >= ON_THE_DOT
+export function isOnTheDot(rank: number | null | undefined): boolean {
+  return rank != null && rank >= ON_THE_DOT
 }
 
 export type Tier = 'off' | 'famous' | 'cool' | 'warm' | 'hot' | 'near' | 'bullseye'
 
 /** Which band a guess falls in. The most famous answers are the furthest away. */
-export function tierFor(guess: Pick<Guess, 'isInTop100' | 'rank'>): Tier {
-  if (!guess.isInTop100 || !guess.rank) return 'off'
-  const r = guess.rank
+export function tierFor(guess: Judged): Tier {
+  const r = hitRank(guess)
+  if (r === null) return 'off'
   if (r === 100) return 'bullseye'
   if (r >= ON_THE_DOT) return 'near'
   if (r >= 75) return 'hot'
@@ -67,11 +67,13 @@ export interface Verdict {
 }
 
 /** What a guess earned. The twist: the most famous answers are the coldest. */
-export function verdictFor(guess: Guess): Verdict {
+export function verdictFor(guess: Judged): Verdict {
   const tier = tierFor(guess)
-  const away = guess.rank ? 100 - guess.rank : 0
+  const away = 100 - (hitRank(guess) ?? 100)
   switch (tier) {
     case 'off':
+      if (guess.outcome === 'timeout') return { label: "Time's up", line: '', tier }
+      if (guess.outcome === 'duplicate') return { label: 'Already guessed', line: '', tier }
       return { label: 'Not in the top 100', line: '', tier }
     case 'bullseye':
       return { label: 'Dead on!', line: 'The exact dot', tier }
@@ -88,23 +90,14 @@ export function verdictFor(guess: Guess): Verdict {
   }
 }
 
-export interface Rarity {
-  label: string
-  /** 0 = most common, 3 = rarest */
-  level: 0 | 1 | 2 | 3
+/** A hit few others found, by the share of today's finished players who also hit it. */
+export function isRareFind(crowdPercent: number | null): boolean {
+  return crowdPercent !== null && crowdPercent <= 5
 }
 
-/** How unusual the pick was among everyone who has played the category. */
-export function rarityFor(guessCount: number): Rarity {
-  const others = Math.max(0, guessCount - 1)
-  if (others === 0) return { label: 'First ever', level: 3 }
-  if (others < 10) return { label: 'Rare find', level: 2 }
-  if (others < 100) return { label: 'Uncommon', level: 1 }
-  return { label: 'Popular pick', level: 0 }
-}
-
-/** The best (highest) rank so far, if any guess hit. */
-export function bestRank(guesses: Guess[]): number | undefined {
-  const ranks = guesses.filter(g => g.isInTop100 && g.rank).map(g => g.rank!)
-  return ranks.length ? Math.max(...ranks) : undefined
+/** Closest first: hits by rank, highest first, then misses in the order played. */
+export function closestFirst<T extends Judged>(guesses: readonly T[]): Array<{ g: T; i: number }> {
+  return guesses
+    .map((g, i) => ({ g, i }))
+    .sort((a, b) => (hitRank(b.g) ?? -1) - (hitRank(a.g) ?? -1) || a.i - b.i)
 }
