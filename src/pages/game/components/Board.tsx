@@ -76,13 +76,13 @@ export function Board({ guesses, activeIndex, onActiveChange }: BoardProps) {
       </div>
 
       {/* Off the board */}
-      <div className="mt-3 grid grid-cols-[1.75rem_minmax(0,1fr)] items-center gap-x-2 border-t border-dashed border-line-on pt-3 sm:grid-cols-[2.25rem_minmax(0,1fr)] sm:gap-x-3">
+      <div className="mt-2 grid grid-cols-[1.75rem_minmax(0,1fr)] items-center gap-x-2 border-t border-dashed border-line-on pt-2 sm:grid-cols-[2.25rem_minmax(0,1fr)] sm:gap-x-3">
         <span aria-hidden className="text-right font-tech-mono text-[11px] text-mute sm:text-xs">
           off
         </span>
         <div className="flex h-7 items-center gap-2">
           {misses.length === 0 ? (
-            <span className="text-sm text-mute">guesses outside the top 100 land here</span>
+            <span className="text-sm text-mute">misses land here</span>
           ) : (
             misses.map(i => (
               <MissDot
