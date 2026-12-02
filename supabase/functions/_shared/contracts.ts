@@ -55,6 +55,11 @@ export interface CategoryInfo {
   /** 'followers'; null when the list has no number behind it. */
   metricLabel: string | null
   metricFormat: MetricFormat
+  /**
+   * What one entry is called, singular and lowercase ("company", "streamer"),
+   * for the guess field: "Name a company…". Null falls back to a generic prompt.
+   */
+  itemNoun: string | null
   /** When the numbers were fetched, shown as "as of …" on results. */
   asOf: Instant
   /**
@@ -232,6 +237,8 @@ export interface ContentSnapshot {
     family: string
     metricLabel: string | null
     metricFormat: MetricFormat
+    /** One entry, singular and lowercase, no article: "company", "game". */
+    itemNoun?: string
     /** 1 easiest … 5 hardest. */
     difficulty: number
     sourceNote?: string

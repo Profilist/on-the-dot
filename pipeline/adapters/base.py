@@ -39,6 +39,8 @@ class CategoryMeta:
     difficulty: int
     sources: Sequence[str]
     source_note: Optional[str] = None
+    # One entry, singular and lowercase ("game"): the guess field says "Name a game…".
+    item_noun: Optional[str] = None
     # True when the numbers move daily, so the snapshot should be re-fetched
     # about an hour before the puzzle goes live rather than reused.
     refresh_daily: bool = True
@@ -58,6 +60,8 @@ class CategoryMeta:
             "metricFormat": self.metric_format,
             "difficulty": self.difficulty,
         }
+        if self.item_noun:
+            out["itemNoun"] = self.item_noun
         if self.source_note:
             out["sourceNote"] = self.source_note
         return out

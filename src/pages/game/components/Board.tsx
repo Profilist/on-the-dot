@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import type { CategoryInfo, GuessResult } from '../../../../supabase/functions/_shared/contracts.ts'
 import { EASE, T_UI } from '../../../lib/motion'
-import { heatColor, hitRank, isOnTheDot, isRareFind, ON_THE_DOT, verdictFor } from '../../../lib/score'
+import { heatColor, hitRank, isOnTheDot, isRareFind, verdictFor } from '../../../lib/score'
 import { formatPercent, hitLine, metricText } from '../../../lib/metric'
 import { useCountUp } from '../../../hooks/useCountUp'
 import { TERMS } from '../../../lib/terms'
@@ -45,7 +45,9 @@ export function Board({ guesses, category, activeIndex, onActiveChange, toast }:
       role="group"
       aria-label="The top 100 board. #100, the dot, is the last one."
     >
-      <div className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-2 sm:grid-cols-[1.75rem_minmax(0,1fr)]">
+      {/* A clearing of plain paper, so the page's dot grid never reads as part of the board. */}
+      <div aria-hidden className="absolute -inset-3 rounded-[1.25rem] bg-paper" />
+      <div className="relative grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-2 sm:grid-cols-[1.75rem_minmax(0,1fr)]">
         <div className="grid grid-rows-10">
           {ROW_STARTS.map(start => (
             <span
@@ -70,7 +72,7 @@ export function Board({ guesses, category, activeIndex, onActiveChange, toast }:
                 style={{ animationDelay: dotted && row === 9 ? `${350 + col * 70}ms` : undefined }}
               >
                 {guessIndex === undefined ? (
-                  <EmptyDot rank={rank} row={row} col={col} />
+                  <EmptyDot rank={rank} row={row} col={col} live={!dotted} />
                 ) : (
                   <GuessDot
                     guess={guesses[guessIndex]}
@@ -93,28 +95,38 @@ export function Board({ guesses, category, activeIndex, onActiveChange, toast }:
   )
 }
 
-function EmptyDot({ rank, row, col }: { rank: number; row: number; col: number }) {
+/**
+ * An empty slot. The empty board is a preview of the heat scale: each dot is a
+ * faint version of the colour a hit there would get, and grows a little toward
+ * #100, so the board itself says "aim for the red corner" before any guess.
+ * #100 is the target ring, pulsing gently until someone hits it.
+ */
+function EmptyDot({ rank, row, col, live }: { rank: number; row: number; col: number; live: boolean }) {
   const delay = (row + col) * 16
 
   if (rank === 100) {
     return (
       <span
         aria-hidden
-        className="dot-in flex h-[56%] w-[56%] items-center justify-center rounded-full border-[1.5px] border-dot"
+        className={`dot-in flex h-[64%] w-[64%] items-center justify-center rounded-full border-2 border-dot ${live ? 'target-pulse' : ''}`}
         style={{ animationDelay: `${delay + 120}ms` }}
       >
-        <span className="h-[30%] w-[30%] rounded-full bg-dot" />
+        <span className="h-[32%] w-[32%] rounded-full bg-dot" />
       </span>
     )
   }
 
+  const t = rank / 100
+  const size = `${Math.round(22 + 8 * t)}%`
   return (
     <span
       aria-hidden
-      className="dot-in block h-[5px] w-[5px] rounded-full sm:h-[6px] sm:w-[6px]"
+      className="dot-in block min-h-[5px] min-w-[5px] rounded-full"
       style={{
+        width: size,
+        height: size,
         animationDelay: `${delay}ms`,
-        background: rank >= ON_THE_DOT ? 'color-mix(in oklab, var(--color-dot) 40%, white)' : 'var(--color-faint)',
+        background: `color-mix(in oklab, ${heatColor(rank)} ${Math.round(6 + 30 * t)}%, var(--color-slot))`,
       }}
     />
   )
@@ -144,7 +156,7 @@ function GuessDot({ guess, category, index, col, active, dim, onActiveChange }: 
         onClick={() => onActiveChange(active ? null : index)}
         onFocus={() => onActiveChange(index)}
         onBlur={() => onActiveChange(null)}
-        className="relative h-[60%] w-[60%] cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
+        className="relative h-[70%] w-[70%] cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
         style={{
           background: heatColor(rank),
           boxShadow: onDot ? '0 0 0 2.5px var(--color-paper), 0 0 0 4px var(--color-dot)' : undefined,

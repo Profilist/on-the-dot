@@ -15,6 +15,8 @@
   --color-faint: #d3d6da;
   --color-soft: #f2f2f0;
   --color-line: #d3d6da;
+  /* An empty slot on the board, before the heat tint. */
+  --color-slot: #c4c7cc;
   --color-dot: #ff2c2c;
 
   /* Closeness, far to near: pale yellow, amber, orange, red-orange. */
@@ -38,6 +40,58 @@ html {
 
 body {
   background: var(--color-paper);
+}
+
+/*
+ * The guess field: a light rule at rest, a soft red ring when it has focus.
+ * The send button is the dot's red, muted until there is something to send.
+ */
+.guess-field {
+  border-color: var(--color-line);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.guess-field:focus {
+  border-color: color-mix(in oklab, var(--color-dot) 55%, white);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-dot) 12%, transparent);
+}
+.guess-send {
+  background: color-mix(in oklab, var(--color-dot) 32%, white);
+  transition:
+    background-color 0.15s ease,
+    scale 0.15s var(--ease-pop);
+}
+.guess-send[data-ready="true"] {
+  background: var(--color-dot);
+}
+.guess-send[data-ready="true"]:hover {
+  background: color-mix(in oklab, var(--color-dot) 88%, black);
+}
+.guess-send[data-ready="true"]:active {
+  scale: 0.96;
+}
+
+/* Autocomplete: the picked suggestion gets a red tint and a red dot. */
+.suggestion[aria-selected="true"] {
+  background: color-mix(in oklab, var(--color-dot) 9%, white);
+}
+.suggestion .suggestion-dot {
+  background: var(--color-faint);
+  transition: background-color 0.1s ease;
+}
+.suggestion[aria-selected="true"] .suggestion-dot {
+  background: var(--color-dot);
+}
+
+/*
+ * Dot-grid paper behind every screen: ink dots at 12% on a 22px grid,
+ * centred so the pattern sits symmetrically at any width.
+ */
+.dot-paper {
+  background-image: radial-gradient(circle, rgb(18 18 18 / 0.12) 1.1px, transparent 1.5px);
+  background-size: 22px 22px;
+  background-position: center top;
 }
 
 /* Ranks and scores line up digit for digit. */
@@ -90,9 +144,26 @@ body {
   animation: row-hop 0.5s var(--ease-pop) both;
 }
 
+/* #100 before anyone hits it: a slow ring that draws the eye to the target. */
+@keyframes target-pulse {
+  0%,
+  55% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-dot) 35%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 9px color-mix(in oklab, var(--color-dot) 0%, transparent);
+  }
+}
+.target-pulse {
+  animation:
+    dot-in 0.6s var(--ease-dot) both,
+    target-pulse 2.6s ease-out 1.2s infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dot-in,
-  .row-hop {
+  .row-hop,
+  .target-pulse {
     animation: none;
   }
   .raise {
