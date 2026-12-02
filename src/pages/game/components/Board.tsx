@@ -111,10 +111,10 @@ function EmptyDot({ rank, row, col }: { rank: number; row: number; col: number }
   return (
     <span
       aria-hidden
-      className="dot-in block h-[5px] w-[5px] rounded-full sm:h-[6px] sm:w-[6px]"
+      className="dot-in block h-[6px] w-[6px] rounded-full sm:h-[7px] sm:w-[7px]"
       style={{
         animationDelay: `${delay}ms`,
-        background: rank >= ON_THE_DOT ? 'color-mix(in oklab, var(--color-dot) 40%, white)' : 'var(--color-faint)',
+        background: rank >= ON_THE_DOT ? 'color-mix(in oklab, var(--color-dot) 48%, white)' : 'color-mix(in oklab, var(--color-faint) 82%, var(--color-mute))',
       }}
     />
   )
@@ -144,7 +144,7 @@ function GuessDot({ guess, category, index, col, active, dim, onActiveChange }: 
         onClick={() => onActiveChange(active ? null : index)}
         onFocus={() => onActiveChange(index)}
         onBlur={() => onActiveChange(null)}
-        className="relative h-[60%] w-[60%] cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
+        className="relative h-[64%] w-[64%] cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
         style={{
           background: heatColor(rank),
           boxShadow: onDot ? '0 0 0 2.5px var(--color-paper), 0 0 0 4px var(--color-dot)' : undefined,

@@ -25,15 +25,19 @@ export function GuessList({ guesses, category, score, activeIndex, onActiveChang
 
   return (
     <div className="w-full" onPointerLeave={() => onActiveChange(null)}>
-      <div className="flex items-baseline justify-between border-b border-line pb-1.5 text-[13px] font-semibold uppercase tracking-[0.06em] text-mute">
+      <div className="flex items-baseline justify-between border-b border-line pb-2 text-[13px] font-semibold uppercase tracking-[0.06em] text-mute">
         <span>
-          Guesses <span className="font-tech-mono font-normal normal-case tracking-normal text-ink tabular">{guesses.length}/{MAX_GUESSES}</span>
+          Guesses{' '}
+          <span className="font-tech-mono text-[19px] font-normal normal-case tracking-normal text-ink tabular">
+            {guesses.length}
+            <span className="text-[14px] text-mute">/{MAX_GUESSES}</span>
+          </span>
         </span>
         <span>
           Score{' '}
-          <span className="font-tech-mono font-normal normal-case tracking-normal text-ink tabular">
+          <span className="font-tech-mono text-[19px] font-normal normal-case tracking-normal text-ink tabular">
             {shown}
-            <span className="text-mute">/{MAX_SCORE}</span>
+            <span className="text-[14px] text-mute">/{MAX_SCORE}</span>
           </span>
         </span>
       </div>
