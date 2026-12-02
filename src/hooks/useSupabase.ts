@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react'
 import { supabase, isSupabaseError } from '../lib/supabase'
-import { isTitleMatch } from '../utils/titleMatcher'
+import { compactTitle, matchGuess, normalizeTitle, withFuzzyFlags } from '../utils/titleMatcher'
 import { useGuessStats } from '../hooks/useGuessStats'
 
 const MAX_RETRIES = 2
@@ -69,34 +69,26 @@ export function useSupabase() {
 
       if (!data) return { rank: 0, title: title, aliases: [], isMatch: false, guessCount: 0 }
 
-      // First check for exact title matches
-      const exactMatches = data.filter((item: DbItem) => 
-        isTitleMatch(title, item.title)
-      )
-
-      // Then check aliases only if no exact matches found
-      const matches = exactMatches.length > 0 ? exactMatches : data.filter((item: DbItem) => 
-        item.aliases.some(alias => isTitleMatch(title, alias))
-      )
-
-      if (matches.length === 0) {
+      const rows = data as DbItem[]
+      // Legacy tables have no fuzzy flags or off-list candidates: compute the
+      // flags here, from the whole list, and pass an empty off-list set.
+      const entries = withFuzzyFlags(rows.map((item, id) => ({
+        id,
+        normalized: [item.title, ...(item.aliases ?? [])].map(normalizeTitle),
+      })))
+      const result = matchGuess(title, entries, new Set())
+      if (result.kind !== 'hit') {
         return { rank: 0, title: title, aliases: [], isMatch: false, guessCount: 0 }
       }
 
-      // Filter out previously guessed titles
-      const unguessedMatches = matches.filter(match =>
-        !previousGuesses.some(prevGuess => 
-          isTitleMatch(match.title, prevGuess)
-        )
-      )
-
-      // If no unguessed matches, return as failed guess
-      if (unguessedMatches.length === 0) {
+      // An item already guessed this game can't be hit again. Hits store the
+      // item's canonical title, so compare against that.
+      const match = rows[result.id]
+      const guessed = new Set(previousGuesses.map(g => compactTitle(normalizeTitle(g))))
+      if (guessed.has(compactTitle(normalizeTitle(match.title)))) {
         return { rank: 0, title: title, aliases: [], isMatch: false, guessCount: 0 }
       }
 
-      // Return the highest ranked (lowest number) unguessed match with guess count
-      const match = unguessedMatches[0]
       const guessCount = await getGuessCount(match.title, category)
       return { 
         rank: match.rank, 
