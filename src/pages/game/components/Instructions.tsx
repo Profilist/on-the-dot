@@ -1,137 +1,110 @@
-import { motion } from 'framer-motion'
+import { useEffect, type ReactNode } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { heatColor, MAX_GUESSES, MAX_SCORE } from '../../../lib/score'
 
-interface InstructionsProps {
-  category: string;
+interface HelpModalProps {
+  open: boolean
+  onClose: () => void
 }
 
-export function Instructions({ category }: InstructionsProps) {
+const SCALE: [number, string][] = [
+  [12, 'Too famous'],
+  [38, 'Cool'],
+  [62, 'Warm'],
+  [82, 'Hot'],
+  [95, 'On the dot'],
+]
+
+/** "How to play", as a puzzle page shows it: a card over the board, opened on your first visit. */
+export function HelpModal({ open, onClose }: HelpModalProps) {
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open, onClose])
+
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      className="w-full max-w-2xl border-3 border-black rounded-3xl p-8 mt-8 bg-white"
-    >
-      <motion.div 
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.5, delay: 0.2 }}
-        className="flex items-center gap-2 mb-4"
-      >
-        <h2 className="text-2xl font-bold">How to play</h2>
-        <motion.div 
-          whileHover={{ rotate: 180 }}
-          transition={{ duration: 0.3 }}
-          className="w-6 h-6 rounded-full flex items-center justify-center"
-        >
-          <img src="question.svg" />
-        </motion.div>
-      </motion.div>
-
-      <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.4 }}
-        className="space-y-4 text-lg"
-      >
-        <motion.p
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-        >
-          Guess the {category.toLowerCase()} in the top 100 closest to the 100th
-          spot.
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.6 }}
-        >
-          You have 4 guesses.
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.7 }}
-        >
-          After submitting a guess, you will see its position in the top 100.
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.8 }}
-        >
-          Try to get #100, #99, #98, and #97 for the max score!
-        </motion.p>
-
+    <AnimatePresence>
+      {open && (
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.9 }}
-          className="flex items-center"
+          key="help"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-white/70 p-4"
+          onPointerDown={e => e.target === e.currentTarget && onClose()}
         >
-          <span>
-            Scores of 90 and above are{" "}
-            <span className="font-bold">ON THE DOT</span>{" "}
-            <motion.span
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              whileHover={{ 
-                scale: [1, 1.1, 1],
-                transition: {
-                  duration: 1,
-                  repeat: Infinity
-                }
-              }}
-              transition={{ 
-                type: "spring",
-                stiffness: 500,
-                delay: 1.1
-              }}
-              style={{ 
-                display: "inline-block", 
-                width: "16px", 
-                height: "16px", 
-                backgroundColor: "#FF2C2C", 
-                borderRadius: "9999px", 
-                verticalAlign: "middle",
-                marginLeft: "4px", 
-                position: "relative",
-                top: "-2px"
-              }}
-            />
-          </span>
-        </motion.div>
-      </motion.div>
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="help-title"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 16 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="relative max-h-[calc(100dvh-2rem)] w-full max-w-[30rem] overflow-y-auto rounded-lg bg-paper px-6 pb-6 pt-8 shadow-[0_6px_32px_rgb(0_0_0/0.18)] sm:px-8"
+          >
+            <button
+              type="button"
+              aria-label="Close"
+              onClick={onClose}
+              className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full text-xl hover:bg-soft"
+            >
+              ✕
+            </button>
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 1.2 }}
-        className="mt-8 pt-6 border-t border-black italic text-gray-600"
-      >
-        follow us on{" "}
-        <motion.span
-          whileHover={{ scale: 1.1 }}
-          transition={{ duration: 0.2 }}
-        >
-          <a href="https://x.com/larrisx" target="_blank" rel="noopener noreferrer">
-            x
-          </a>
-        </motion.span>{" and "}
-        <motion.span
-          whileHover={{ scale: 1.1 }}
-          transition={{ duration: 0.2 }}
-        >
-          <a href="https://www.linkedin.com/in/dnlwu" target="_blank" rel="noopener noreferrer">
-            linkedin
-          </a>
-        </motion.span>{" "}
-        for the latest updates!
-      </motion.div>
-    </motion.div>
-  );
+            <h2 id="help-title" className="text-[28px] font-extrabold leading-tight tracking-[-0.01em]">
+              How To Play
+            </h2>
+            <p className="mt-1 text-xl font-medium leading-snug">Name something in the top 100, as close to #100 as you can.</p>
+
+            <ul className="mt-5 list-disc space-y-1.5 pl-5 text-base">
+              <li>You get {MAX_GUESSES} guesses.</li>
+              <li>Each guess lands on the board at its rank.</li>
+              <li>
+                Your score is your ranks added up. A perfect game is <Num>{MAX_SCORE}</Num>.
+              </li>
+              <li>
+                Anything from <Num>#90</Num> up is <strong>on the dot</strong>.
+              </li>
+            </ul>
+
+            <p className="mt-6 text-base font-bold">The closer, the redder</p>
+            <div className="mt-3 grid grid-cols-5 gap-1 text-center">
+              {SCALE.map(([rank, label]) => (
+                <div key={rank} className="flex flex-col items-center gap-1.5">
+                  <span
+                    className="block h-6 w-6 rounded-full"
+                    style={{
+                      background: heatColor(rank),
+                      boxShadow: rank >= 90 ? '0 0 0 2px var(--color-paper), 0 0 0 3.5px var(--color-dot)' : undefined,
+                    }}
+                  />
+                  <span className="text-xs leading-tight text-mute">{label}</span>
+                </div>
+              ))}
+            </div>
+            <p className="mt-4 text-sm text-mute">The most famous answers sit near #1. The deeper the cut, the closer you get.</p>
+
+            <div className="mt-6 border-t border-line pt-4 text-sm text-mute">
+              © 2025 11213Labs ·{' '}
+              <a className="link" href="https://x.com/larrisx" target="_blank" rel="noopener noreferrer">
+                x
+              </a>{' '}
+              ·{' '}
+              <a className="link" href="https://www.linkedin.com/in/dnlwu" target="_blank" rel="noopener noreferrer">
+                linkedin
+              </a>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
+}
+
+function Num({ children }: { children: ReactNode }) {
+  return <span className="font-tech-mono">{children}</span>
 }

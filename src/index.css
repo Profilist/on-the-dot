@@ -1,6 +1,101 @@
-@import url("https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap");
 @import "tailwindcss";
 
+/*
+ * A daily puzzle page: white paper, near-black ink, one plain grey rule.
+ * Colour is saved for the board, where guesses warm from pale yellow to the
+ * dot's red the closer they land to #100. Flat fills only.
+ */
 @theme {
-    --font-tech-mono: "Share Tech Mono", monospace;
+  --font-sans: "Libre Franklin", "Franklin Gothic Medium", "Helvetica Neue", Arial, sans-serif;
+  --font-tech-mono: "Share Tech Mono", ui-monospace, monospace;
+
+  --color-paper: #ffffff;
+  --color-ink: #121212;
+  --color-mute: #6e6e6e;
+  --color-faint: #d3d6da;
+  --color-soft: #f2f2f0;
+  --color-line: #d3d6da;
+  --color-dot: #ff2c2c;
+
+  /* Closeness, far to near: pale yellow, amber, orange, red-orange. */
+  --color-heat-1: #f5df94;
+  --color-heat-2: #f6b245;
+  --color-heat-3: #f27a35;
+  --color-heat-4: #e5472b;
+
+  --ease-dot: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scrollbar-gutter: stable;
+}
+
+body {
+  background: var(--color-paper);
+}
+
+/* Ranks and scores line up digit for digit. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* The tooltip above a guessed dot. */
+.raise {
+  opacity: 0;
+  transform: translate(calc(-50% + var(--dx, 0px)), 4px) scale(0.96);
+  transform-origin: 50% 100%;
+  transition:
+    opacity 0.15s ease,
+    transform 0.25s var(--ease-dot);
+}
+.raise[data-on="true"] {
+  opacity: 1;
+  transform: translate(calc(-50% + var(--dx, 0px)), 0) scale(1);
+}
+
+/* Empty dots arrive in a diagonal wave (delay set inline). */
+@keyframes dot-in {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+.dot-in {
+  animation: dot-in 0.6s var(--ease-dot) both;
+}
+
+/* Dead on: the bottom row bounces, one dot after another, like a solved row. */
+@keyframes row-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-9px);
+  }
+}
+.row-hop {
+  animation: row-hop 0.5s var(--ease-pop) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-in,
+  .row-hop {
+    animation: none;
+  }
+  .raise {
+    transition: opacity 0.15s ease;
+  }
 }

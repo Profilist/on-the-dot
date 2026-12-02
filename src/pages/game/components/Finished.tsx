@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { useState } from 'react'
+import { MAX_SCORE } from '../../../lib/score'
 
 interface FinishedProps {
   score: number
@@ -33,11 +34,11 @@ export function Finished({
     setTimeout(() => setIsShared(false), 2000)
   }
 
-  const percentage = (score / 394) * 100
+  const percentage = (score / MAX_SCORE) * 100
   const averageScore = categoryStats.totalPlays > 0 
     ? Math.round(categoryStats.totalScore / categoryStats.totalPlays) 
     : 0
-  const averagePercentage = (averageScore / 394) * 100
+  const averagePercentage = (averageScore / MAX_SCORE) * 100
 
   const calculatePercentile = (score: number, distribution: number[]) => {
     if (distribution.length === 0) return 0
@@ -78,7 +79,7 @@ export function Finished({
         transition={{ duration: 0.5, delay: 0.2 }}
         className="flex flex-col items-center gap-8"
       >
-        <div className="w-12 h-12 bg-[#FF2C2C] rounded-full" />
+        <div className="w-12 h-12 bg-dot rounded-full" />
         <h2 className="text-5xl md:text-6xl text-center font-tech-mono">{getMessage(score)}</h2>
       </motion.div>
 
@@ -107,7 +108,7 @@ export function Finished({
               stiffness: 500,
               delay: 0.1
             }}
-            className="w-4 h-4 bg-[#FF2C2C] rounded-full" 
+            className="w-4 h-4 bg-dot rounded-full" 
           />
         </div>
         <div className="flex gap-4 items-center">
@@ -150,7 +151,7 @@ export function Finished({
             </div>
             <div className="h-4 bg-gray-100 rounded-full overflow-hidden">
               <motion.div 
-                className="h-full bg-[#FF2C2C]"
+                className="h-full bg-dot"
                 initial={{ width: 0 }}
                 animate={{ width: `${percentage}%` }}
                 transition={{ duration: 0.8, delay: 0.6 }}
