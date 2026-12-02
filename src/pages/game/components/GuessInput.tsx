@@ -6,7 +6,7 @@ interface GuessInputProps {
   placeholder?: string
 }
 
-export function GuessInput({ onSubmit, disabled = false, placeholder = 'type a guess' }: GuessInputProps) {
+export function GuessInput({ onSubmit, disabled = false, placeholder = 'Type a guess' }: GuessInputProps) {
   const [input, setInput] = useState('')
   const [pending, setPending] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -48,15 +48,15 @@ export function GuessInput({ onSubmit, disabled = false, placeholder = 'type a g
         disabled={disabled}
         readOnly={pending}
         placeholder={placeholder}
-        className="inked h-13 w-full rounded-2xl bg-card pl-5 pr-28 text-lg text-ink outline-none
-                   placeholder:text-mute
-                   disabled:cursor-not-allowed disabled:opacity-60 sm:h-14"
+        className="h-12 w-full rounded-full border-2 border-line bg-paper pl-5 pr-28 text-[17px] text-ink outline-none
+                   transition-colors duration-150 placeholder:text-mute focus:border-ink
+                   disabled:cursor-not-allowed disabled:opacity-60 sm:h-13"
       />
       <button
         type="submit"
         disabled={!canSubmit}
-        className="absolute right-2.5 top-1/2 inline-flex h-9 -translate-y-1/2 items-center gap-1.5 rounded-full bg-ink px-4 text-sm font-semibold text-white
-                   transition-[background-color,opacity] duration-150 ease-dot hover:bg-black disabled:opacity-25 sm:h-10"
+        className="absolute right-1.5 top-1/2 inline-flex h-9 -translate-y-1/2 items-center rounded-full bg-ink px-5 text-[15px] font-semibold text-white
+                   transition-opacity duration-150 disabled:opacity-20 sm:h-10"
       >
         {pending ? (
           <span className="inline-flex items-center gap-1" aria-label="Checking">
@@ -65,12 +65,7 @@ export function GuessInput({ onSubmit, disabled = false, placeholder = 'type a g
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white [animation-delay:240ms]" />
           </span>
         ) : (
-          <>
-            guess
-            <span aria-hidden className="text-white/50">
-              ↵
-            </span>
-          </>
+          'Submit'
         )}
       </button>
     </form>

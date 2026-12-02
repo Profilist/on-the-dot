@@ -33,19 +33,29 @@ export function tierFor(guess: Pick<Guess, 'isInTop100' | 'rank'>): Tier {
   return 'famous'
 }
 
-/** Flat colours per tier: `fill` for the cell, `mark` for the dot or chip. */
-export const TIER_COLORS: Record<Tier, { fill: string; mark: string }> = {
-  off: { fill: 'transparent', mark: 'var(--color-ink)' },
-  famous: { fill: 'var(--color-famous)', mark: 'var(--color-famous-mark)' },
-  cool: { fill: 'var(--color-cool)', mark: 'var(--color-cool-mark)' },
-  warm: { fill: 'var(--color-warm)', mark: 'var(--color-warm-mark)' },
-  hot: { fill: 'var(--color-hot)', mark: 'var(--color-hot-mark)' },
-  near: { fill: 'var(--color-near)', mark: 'var(--color-dot)' },
-  bullseye: { fill: 'var(--color-dot)', mark: 'var(--color-dot)' },
-}
+/**
+ * Closeness as one warm scale, the way a hot/cold map shades by distance:
+ * pale yellow for the famous picks near #1, through amber and orange,
+ * to the dot's red from #90 up. Flat colours, sampled per rank.
+ */
+const HEAT_STOPS: [number, string][] = [
+  [1, 'var(--color-heat-1)'],
+  [40, 'var(--color-heat-2)'],
+  [70, 'var(--color-heat-3)'],
+  [89, 'var(--color-heat-4)'],
+]
 
-export function tierColors(guess: Pick<Guess, 'isInTop100' | 'rank'>) {
-  return TIER_COLORS[tierFor(guess)]
+export function heatColor(rank: number): string {
+  if (rank >= ON_THE_DOT) return 'var(--color-dot)'
+  for (let i = 1; i < HEAT_STOPS.length; i++) {
+    const [r1, c1] = HEAT_STOPS[i]
+    if (rank <= r1) {
+      const [r0, c0] = HEAT_STOPS[i - 1]
+      const t = Math.round(((rank - r0) / (r1 - r0)) * 100)
+      return `color-mix(in oklab, ${c1} ${t}%, ${c0})`
+    }
+  }
+  return 'var(--color-heat-4)'
 }
 
 export interface Verdict {
@@ -62,19 +72,19 @@ export function verdictFor(guess: Guess): Verdict {
   const away = guess.rank ? 100 - guess.rank : 0
   switch (tier) {
     case 'off':
-      return { label: 'off the board', line: 'not in the top 100', tier }
+      return { label: 'Not in the top 100', line: '', tier }
     case 'bullseye':
-      return { label: 'dead on', line: 'the exact dot', tier }
+      return { label: 'Dead on!', line: 'The exact dot', tier }
     case 'near':
-      return { label: 'on the dot', line: `${away} away`, tier }
+      return { label: 'On the dot!', line: `${away} away`, tier }
     case 'hot':
-      return { label: 'hot', line: `${away} away`, tier }
+      return { label: 'Hot', line: `${away} away`, tier }
     case 'warm':
-      return { label: 'warm', line: 'go more obscure', tier }
+      return { label: 'Warm', line: 'Go more obscure', tier }
     case 'cool':
-      return { label: 'cool', line: 'think deeper cuts', tier }
+      return { label: 'Cool', line: 'Think deeper cuts', tier }
     default:
-      return { label: 'too famous', line: 'everyone knows that one', tier }
+      return { label: 'Too famous', line: 'Everyone knows that one', tier }
   }
 }
 
@@ -87,10 +97,10 @@ export interface Rarity {
 /** How unusual the pick was among everyone who has played the category. */
 export function rarityFor(guessCount: number): Rarity {
   const others = Math.max(0, guessCount - 1)
-  if (others === 0) return { label: 'first ever', level: 3 }
-  if (others < 10) return { label: 'rare find', level: 2 }
-  if (others < 100) return { label: 'uncommon', level: 1 }
-  return { label: 'popular pick', level: 0 }
+  if (others === 0) return { label: 'First ever', level: 3 }
+  if (others < 10) return { label: 'Rare find', level: 2 }
+  if (others < 100) return { label: 'Uncommon', level: 1 }
+  return { label: 'Popular pick', level: 0 }
 }
 
 /** The best (highest) rank so far, if any guess hit. */
