@@ -44,10 +44,10 @@ export function formatCountdown(ms: number): string {
 }
 
 /**
- * The puzzle's date for display. `puzzleDate` is a New York calendar date
+ * The puzzle's date for display ('dated' adds the year, for the Dot's caption). `puzzleDate` is a New York calendar date
  * (YYYY-MM-DD), so it is read as that date, not shifted into the viewer's zone.
  */
-export function puzzleDateLabel(puzzleDate: string, style: 'long' | 'short'): string {
+export function puzzleDateLabel(puzzleDate: string, style: 'long' | 'short' | 'dated'): string {
   const [y, m, d] = puzzleDate.split('-').map(Number)
   if (!y || !m || !d) return puzzleDate
   const date = new Date(Date.UTC(y, m - 1, d, 12))
@@ -55,7 +55,9 @@ export function puzzleDateLabel(puzzleDate: string, style: 'long' | 'short'): st
     'en-US',
     style === 'long'
       ? { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' }
-      : { month: 'short', day: 'numeric', timeZone: 'UTC' },
+      : style === 'dated'
+        ? { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }
+        : { month: 'short', day: 'numeric', timeZone: 'UTC' },
   )
 }
 

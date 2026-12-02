@@ -18,7 +18,7 @@ Functions, applying the migrations and scheduling a puzzle, build with
 | Reset | 11:59 PM New York time (DST-aware), one global reset. The minute early is intentional. |
 | Random play | The "new category" button is removed. |
 | Timer | 65 seconds for the first guess and 60 for each later guess. The first ring holds full for five seconds while you read the category. A guess not sent in time is a ✕ (timeout). The clock is held on the server. A/B tested timed vs untimed. |
-| Category reveal | The category appears when you play today's puzzle. First-time players see How To Play before the clock starts. |
+| Category reveal | The category appears when you play today's puzzle. The rules are available from Help. |
 | Anchor clue | "#100 has 4.2M followers", behind a "Show hint" button. The server sends it only when asked (POST /hint) and records the use: results show the share of players who used it, and the share text marks the score with 💡. Handwritten for lists with no number. |
 | Hits show their number | "#73 · 6.8M followers", to help players calibrate. |
 | Answers | Never sent to the browser before the game ends. Guesses are checked by edge functions. |
@@ -47,6 +47,28 @@ and videos, so we keep them consistent and borrow nothing from other games.
 
 The pitch, word for word: *Name the least famous thing that still makes the top 100.*
 The risk, word for word: *Go obscure, but stay on the board.*
+
+## Results: your constellation and badges
+
+The results page is built around the board itself (`src/lib/constellation.ts`,
+`Constellation.tsx`, `dotCard.ts`):
+
+- **Your constellation.** The finished board with your hits joined in the order
+  played by brush strokes: each lands, swells and thins to its tip like a sumi
+  stroke, centre to centre. Four guesses make a shape no one else drew today; a
+  miss leaves no star. On arrival the strokes are revealed along their own path.
+- **Save image** renders the board and constellation on a 1080×1350 card (the
+  share sheet on a phone, a PNG download on a desktop). **Share your Dot** is
+  still the text.
+- **Badges.** Coins earned for any score strictly above 200. The four most
+  recent appear below the guesses, each with its score and unlock date. Players
+  can expand the collection to see earlier badges. Each coin carries that day's
+  constellation in thick, sharp brush strokes. A guess of #90 or better turns
+  the strokes red. Flat colors pick out the face, rim, and edge. From 350 the
+  coin is solid red, with a gold rim from 300, yellow from 250, and grey below.
+  This device keeps each day's result in localStorage (`otd-dots`).
+- The placing line says where you stood among today's players; the share of
+  players who peeked is not shown.
 
 ## Sound
 

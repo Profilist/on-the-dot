@@ -65,6 +65,31 @@ body {
   transform: translate(calc(-50% + var(--dx, 0px)), 0) scale(1);
 }
 
+/* Keep a tooltip inside the dot grid, using the grid's width and the dot's column. */
+.board-tooltip {
+  --tooltip-width: min(15rem, 100cqw);
+  --cell-start: calc(var(--board-col) * 10cqw);
+  --tooltip-start: clamp(0px, calc(var(--cell-start) + 5cqw - var(--tooltip-width) / 2), calc(100cqw - var(--tooltip-width)));
+  width: var(--tooltip-width);
+  left: calc(var(--tooltip-start) - var(--cell-start));
+  bottom: calc(100% + 2px);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.25s var(--ease-dot);
+}
+[data-tooltip-below] > .board-tooltip {
+  top: calc(100% + 2px);
+  bottom: auto;
+}
+.board-tooltip[data-on="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* Empty dots arrive in a diagonal wave (delay set inline). */
 @keyframes dot-in {
   from {
@@ -95,7 +120,8 @@ body {
   .row-hop {
     animation: none;
   }
-  .raise {
+  .raise,
+  .board-tooltip {
     transition: opacity 0.15s ease;
   }
 }
