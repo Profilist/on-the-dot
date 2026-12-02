@@ -138,6 +138,8 @@ export function ClockRing({
           strokeDashoffset={RING * (1 - fraction)}
           style={{ transition: 'stroke 0.4s ease' }}
         />
+        {/* A notch at 12 o'clock (the svg is turned -90°, so that's +x here): it reads as a dial, not a spinner. */}
+        <line x1="12.6" y1="9" x2="15" y2="9" stroke="var(--color-ink)" strokeWidth="1.2" strokeLinecap="round" />
       </svg>
       {/* Read out only at the marks that matter, not every second. */}
       <span className="sr-only" aria-live="polite">
