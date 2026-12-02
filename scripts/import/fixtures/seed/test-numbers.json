@@ -1,0 +1,1101 @@
+{
+  "category": {
+    "slug": "test-numbers",
+    "displayName": "test: the numbers one to one hundred, biggest first",
+    "family": "maths",
+    "metricLabel": "points",
+    "metricFormat": "count",
+    "difficulty": 3,
+    "sourceNote": "Local seed. #1 is One Hundred, #100 is One."
+  },
+  "asOf": "2026-11-30T23:00:00Z",
+  "sources": [
+    "https://example.com/seed/test-numbers"
+  ],
+  "items": [
+    {
+      "rank": 1,
+      "title": "One Hundred",
+      "metricValue": 100,
+      "aliases": [
+        "100"
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "Ninety-Nine",
+      "metricValue": 99,
+      "aliases": [
+        "99",
+        "Ninety Nine"
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "Ninety-Eight",
+      "metricValue": 98,
+      "aliases": [
+        "98",
+        "Ninety Eight"
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "Ninety-Seven",
+      "metricValue": 97,
+      "aliases": [
+        "97",
+        "Ninety Seven"
+      ]
+    },
+    {
+      "rank": 5,
+      "title": "Ninety-Six",
+      "metricValue": 96,
+      "aliases": [
+        "96",
+        "Ninety Six"
+      ]
+    },
+    {
+      "rank": 6,
+      "title": "Ninety-Five",
+      "metricValue": 95,
+      "aliases": [
+        "95",
+        "Ninety Five"
+      ]
+    },
+    {
+      "rank": 7,
+      "title": "Ninety-Four",
+      "metricValue": 94,
+      "aliases": [
+        "94",
+        "Ninety Four"
+      ]
+    },
+    {
+      "rank": 8,
+      "title": "Ninety-Three",
+      "metricValue": 93,
+      "aliases": [
+        "93",
+        "Ninety Three"
+      ]
+    },
+    {
+      "rank": 9,
+      "title": "Ninety-Two",
+      "metricValue": 92,
+      "aliases": [
+        "92",
+        "Ninety Two"
+      ]
+    },
+    {
+      "rank": 10,
+      "title": "Ninety-One",
+      "metricValue": 91,
+      "aliases": [
+        "91",
+        "Ninety One"
+      ]
+    },
+    {
+      "rank": 11,
+      "title": "Ninety",
+      "metricValue": 90,
+      "aliases": [
+        "90"
+      ]
+    },
+    {
+      "rank": 12,
+      "title": "Eighty-Nine",
+      "metricValue": 89,
+      "aliases": [
+        "89",
+        "Eighty Nine"
+      ]
+    },
+    {
+      "rank": 13,
+      "title": "Eighty-Eight",
+      "metricValue": 88,
+      "aliases": [
+        "88",
+        "Eighty Eight"
+      ]
+    },
+    {
+      "rank": 14,
+      "title": "Eighty-Seven",
+      "metricValue": 87,
+      "aliases": [
+        "87",
+        "Eighty Seven"
+      ]
+    },
+    {
+      "rank": 15,
+      "title": "Eighty-Six",
+      "metricValue": 86,
+      "aliases": [
+        "86",
+        "Eighty Six"
+      ]
+    },
+    {
+      "rank": 16,
+      "title": "Eighty-Five",
+      "metricValue": 85,
+      "aliases": [
+        "85",
+        "Eighty Five"
+      ]
+    },
+    {
+      "rank": 17,
+      "title": "Eighty-Four",
+      "metricValue": 84,
+      "aliases": [
+        "84",
+        "Eighty Four"
+      ]
+    },
+    {
+      "rank": 18,
+      "title": "Eighty-Three",
+      "metricValue": 83,
+      "aliases": [
+        "83",
+        "Eighty Three"
+      ]
+    },
+    {
+      "rank": 19,
+      "title": "Eighty-Two",
+      "metricValue": 82,
+      "aliases": [
+        "82",
+        "Eighty Two"
+      ]
+    },
+    {
+      "rank": 20,
+      "title": "Eighty-One",
+      "metricValue": 81,
+      "aliases": [
+        "81",
+        "Eighty One"
+      ]
+    },
+    {
+      "rank": 21,
+      "title": "Eighty",
+      "metricValue": 80,
+      "aliases": [
+        "80"
+      ]
+    },
+    {
+      "rank": 22,
+      "title": "Seventy-Nine",
+      "metricValue": 79,
+      "aliases": [
+        "79",
+        "Seventy Nine"
+      ]
+    },
+    {
+      "rank": 23,
+      "title": "Seventy-Eight",
+      "metricValue": 78,
+      "aliases": [
+        "78",
+        "Seventy Eight"
+      ]
+    },
+    {
+      "rank": 24,
+      "title": "Seventy-Seven",
+      "metricValue": 77,
+      "aliases": [
+        "77",
+        "Seventy Seven"
+      ]
+    },
+    {
+      "rank": 25,
+      "title": "Seventy-Six",
+      "metricValue": 76,
+      "aliases": [
+        "76",
+        "Seventy Six"
+      ]
+    },
+    {
+      "rank": 26,
+      "title": "Seventy-Five",
+      "metricValue": 75,
+      "aliases": [
+        "75",
+        "Seventy Five"
+      ]
+    },
+    {
+      "rank": 27,
+      "title": "Seventy-Four",
+      "metricValue": 74,
+      "aliases": [
+        "74",
+        "Seventy Four"
+      ]
+    },
+    {
+      "rank": 28,
+      "title": "Seventy-Three",
+      "metricValue": 73,
+      "aliases": [
+        "73",
+        "Seventy Three"
+      ]
+    },
+    {
+      "rank": 29,
+      "title": "Seventy-Two",
+      "metricValue": 72,
+      "aliases": [
+        "72",
+        "Seventy Two"
+      ]
+    },
+    {
+      "rank": 30,
+      "title": "Seventy-One",
+      "metricValue": 71,
+      "aliases": [
+        "71",
+        "Seventy One"
+      ]
+    },
+    {
+      "rank": 31,
+      "title": "Seventy",
+      "metricValue": 70,
+      "aliases": [
+        "70"
+      ]
+    },
+    {
+      "rank": 32,
+      "title": "Sixty-Nine",
+      "metricValue": 69,
+      "aliases": [
+        "69",
+        "Sixty Nine"
+      ]
+    },
+    {
+      "rank": 33,
+      "title": "Sixty-Eight",
+      "metricValue": 68,
+      "aliases": [
+        "68",
+        "Sixty Eight"
+      ]
+    },
+    {
+      "rank": 34,
+      "title": "Sixty-Seven",
+      "metricValue": 67,
+      "aliases": [
+        "67",
+        "Sixty Seven"
+      ]
+    },
+    {
+      "rank": 35,
+      "title": "Sixty-Six",
+      "metricValue": 66,
+      "aliases": [
+        "66",
+        "Sixty Six"
+      ]
+    },
+    {
+      "rank": 36,
+      "title": "Sixty-Five",
+      "metricValue": 65,
+      "aliases": [
+        "65",
+        "Sixty Five"
+      ]
+    },
+    {
+      "rank": 37,
+      "title": "Sixty-Four",
+      "metricValue": 64,
+      "aliases": [
+        "64",
+        "Sixty Four"
+      ]
+    },
+    {
+      "rank": 38,
+      "title": "Sixty-Three",
+      "metricValue": 63,
+      "aliases": [
+        "63",
+        "Sixty Three"
+      ]
+    },
+    {
+      "rank": 39,
+      "title": "Sixty-Two",
+      "metricValue": 62,
+      "aliases": [
+        "62",
+        "Sixty Two"
+      ]
+    },
+    {
+      "rank": 40,
+      "title": "Sixty-One",
+      "metricValue": 61,
+      "aliases": [
+        "61",
+        "Sixty One"
+      ]
+    },
+    {
+      "rank": 41,
+      "title": "Sixty",
+      "metricValue": 60,
+      "aliases": [
+        "60"
+      ]
+    },
+    {
+      "rank": 42,
+      "title": "Fifty-Nine",
+      "metricValue": 59,
+      "aliases": [
+        "59",
+        "Fifty Nine"
+      ]
+    },
+    {
+      "rank": 43,
+      "title": "Fifty-Eight",
+      "metricValue": 58,
+      "aliases": [
+        "58",
+        "Fifty Eight"
+      ]
+    },
+    {
+      "rank": 44,
+      "title": "Fifty-Seven",
+      "metricValue": 57,
+      "aliases": [
+        "57",
+        "Fifty Seven"
+      ]
+    },
+    {
+      "rank": 45,
+      "title": "Fifty-Six",
+      "metricValue": 56,
+      "aliases": [
+        "56",
+        "Fifty Six"
+      ]
+    },
+    {
+      "rank": 46,
+      "title": "Fifty-Five",
+      "metricValue": 55,
+      "aliases": [
+        "55",
+        "Fifty Five"
+      ]
+    },
+    {
+      "rank": 47,
+      "title": "Fifty-Four",
+      "metricValue": 54,
+      "aliases": [
+        "54",
+        "Fifty Four"
+      ]
+    },
+    {
+      "rank": 48,
+      "title": "Fifty-Three",
+      "metricValue": 53,
+      "aliases": [
+        "53",
+        "Fifty Three"
+      ]
+    },
+    {
+      "rank": 49,
+      "title": "Fifty-Two",
+      "metricValue": 52,
+      "aliases": [
+        "52",
+        "Fifty Two"
+      ]
+    },
+    {
+      "rank": 50,
+      "title": "Fifty-One",
+      "metricValue": 51,
+      "aliases": [
+        "51",
+        "Fifty One"
+      ]
+    },
+    {
+      "rank": 51,
+      "title": "Fifty",
+      "metricValue": 50,
+      "aliases": [
+        "50"
+      ]
+    },
+    {
+      "rank": 52,
+      "title": "Forty-Nine",
+      "metricValue": 49,
+      "aliases": [
+        "49",
+        "Forty Nine"
+      ]
+    },
+    {
+      "rank": 53,
+      "title": "Forty-Eight",
+      "metricValue": 48,
+      "aliases": [
+        "48",
+        "Forty Eight"
+      ]
+    },
+    {
+      "rank": 54,
+      "title": "Forty-Seven",
+      "metricValue": 47,
+      "aliases": [
+        "47",
+        "Forty Seven"
+      ]
+    },
+    {
+      "rank": 55,
+      "title": "Forty-Six",
+      "metricValue": 46,
+      "aliases": [
+        "46",
+        "Forty Six"
+      ]
+    },
+    {
+      "rank": 56,
+      "title": "Forty-Five",
+      "metricValue": 45,
+      "aliases": [
+        "45",
+        "Forty Five"
+      ]
+    },
+    {
+      "rank": 57,
+      "title": "Forty-Four",
+      "metricValue": 44,
+      "aliases": [
+        "44",
+        "Forty Four"
+      ]
+    },
+    {
+      "rank": 58,
+      "title": "Forty-Three",
+      "metricValue": 43,
+      "aliases": [
+        "43",
+        "Forty Three"
+      ]
+    },
+    {
+      "rank": 59,
+      "title": "Forty-Two",
+      "metricValue": 42,
+      "aliases": [
+        "42",
+        "Forty Two"
+      ]
+    },
+    {
+      "rank": 60,
+      "title": "Forty-One",
+      "metricValue": 41,
+      "aliases": [
+        "41",
+        "Forty One"
+      ]
+    },
+    {
+      "rank": 61,
+      "title": "Forty",
+      "metricValue": 40,
+      "aliases": [
+        "40"
+      ]
+    },
+    {
+      "rank": 62,
+      "title": "Thirty-Nine",
+      "metricValue": 39,
+      "aliases": [
+        "39",
+        "Thirty Nine"
+      ]
+    },
+    {
+      "rank": 63,
+      "title": "Thirty-Eight",
+      "metricValue": 38,
+      "aliases": [
+        "38",
+        "Thirty Eight"
+      ]
+    },
+    {
+      "rank": 64,
+      "title": "Thirty-Seven",
+      "metricValue": 37,
+      "aliases": [
+        "37",
+        "Thirty Seven"
+      ]
+    },
+    {
+      "rank": 65,
+      "title": "Thirty-Six",
+      "metricValue": 36,
+      "aliases": [
+        "36",
+        "Thirty Six"
+      ]
+    },
+    {
+      "rank": 66,
+      "title": "Thirty-Five",
+      "metricValue": 35,
+      "aliases": [
+        "35",
+        "Thirty Five"
+      ]
+    },
+    {
+      "rank": 67,
+      "title": "Thirty-Four",
+      "metricValue": 34,
+      "aliases": [
+        "34",
+        "Thirty Four"
+      ]
+    },
+    {
+      "rank": 68,
+      "title": "Thirty-Three",
+      "metricValue": 33,
+      "aliases": [
+        "33",
+        "Thirty Three"
+      ]
+    },
+    {
+      "rank": 69,
+      "title": "Thirty-Two",
+      "metricValue": 32,
+      "aliases": [
+        "32",
+        "Thirty Two"
+      ]
+    },
+    {
+      "rank": 70,
+      "title": "Thirty-One",
+      "metricValue": 31,
+      "aliases": [
+        "31",
+        "Thirty One"
+      ]
+    },
+    {
+      "rank": 71,
+      "title": "Thirty",
+      "metricValue": 30,
+      "aliases": [
+        "30"
+      ]
+    },
+    {
+      "rank": 72,
+      "title": "Twenty-Nine",
+      "metricValue": 29,
+      "aliases": [
+        "29",
+        "Twenty Nine"
+      ]
+    },
+    {
+      "rank": 73,
+      "title": "Twenty-Eight",
+      "metricValue": 28,
+      "aliases": [
+        "28",
+        "Twenty Eight"
+      ]
+    },
+    {
+      "rank": 74,
+      "title": "Twenty-Seven",
+      "metricValue": 27,
+      "aliases": [
+        "27",
+        "Twenty Seven"
+      ]
+    },
+    {
+      "rank": 75,
+      "title": "Twenty-Six",
+      "metricValue": 26,
+      "aliases": [
+        "26",
+        "Twenty Six"
+      ]
+    },
+    {
+      "rank": 76,
+      "title": "Twenty-Five",
+      "metricValue": 25,
+      "aliases": [
+        "25",
+        "Twenty Five"
+      ]
+    },
+    {
+      "rank": 77,
+      "title": "Twenty-Four",
+      "metricValue": 24,
+      "aliases": [
+        "24",
+        "Twenty Four"
+      ]
+    },
+    {
+      "rank": 78,
+      "title": "Twenty-Three",
+      "metricValue": 23,
+      "aliases": [
+        "23",
+        "Twenty Three"
+      ]
+    },
+    {
+      "rank": 79,
+      "title": "Twenty-Two",
+      "metricValue": 22,
+      "aliases": [
+        "22",
+        "Twenty Two"
+      ]
+    },
+    {
+      "rank": 80,
+      "title": "Twenty-One",
+      "metricValue": 21,
+      "aliases": [
+        "21",
+        "Twenty One"
+      ]
+    },
+    {
+      "rank": 81,
+      "title": "Twenty",
+      "metricValue": 20,
+      "aliases": [
+        "20"
+      ]
+    },
+    {
+      "rank": 82,
+      "title": "Nineteen",
+      "metricValue": 19,
+      "aliases": [
+        "19"
+      ]
+    },
+    {
+      "rank": 83,
+      "title": "Eighteen",
+      "metricValue": 18,
+      "aliases": [
+        "18"
+      ]
+    },
+    {
+      "rank": 84,
+      "title": "Seventeen",
+      "metricValue": 17,
+      "aliases": [
+        "17"
+      ]
+    },
+    {
+      "rank": 85,
+      "title": "Sixteen",
+      "metricValue": 16,
+      "aliases": [
+        "16"
+      ]
+    },
+    {
+      "rank": 86,
+      "title": "Fifteen",
+      "metricValue": 15,
+      "aliases": [
+        "15"
+      ]
+    },
+    {
+      "rank": 87,
+      "title": "Fourteen",
+      "metricValue": 14,
+      "aliases": [
+        "14"
+      ]
+    },
+    {
+      "rank": 88,
+      "title": "Thirteen",
+      "metricValue": 13,
+      "aliases": [
+        "13"
+      ]
+    },
+    {
+      "rank": 89,
+      "title": "Twelve",
+      "metricValue": 12,
+      "aliases": [
+        "12"
+      ]
+    },
+    {
+      "rank": 90,
+      "title": "Eleven",
+      "metricValue": 11,
+      "aliases": [
+        "11"
+      ]
+    },
+    {
+      "rank": 91,
+      "title": "Ten",
+      "metricValue": 10,
+      "aliases": [
+        "10"
+      ]
+    },
+    {
+      "rank": 92,
+      "title": "Nine",
+      "metricValue": 9,
+      "aliases": [
+        "9"
+      ]
+    },
+    {
+      "rank": 93,
+      "title": "Eight",
+      "metricValue": 8,
+      "aliases": [
+        "8"
+      ]
+    },
+    {
+      "rank": 94,
+      "title": "Seven",
+      "metricValue": 7,
+      "aliases": [
+        "7"
+      ]
+    },
+    {
+      "rank": 95,
+      "title": "Six",
+      "metricValue": 6,
+      "aliases": [
+        "6"
+      ]
+    },
+    {
+      "rank": 96,
+      "title": "Five",
+      "metricValue": 5,
+      "aliases": [
+        "5"
+      ]
+    },
+    {
+      "rank": 97,
+      "title": "Four",
+      "metricValue": 4,
+      "aliases": [
+        "4"
+      ]
+    },
+    {
+      "rank": 98,
+      "title": "Three",
+      "metricValue": 3,
+      "aliases": [
+        "3"
+      ]
+    },
+    {
+      "rank": 99,
+      "title": "Two",
+      "metricValue": 2,
+      "aliases": [
+        "2"
+      ]
+    },
+    {
+      "rank": 100,
+      "title": "One",
+      "metricValue": 1,
+      "aliases": [
+        "1"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "name": "Zero",
+      "metricValue": 0
+    },
+    {
+      "name": "One Hundred One",
+      "metricValue": 101
+    },
+    {
+      "name": "One Hundred Two",
+      "metricValue": 102
+    },
+    {
+      "name": "One Hundred Three",
+      "metricValue": 103
+    },
+    {
+      "name": "One Hundred Four",
+      "metricValue": 104
+    },
+    {
+      "name": "One Hundred Five",
+      "metricValue": 105
+    },
+    {
+      "name": "One Hundred Six",
+      "metricValue": 106
+    },
+    {
+      "name": "One Hundred Seven",
+      "metricValue": 107
+    },
+    {
+      "name": "One Hundred Eight",
+      "metricValue": 108
+    },
+    {
+      "name": "One Hundred Nine",
+      "metricValue": 109
+    },
+    {
+      "name": "One Hundred Ten",
+      "metricValue": 110
+    },
+    {
+      "name": "One Hundred Eleven",
+      "metricValue": 111
+    },
+    {
+      "name": "One Hundred Twelve",
+      "metricValue": 112
+    },
+    {
+      "name": "One Hundred Thirteen",
+      "metricValue": 113
+    },
+    {
+      "name": "One Hundred Fourteen",
+      "metricValue": 114
+    },
+    {
+      "name": "One Hundred Fifteen",
+      "metricValue": 115
+    },
+    {
+      "name": "One Hundred Sixteen",
+      "metricValue": 116
+    },
+    {
+      "name": "One Hundred Seventeen",
+      "metricValue": 117
+    },
+    {
+      "name": "One Hundred Eighteen",
+      "metricValue": 118
+    },
+    {
+      "name": "One Hundred Nineteen",
+      "metricValue": 119
+    },
+    {
+      "name": "One Hundred Twenty",
+      "metricValue": 120
+    },
+    {
+      "name": "One Hundred Twenty-One",
+      "metricValue": 121
+    },
+    {
+      "name": "One Hundred Twenty-Two",
+      "metricValue": 122
+    },
+    {
+      "name": "One Hundred Twenty-Three",
+      "metricValue": 123
+    },
+    {
+      "name": "One Hundred Twenty-Four",
+      "metricValue": 124
+    },
+    {
+      "name": "One Hundred Twenty-Five",
+      "metricValue": 125
+    },
+    {
+      "name": "One Hundred Twenty-Six",
+      "metricValue": 126
+    },
+    {
+      "name": "One Hundred Twenty-Seven",
+      "metricValue": 127
+    },
+    {
+      "name": "One Hundred Twenty-Eight",
+      "metricValue": 128
+    },
+    {
+      "name": "One Hundred Twenty-Nine",
+      "metricValue": 129
+    },
+    {
+      "name": "One Hundred Thirty",
+      "metricValue": 130
+    },
+    {
+      "name": "One Hundred Thirty-One",
+      "metricValue": 131
+    },
+    {
+      "name": "One Hundred Thirty-Two",
+      "metricValue": 132
+    },
+    {
+      "name": "One Hundred Thirty-Three",
+      "metricValue": 133
+    },
+    {
+      "name": "One Hundred Thirty-Four",
+      "metricValue": 134
+    },
+    {
+      "name": "One Hundred Thirty-Five",
+      "metricValue": 135
+    },
+    {
+      "name": "One Hundred Thirty-Six",
+      "metricValue": 136
+    },
+    {
+      "name": "One Hundred Thirty-Seven",
+      "metricValue": 137
+    },
+    {
+      "name": "One Hundred Thirty-Eight",
+      "metricValue": 138
+    },
+    {
+      "name": "One Hundred Thirty-Nine",
+      "metricValue": 139
+    },
+    {
+      "name": "One Hundred Forty",
+      "metricValue": 140
+    },
+    {
+      "name": "One Hundred Forty-One",
+      "metricValue": 141
+    },
+    {
+      "name": "One Hundred Forty-Two",
+      "metricValue": 142
+    },
+    {
+      "name": "One Hundred Forty-Three",
+      "metricValue": 143
+    },
+    {
+      "name": "One Hundred Forty-Four",
+      "metricValue": 144
+    },
+    {
+      "name": "One Hundred Forty-Five",
+      "metricValue": 145
+    },
+    {
+      "name": "One Hundred Forty-Six",
+      "metricValue": 146
+    },
+    {
+      "name": "One Hundred Forty-Seven",
+      "metricValue": 147
+    },
+    {
+      "name": "One Hundred Forty-Eight",
+      "metricValue": 148
+    },
+    {
+      "name": "One Hundred Forty-Nine",
+      "metricValue": 149
+    },
+    {
+      "name": "One Hundred Fifty",
+      "metricValue": 150
+    }
+  ],
+  "anchorClue": "#100 is the loneliest number",
+  "review": {
+    "nearTies": [],
+    "fuzzyCollisions": [],
+    "approvedBy": "seed"
+  }
+}
