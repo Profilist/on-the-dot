@@ -1,0 +1,1262 @@
+{
+  "description": "Candidate pool for steam-most-played. Order does not matter: the pipeline ranks on live player counts. Names come from the Steam store; aliases are hand-written. `python -m pipeline seed steam-most-played` adds new chart entries.",
+  "apps": [
+    {
+      "appid": 730,
+      "name": "Counter-Strike 2",
+      "aliases": [
+        "CS2",
+        "Counter Strike 2",
+        "CS",
+        "CSGO",
+        "CS:GO",
+        "Counter-Strike: Global Offensive"
+      ]
+    },
+    {
+      "appid": 570,
+      "name": "Dota 2",
+      "aliases": [
+        "Dota"
+      ]
+    },
+    {
+      "appid": 3419430,
+      "name": "Bongo Cat",
+      "aliases": []
+    },
+    {
+      "appid": 4262460,
+      "name": "ROB RUN",
+      "aliases": []
+    },
+    {
+      "appid": 1422450,
+      "name": "Deadlock",
+      "aliases": []
+    },
+    {
+      "appid": 440,
+      "name": "Team Fortress 2",
+      "aliases": [
+        "TF2"
+      ]
+    },
+    {
+      "appid": 1172470,
+      "name": "Apex Legends",
+      "aliases": [
+        "Apex"
+      ]
+    },
+    {
+      "appid": 2868840,
+      "name": "Slay the Spire 2",
+      "aliases": [
+        "Slay the Spire II"
+      ]
+    },
+    {
+      "appid": 3240220,
+      "name": "Grand Theft Auto V Enhanced",
+      "aliases": [
+        "GTA V",
+        "GTA 5",
+        "Grand Theft Auto V",
+        "Grand Theft Auto 5",
+        "GTA V Enhanced"
+      ]
+    },
+    {
+      "appid": 5052450,
+      "name": "Desktop Wallet Heroes",
+      "aliases": []
+    },
+    {
+      "appid": 1938090,
+      "name": "Call of Duty",
+      "aliases": [
+        "COD",
+        "Call of Duty: Warzone",
+        "Warzone",
+        "Black Ops 7",
+        "Modern Warfare III"
+      ]
+    },
+    {
+      "appid": 3678970,
+      "name": "TBH: Task Bar Hero",
+      "aliases": []
+    },
+    {
+      "appid": 3393110,
+      "name": "AION 2",
+      "aliases": []
+    },
+    {
+      "appid": 359550,
+      "name": "Tom Clancy's Rainbow Six Siege",
+      "aliases": [
+        "Rainbow Six Siege",
+        "Rainbow Six",
+        "R6",
+        "R6 Siege",
+        "Siege",
+        "Rainbow Six Siege X"
+      ]
+    },
+    {
+      "appid": 1091500,
+      "name": "Cyberpunk 2077",
+      "aliases": []
+    },
+    {
+      "appid": 1174180,
+      "name": "Red Dead Redemption 2",
+      "aliases": [
+        "RDR2",
+        "Red Dead 2",
+        "Red Dead Redemption II"
+      ]
+    },
+    {
+      "appid": 438100,
+      "name": "VRChat",
+      "aliases": []
+    },
+    {
+      "appid": 230410,
+      "name": "Warframe",
+      "aliases": []
+    },
+    {
+      "appid": 252490,
+      "name": "Rust",
+      "aliases": []
+    },
+    {
+      "appid": 2507950,
+      "name": "Delta Force",
+      "aliases": []
+    },
+    {
+      "appid": 2767030,
+      "name": "Marvel Rivals",
+      "aliases": [
+        "Marvel Rivals"
+      ]
+    },
+    {
+      "appid": 271590,
+      "name": "Grand Theft Auto V Legacy",
+      "aliases": [
+        "GTA V Legacy",
+        "GTA 5 Legacy"
+      ]
+    },
+    {
+      "appid": 4115450,
+      "name": "Phantom Blade Zero",
+      "aliases": []
+    },
+    {
+      "appid": 413150,
+      "name": "Stardew Valley",
+      "aliases": []
+    },
+    {
+      "appid": 4348910,
+      "name": "Probably Stolen - Cyberpunk Shopkeeper Sim",
+      "aliases": []
+    },
+    {
+      "appid": 1973530,
+      "name": "Limbus Company",
+      "aliases": []
+    },
+    {
+      "appid": 381210,
+      "name": "Dead by Daylight",
+      "aliases": [
+        "DBD"
+      ]
+    },
+    {
+      "appid": 2357570,
+      "name": "Overwatch",
+      "aliases": [
+        "Overwatch 2",
+        "OW2"
+      ]
+    },
+    {
+      "appid": 236390,
+      "name": "War Thunder",
+      "aliases": []
+    },
+    {
+      "appid": 578080,
+      "name": "PUBG: BATTLEGROUNDS",
+      "aliases": [
+        "PUBG",
+        "PlayerUnknown's Battlegrounds",
+        "Battlegrounds"
+      ]
+    },
+    {
+      "appid": 1086940,
+      "name": "Baldur's Gate 3",
+      "aliases": [
+        "BG3",
+        "Baldurs Gate 3",
+        "Baldur's Gate III"
+      ]
+    },
+    {
+      "appid": 1867240,
+      "name": "WARDOGS",
+      "aliases": []
+    },
+    {
+      "appid": 4162040,
+      "name": "Zenless Zone Zero",
+      "aliases": [
+        "ZZZ"
+      ]
+    },
+    {
+      "appid": 322330,
+      "name": "Don't Starve Together",
+      "aliases": [
+        "DST"
+      ]
+    },
+    {
+      "appid": 322170,
+      "name": "Geometry Dash",
+      "aliases": []
+    },
+    {
+      "appid": 3218350,
+      "name": "Melvor Idle 2: A RuneScape Adventure",
+      "aliases": []
+    },
+    {
+      "appid": 108600,
+      "name": "Project Zomboid",
+      "aliases": [
+        "Zomboid"
+      ]
+    },
+    {
+      "appid": 4530370,
+      "name": "Football Manager 27",
+      "aliases": [
+        "FM27",
+        "FM 27"
+      ]
+    },
+    {
+      "appid": 250900,
+      "name": "The Binding of Isaac: Rebirth",
+      "aliases": [
+        "Binding of Isaac",
+        "Isaac",
+        "The Binding of Isaac"
+      ]
+    },
+    {
+      "appid": 1808500,
+      "name": "ARC Raiders",
+      "aliases": [
+        "Arc Raiders"
+      ]
+    },
+    {
+      "appid": 289070,
+      "name": "Sid Meier’s Civilization VI",
+      "aliases": [
+        "Civilization VI",
+        "Civ 6",
+        "Civ VI",
+        "Civilization 6"
+      ]
+    },
+    {
+      "appid": 294100,
+      "name": "RimWorld",
+      "aliases": []
+    },
+    {
+      "appid": 105600,
+      "name": "Terraria",
+      "aliases": []
+    },
+    {
+      "appid": 489830,
+      "name": "The Elder Scrolls V: Skyrim Special Edition",
+      "aliases": [
+        "Skyrim",
+        "Skyrim Special Edition",
+        "Elder Scrolls V: Skyrim"
+      ]
+    },
+    {
+      "appid": 394360,
+      "name": "Hearts of Iron IV",
+      "aliases": [
+        "HOI4",
+        "Hearts of Iron 4"
+      ]
+    },
+    {
+      "appid": 1203220,
+      "name": "NARAKA: BLADEPOINT",
+      "aliases": [
+        "Naraka"
+      ]
+    },
+    {
+      "appid": 1623730,
+      "name": "Palworld",
+      "aliases": []
+    },
+    {
+      "appid": 216150,
+      "name": "MapleStory",
+      "aliases": []
+    },
+    {
+      "appid": 4623570,
+      "name": "Deskrawl: Idle ARPG",
+      "aliases": []
+    },
+    {
+      "appid": 4080220,
+      "name": "EA SPORTS FC 27",
+      "aliases": [
+        "FC 27",
+        "FIFA 27",
+        "EA FC 27"
+      ]
+    },
+    {
+      "appid": 550,
+      "name": "Left 4 Dead 2",
+      "aliases": []
+    },
+    {
+      "appid": 238960,
+      "name": "Path of Exile",
+      "aliases": [
+        "POE",
+        "Path of Exile 1"
+      ]
+    },
+    {
+      "appid": 304930,
+      "name": "Unturned",
+      "aliases": []
+    },
+    {
+      "appid": 2344520,
+      "name": "Diablo IV",
+      "aliases": [
+        "Diablo 4"
+      ]
+    },
+    {
+      "appid": 892970,
+      "name": "Valheim",
+      "aliases": []
+    },
+    {
+      "appid": 221100,
+      "name": "DayZ",
+      "aliases": []
+    },
+    {
+      "appid": 1962700,
+      "name": "Subnautica 2",
+      "aliases": []
+    },
+    {
+      "appid": 1222670,
+      "name": "The Sims 4",
+      "aliases": [
+        "Sims 4",
+        "The Sims"
+      ]
+    },
+    {
+      "appid": 3932890,
+      "name": "Escape from Tarkov",
+      "aliases": [
+        "Tarkov",
+        "EFT"
+      ]
+    },
+    {
+      "appid": 1085660,
+      "name": "Destiny 2",
+      "aliases": []
+    },
+    {
+      "appid": 1245620,
+      "name": "ELDEN RING",
+      "aliases": [
+        "Elden Ring"
+      ]
+    },
+    {
+      "appid": 553850,
+      "name": "HELLDIVERS 2",
+      "aliases": [
+        "Helldivers 2",
+        "Helldivers II"
+      ]
+    },
+    {
+      "appid": 261550,
+      "name": "Mount & Blade II: Bannerlord",
+      "aliases": [
+        "Bannerlord",
+        "Mount and Blade 2: Bannerlord",
+        "Mount & Blade 2"
+      ]
+    },
+    {
+      "appid": 4000,
+      "name": "Garry's Mod",
+      "aliases": [
+        "GMod",
+        "Garrys Mod"
+      ]
+    },
+    {
+      "appid": 1142710,
+      "name": "Total War: WARHAMMER III",
+      "aliases": [
+        "Total War Warhammer 3",
+        "Warhammer III",
+        "TW Warhammer 3"
+      ]
+    },
+    {
+      "appid": 39210,
+      "name": "FINAL FANTASY XIV Online",
+      "aliases": [
+        "FFXIV",
+        "FF14",
+        "Final Fantasy 14",
+        "Final Fantasy XIV"
+      ]
+    },
+    {
+      "appid": 2807960,
+      "name": "Battlefield 6",
+      "aliases": [
+        "BF6"
+      ]
+    },
+    {
+      "appid": 3224770,
+      "name": "Umamusume: Pretty Derby",
+      "aliases": [
+        "Umamusume",
+        "Uma Musume"
+      ]
+    },
+    {
+      "appid": 3321460,
+      "name": "Crimson Desert",
+      "aliases": [
+        "Crimson Desert Enhanced"
+      ]
+    },
+    {
+      "appid": 960090,
+      "name": "Bloons TD 6",
+      "aliases": [
+        "BTD6",
+        "Bloons",
+        "Bloons TD"
+      ]
+    },
+    {
+      "appid": 2399830,
+      "name": "ARK: Survival Ascended",
+      "aliases": [
+        "ASA",
+        "Ark Ascended"
+      ]
+    },
+    {
+      "appid": 251570,
+      "name": "7 Days to Die",
+      "aliases": []
+    },
+    {
+      "appid": 4356430,
+      "name": "NBA 2K27",
+      "aliases": [
+        "2K27"
+      ]
+    },
+    {
+      "appid": 1158310,
+      "name": "Crusader Kings III",
+      "aliases": [
+        "CK3",
+        "Crusader Kings 3"
+      ]
+    },
+    {
+      "appid": 227300,
+      "name": "Euro Truck Simulator 2",
+      "aliases": [
+        "ETS2",
+        "Euro Truck Simulator"
+      ]
+    },
+    {
+      "appid": 1203620,
+      "name": "Enshrouded",
+      "aliases": []
+    },
+    {
+      "appid": 376210,
+      "name": "The Isle",
+      "aliases": []
+    },
+    {
+      "appid": 582660,
+      "name": "Black Desert",
+      "aliases": [
+        "Black Desert Online",
+        "BDO"
+      ]
+    },
+    {
+      "appid": 218620,
+      "name": "PAYDAY 2",
+      "aliases": []
+    },
+    {
+      "appid": 4126040,
+      "name": "Aniimo",
+      "aliases": []
+    },
+    {
+      "appid": 4891320,
+      "name": "[WoG] War of Genesis: Idle Loot",
+      "aliases": []
+    },
+    {
+      "appid": 1771300,
+      "name": "Kingdom Come: Deliverance II",
+      "aliases": [
+        "KCD2",
+        "Kingdom Come Deliverance 2"
+      ]
+    },
+    {
+      "appid": 1364780,
+      "name": "Street Fighter 6",
+      "aliases": [
+        "SF6"
+      ]
+    },
+    {
+      "appid": 3241660,
+      "name": "R.E.P.O.",
+      "aliases": [
+        "REPO"
+      ]
+    },
+    {
+      "appid": 2139460,
+      "name": "Once Human",
+      "aliases": []
+    },
+    {
+      "appid": 813780,
+      "name": "Age of Empires II: Definitive Edition",
+      "aliases": [
+        "AOE2",
+        "Age of Empires 2",
+        "Age of Empires II",
+        "AoE II"
+      ]
+    },
+    {
+      "appid": 292030,
+      "name": "The Witcher 3: Wild Hunt",
+      "aliases": [
+        "Witcher 3",
+        "The Witcher 3",
+        "The Witcher"
+      ]
+    },
+    {
+      "appid": 252950,
+      "name": "Rocket League",
+      "aliases": [
+        "RL"
+      ]
+    },
+    {
+      "appid": 2183900,
+      "name": "Warhammer 40,000: Space Marine 2",
+      "aliases": [
+        "Space Marine 2"
+      ]
+    },
+    {
+      "appid": 1623660,
+      "name": "MIR4",
+      "aliases": []
+    },
+    {
+      "appid": 1426210,
+      "name": "It Takes Two",
+      "aliases": []
+    },
+    {
+      "appid": 583950,
+      "name": "Artifact",
+      "aliases": []
+    },
+    {
+      "appid": 2246340,
+      "name": "Monster Hunter Wilds",
+      "aliases": [
+        "MH Wilds"
+      ]
+    },
+    {
+      "appid": 2073620,
+      "name": "Arena Breakout: Infinite",
+      "aliases": [
+        "Arena Breakout"
+      ]
+    },
+    {
+      "appid": 284160,
+      "name": "BeamNG.drive",
+      "aliases": [
+        "BeamNG"
+      ]
+    },
+    {
+      "appid": 1449850,
+      "name": "Yu-Gi-Oh! Master Duel",
+      "aliases": [
+        "Yugioh Master Duel",
+        "Master Duel"
+      ]
+    },
+    {
+      "appid": 1665460,
+      "name": "eFootball",
+      "aliases": []
+    },
+    {
+      "appid": 3405690,
+      "name": "EA SPORTS FC 26",
+      "aliases": [
+        "FC 26",
+        "FIFA 26",
+        "EA FC 26"
+      ]
+    },
+    {
+      "appid": 2483190,
+      "name": "Forza Horizon 6",
+      "aliases": [
+        "FH6",
+        "Forza 6"
+      ]
+    },
+    {
+      "appid": 291550,
+      "name": "Brawlhalla",
+      "aliases": []
+    },
+    {
+      "appid": 1030300,
+      "name": "Hollow Knight: Silksong",
+      "aliases": [
+        "Silksong",
+        "Hollow Knight Silksong"
+      ]
+    },
+    {
+      "appid": 244210,
+      "name": "Assetto Corsa",
+      "aliases": []
+    },
+    {
+      "appid": 3513350,
+      "name": "Wuthering Waves",
+      "aliases": [
+        "WuWa"
+      ]
+    },
+    {
+      "appid": 2300320,
+      "name": "Farming Simulator 25",
+      "aliases": [
+        "FS25",
+        "Farming Simulator"
+      ]
+    },
+    {
+      "appid": 1942280,
+      "name": "Brotato",
+      "aliases": []
+    },
+    {
+      "appid": 3527290,
+      "name": "PEAK",
+      "aliases": []
+    },
+    {
+      "appid": 714010,
+      "name": "Aimlabs",
+      "aliases": []
+    },
+    {
+      "appid": 594650,
+      "name": "Hunt: Showdown 1896",
+      "aliases": [
+        "Hunt Showdown"
+      ]
+    },
+    {
+      "appid": 2073850,
+      "name": "THE FINALS",
+      "aliases": [
+        "The Finals"
+      ]
+    },
+    {
+      "appid": 739630,
+      "name": "Phasmophobia",
+      "aliases": []
+    },
+    {
+      "appid": 1551360,
+      "name": "Forza Horizon 5",
+      "aliases": [
+        "FH5",
+        "Forza 5"
+      ]
+    },
+    {
+      "appid": 10,
+      "name": "Counter-Strike",
+      "aliases": [
+        "CS 1.6",
+        "Counter-Strike 1.6"
+      ]
+    },
+    {
+      "appid": 240,
+      "name": "Counter-Strike: Source",
+      "aliases": [
+        "CSS",
+        "CS Source"
+      ]
+    },
+    {
+      "appid": 620,
+      "name": "Portal 2",
+      "aliases": []
+    },
+    {
+      "appid": 8930,
+      "name": "Sid Meier's Civilization V",
+      "aliases": [
+        "Civ 5",
+        "Civ V",
+        "Civilization V",
+        "Civilization 5"
+      ]
+    },
+    {
+      "appid": 107410,
+      "name": "Arma 3",
+      "aliases": []
+    },
+    {
+      "appid": 203770,
+      "name": "Crusader Kings II",
+      "aliases": [
+        "CK2",
+        "Crusader Kings 2"
+      ]
+    },
+    {
+      "appid": 239140,
+      "name": "Dying Light",
+      "aliases": []
+    },
+    {
+      "appid": 242760,
+      "name": "The Forest",
+      "aliases": []
+    },
+    {
+      "appid": 255710,
+      "name": "Cities: Skylines",
+      "aliases": [
+        "Cities Skylines"
+      ]
+    },
+    {
+      "appid": 275850,
+      "name": "No Man's Sky",
+      "aliases": []
+    },
+    {
+      "appid": 281990,
+      "name": "Stellaris",
+      "aliases": []
+    },
+    {
+      "appid": 346110,
+      "name": "ARK: Survival Evolved",
+      "aliases": [
+        "ARK",
+        "ARK Survival Evolved"
+      ]
+    },
+    {
+      "appid": 391540,
+      "name": "Undertale",
+      "aliases": []
+    },
+    {
+      "appid": 444090,
+      "name": "Paladins",
+      "aliases": []
+    },
+    {
+      "appid": 548430,
+      "name": "Deep Rock Galactic",
+      "aliases": [
+        "DRG"
+      ]
+    },
+    {
+      "appid": 552990,
+      "name": "World of Warships",
+      "aliases": [
+        "WoWS"
+      ]
+    },
+    {
+      "appid": 582010,
+      "name": "Monster Hunter: World",
+      "aliases": [
+        "MHW",
+        "Monster Hunter World"
+      ]
+    },
+    {
+      "appid": 632360,
+      "name": "Risk of Rain 2",
+      "aliases": [
+        "RoR2"
+      ]
+    },
+    {
+      "appid": 646570,
+      "name": "Slay the Spire",
+      "aliases": []
+    },
+    {
+      "appid": 648800,
+      "name": "Raft",
+      "aliases": []
+    },
+    {
+      "appid": 945360,
+      "name": "Among Us",
+      "aliases": []
+    },
+    {
+      "appid": 990080,
+      "name": "Hogwarts Legacy",
+      "aliases": [
+        "Hogwarts"
+      ]
+    },
+    {
+      "appid": 1063730,
+      "name": "New World",
+      "aliases": [
+        "New World Aeternum"
+      ]
+    },
+    {
+      "appid": 1097150,
+      "name": "Fall Guys",
+      "aliases": [
+        "Fall Guys: Ultimate Knockout"
+      ]
+    },
+    {
+      "appid": 1144200,
+      "name": "Ready or Not",
+      "aliases": []
+    },
+    {
+      "appid": 1145360,
+      "name": "Hades",
+      "aliases": []
+    },
+    {
+      "appid": 1238810,
+      "name": "Battlefield V",
+      "aliases": [
+        "BF5",
+        "Battlefield 5"
+      ]
+    },
+    {
+      "appid": 1240440,
+      "name": "Halo Infinite",
+      "aliases": []
+    },
+    {
+      "appid": 1238840,
+      "name": "Battlefield 1",
+      "aliases": [
+        "BF1"
+      ]
+    },
+    {
+      "appid": 1293830,
+      "name": "Forza Horizon 4",
+      "aliases": [
+        "FH4",
+        "Forza 4"
+      ]
+    },
+    {
+      "appid": 1326470,
+      "name": "Sons Of The Forest",
+      "aliases": []
+    },
+    {
+      "appid": 1172620,
+      "name": "Sea of Thieves",
+      "aliases": []
+    },
+    {
+      "appid": 1517290,
+      "name": "Battlefield 2042",
+      "aliases": [
+        "BF2042"
+      ]
+    },
+    {
+      "appid": 1599340,
+      "name": "Lost Ark",
+      "aliases": []
+    },
+    {
+      "appid": 1677740,
+      "name": "Stumble Guys",
+      "aliases": []
+    },
+    {
+      "appid": 1782210,
+      "name": "Crab Game",
+      "aliases": []
+    },
+    {
+      "appid": 1817070,
+      "name": "Marvel’s Spider-Man Remastered",
+      "aliases": [
+        "Spider-Man",
+        "Spider-Man Remastered",
+        "Marvel's Spider-Man"
+      ]
+    },
+    {
+      "appid": 1966720,
+      "name": "Lethal Company",
+      "aliases": []
+    },
+    {
+      "appid": 2050650,
+      "name": "Resident Evil 4",
+      "aliases": [
+        "RE4",
+        "Resident Evil 4 Remake"
+      ]
+    },
+    {
+      "appid": 2358720,
+      "name": "Black Myth: Wukong",
+      "aliases": [
+        "Wukong"
+      ]
+    },
+    {
+      "appid": 2694490,
+      "name": "Path of Exile 2",
+      "aliases": [
+        "POE2",
+        "POE 2"
+      ]
+    },
+    {
+      "appid": 3164500,
+      "name": "Schedule I",
+      "aliases": [
+        "Schedule 1",
+        "Schedule One"
+      ]
+    },
+    {
+      "appid": 2001120,
+      "name": "Split Fiction",
+      "aliases": []
+    },
+    {
+      "appid": 1903340,
+      "name": "Clair Obscur: Expedition 33",
+      "aliases": [
+        "Expedition 33",
+        "Clair Obscur"
+      ]
+    },
+    {
+      "appid": 2379780,
+      "name": "Balatro",
+      "aliases": []
+    },
+    {
+      "appid": 1794680,
+      "name": "Vampire Survivors",
+      "aliases": []
+    },
+    {
+      "appid": 2881650,
+      "name": "Content Warning",
+      "aliases": []
+    },
+    {
+      "appid": 3097560,
+      "name": "Liar's Bar",
+      "aliases": []
+    },
+    {
+      "appid": 1150690,
+      "name": "OMORI",
+      "aliases": []
+    },
+    {
+      "appid": 1366540,
+      "name": "Dyson Sphere Program",
+      "aliases": []
+    },
+    {
+      "appid": 427520,
+      "name": "Factorio",
+      "aliases": []
+    },
+    {
+      "appid": 526870,
+      "name": "Satisfactory",
+      "aliases": []
+    },
+    {
+      "appid": 975370,
+      "name": "Dwarf Fortress",
+      "aliases": []
+    },
+    {
+      "appid": 976730,
+      "name": "Halo: The Master Chief Collection",
+      "aliases": [
+        "Halo MCC",
+        "MCC",
+        "Master Chief Collection"
+      ]
+    },
+    {
+      "appid": 2215430,
+      "name": "Ghost of Tsushima",
+      "aliases": [
+        "Ghost of Tsushima Director's Cut"
+      ]
+    },
+    {
+      "appid": 1888930,
+      "name": "The Last of Us Part I",
+      "aliases": [
+        "The Last of Us",
+        "TLOU",
+        "Last of Us"
+      ]
+    },
+    {
+      "appid": 1716740,
+      "name": "Starfield",
+      "aliases": []
+    },
+    {
+      "appid": 1259420,
+      "name": "Days Gone",
+      "aliases": []
+    },
+    {
+      "appid": 1659040,
+      "name": "HITMAN World of Assassination",
+      "aliases": [
+        "Hitman",
+        "Hitman 3"
+      ]
+    },
+    {
+      "appid": 236850,
+      "name": "Europa Universalis IV",
+      "aliases": [
+        "EU4",
+        "Europa Universalis 4"
+      ]
+    },
+    {
+      "appid": 1149460,
+      "name": "ICARUS",
+      "aliases": []
+    },
+    {
+      "appid": 1196590,
+      "name": "Resident Evil Village",
+      "aliases": [
+        "RE Village",
+        "Resident Evil 8"
+      ]
+    },
+    {
+      "appid": 1817190,
+      "name": "Marvel’s Spider-Man: Miles Morales",
+      "aliases": [
+        "Miles Morales",
+        "Spider-Man Miles Morales"
+      ]
+    },
+    {
+      "appid": 1593500,
+      "name": "God of War",
+      "aliases": []
+    },
+    {
+      "appid": 2322010,
+      "name": "God of War Ragnarök",
+      "aliases": [
+        "God of War Ragnarok"
+      ]
+    },
+    {
+      "appid": 1774580,
+      "name": "STAR WARS Jedi: Survivor",
+      "aliases": [
+        "Jedi Survivor",
+        "Star Wars Jedi Survivor"
+      ]
+    },
+    {
+      "appid": 2669320,
+      "name": "EA SPORTS FC 25",
+      "aliases": [
+        "FC 25",
+        "FIFA 25",
+        "EA FC 25"
+      ]
+    },
+    {
+      "appid": 1229490,
+      "name": "ULTRAKILL",
+      "aliases": []
+    },
+    {
+      "appid": 1462040,
+      "name": "FINAL FANTASY VII REMAKE INTERGRADE",
+      "aliases": [
+        "FF7 Remake",
+        "Final Fantasy 7 Remake",
+        "FFVII Remake"
+      ]
+    },
+    {
+      "appid": 1857950,
+      "name": "VEIN",
+      "aliases": []
+    },
+    {
+      "appid": 2124490,
+      "name": "SILENT HILL 2",
+      "aliases": [
+        "Silent Hill 2 Remake"
+      ]
+    },
+    {
+      "appid": 1919590,
+      "name": "NBA 2K23",
+      "aliases": [
+        "2K23"
+      ]
+    },
+    {
+      "appid": 1284210,
+      "name": "Guild Wars 2",
+      "aliases": [
+        "GW2"
+      ]
+    },
+    {
+      "appid": 1818450,
+      "name": "STALZONE",
+      "aliases": []
+    }
+  ],
+  "exclude": [
+    {
+      "appid": 431960,
+      "name": "Wallpaper Engine",
+      "reason": "software genre: Animation & Modeling, Utilities"
+    },
+    {
+      "appid": 1366800,
+      "name": "Crosshair X",
+      "reason": "software genre: Software Training, Utilities"
+    },
+    {
+      "appid": 1905180,
+      "name": "OBS Studio",
+      "reason": "software genre: Utilities, Video Production"
+    },
+    {
+      "appid": 1281930,
+      "name": "tModLoader",
+      "reason": "store type is 'mod'"
+    },
+    {
+      "appid": 365670,
+      "name": "Blender",
+      "reason": "software genre: Animation & Modeling, Video Production"
+    },
+    {
+      "appid": 1325860,
+      "name": "VTube Studio",
+      "reason": "software genre: Animation & Modeling, Video Production"
+    }
+  ]
+}

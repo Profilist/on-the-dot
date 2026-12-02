@@ -1,0 +1,1158 @@
+{
+  "description": "Candidate pool for twitch-followers: Twitch logins with the display name and aliases to use. A loose, partly AI-drafted pool; order does not matter and nothing here decides the ranking. Unknown or renamed logins are dropped at build time.",
+  "channels": [
+    {
+      "login": "ninja",
+      "name": "Ninja",
+      "aliases": [
+        "Tyler Blevins"
+      ]
+    },
+    {
+      "login": "auronplay",
+      "name": "AuronPlay",
+      "aliases": [
+        "Auron"
+      ]
+    },
+    {
+      "login": "ibai",
+      "name": "Ibai",
+      "aliases": [
+        "Ibai Llanos"
+      ]
+    },
+    {
+      "login": "rubius",
+      "name": "Rubius",
+      "aliases": [
+        "elrubius",
+        "El Rubius",
+        "Rubiuh"
+      ]
+    },
+    {
+      "login": "kaicenat",
+      "name": "Kai Cenat",
+      "aliases": []
+    },
+    {
+      "login": "tfue",
+      "name": "Tfue",
+      "aliases": []
+    },
+    {
+      "login": "xqc",
+      "name": "xQc",
+      "aliases": [
+        "xQcOW"
+      ]
+    },
+    {
+      "login": "shroud",
+      "name": "shroud",
+      "aliases": []
+    },
+    {
+      "login": "juansguarnizo",
+      "name": "JuanSGuarnizo",
+      "aliases": [
+        "Juan Guarnizo"
+      ]
+    },
+    {
+      "login": "thegrefg",
+      "name": "TheGrefg",
+      "aliases": [
+        "Grefg"
+      ]
+    },
+    {
+      "login": "pokimane",
+      "name": "pokimane",
+      "aliases": [
+        "Poki"
+      ]
+    },
+    {
+      "login": "tommyinnit",
+      "name": "TommyInnit",
+      "aliases": []
+    },
+    {
+      "login": "myth",
+      "name": "Myth",
+      "aliases": []
+    },
+    {
+      "login": "sodapoppin",
+      "name": "Sodapoppin",
+      "aliases": [
+        "Soda"
+      ]
+    },
+    {
+      "login": "timthetatman",
+      "name": "TimTheTatman",
+      "aliases": []
+    },
+    {
+      "login": "summit1g",
+      "name": "summit1g",
+      "aliases": []
+    },
+    {
+      "login": "riotgames",
+      "name": "Riot Games",
+      "aliases": []
+    },
+    {
+      "login": "elspreen",
+      "name": "ElSpreen",
+      "aliases": [
+        "Spreen"
+      ]
+    },
+    {
+      "login": "alanzoka",
+      "name": "alanzoka",
+      "aliases": []
+    },
+    {
+      "login": "nickmercs",
+      "name": "NICKMERCS",
+      "aliases": []
+    },
+    {
+      "login": "drlupo",
+      "name": "DrLupo",
+      "aliases": [
+        "Lupo"
+      ]
+    },
+    {
+      "login": "mongraal",
+      "name": "Mongraal",
+      "aliases": []
+    },
+    {
+      "login": "loltyler1",
+      "name": "loltyler1",
+      "aliases": [
+        "Tyler1"
+      ]
+    },
+    {
+      "login": "dakotaz",
+      "name": "Dakotaz",
+      "aliases": []
+    },
+    {
+      "login": "gaules",
+      "name": "Gaules",
+      "aliases": []
+    },
+    {
+      "login": "bugha",
+      "name": "Bugha",
+      "aliases": []
+    },
+    {
+      "login": "quackity",
+      "name": "Quackity",
+      "aliases": []
+    },
+    {
+      "login": "sypherpk",
+      "name": "SypherPK",
+      "aliases": [
+        "Sypher"
+      ]
+    },
+    {
+      "login": "ranboolive",
+      "name": "Ranboo",
+      "aliases": [
+        "Ranboo Live"
+      ]
+    },
+    {
+      "login": "tubbo",
+      "name": "Tubbo",
+      "aliases": []
+    },
+    {
+      "login": "georgenotfound",
+      "name": "GeorgeNotFound",
+      "aliases": []
+    },
+    {
+      "login": "sapnap",
+      "name": "Sapnap",
+      "aliases": []
+    },
+    {
+      "login": "dream",
+      "name": "Dream",
+      "aliases": []
+    },
+    {
+      "login": "karljacobs",
+      "name": "Karl Jacobs",
+      "aliases": []
+    },
+    {
+      "login": "philza",
+      "name": "Philza",
+      "aliases": []
+    },
+    {
+      "login": "fortnite",
+      "name": "Fortnite",
+      "aliases": []
+    },
+    {
+      "login": "esl_csgo",
+      "name": "ESL Counter-Strike",
+      "aliases": [
+        "ESL CS"
+      ]
+    },
+    {
+      "login": "lirik",
+      "name": "LIRIK",
+      "aliases": []
+    },
+    {
+      "login": "asmongold",
+      "name": "Asmongold",
+      "aliases": [
+        "Asmon"
+      ]
+    },
+    {
+      "login": "hasanabi",
+      "name": "HasanAbi",
+      "aliases": [
+        "Hasan Piker"
+      ]
+    },
+    {
+      "login": "ludwig",
+      "name": "Ludwig",
+      "aliases": []
+    },
+    {
+      "login": "valkyrae",
+      "name": "Valkyrae",
+      "aliases": []
+    },
+    {
+      "login": "sykkuno",
+      "name": "Sykkuno",
+      "aliases": []
+    },
+    {
+      "login": "moistcr1tikal",
+      "name": "moistcr1tikal",
+      "aliases": [
+        "penguinz0",
+        "MoistCr1TiKaL"
+      ]
+    },
+    {
+      "login": "mizkif",
+      "name": "Mizkif",
+      "aliases": []
+    },
+    {
+      "login": "trainwreckstv",
+      "name": "Trainwreckstv",
+      "aliases": [
+        "Trainwreck"
+      ]
+    },
+    {
+      "login": "amouranth",
+      "name": "Amouranth",
+      "aliases": []
+    },
+    {
+      "login": "nickeh30",
+      "name": "Nick Eh 30",
+      "aliases": [
+        "NickEh30"
+      ]
+    },
+    {
+      "login": "clix",
+      "name": "Clix",
+      "aliases": []
+    },
+    {
+      "login": "ishowspeed",
+      "name": "IShowSpeed",
+      "aliases": []
+    },
+    {
+      "login": "jynxzi",
+      "name": "Jynxzi",
+      "aliases": []
+    },
+    {
+      "login": "caseoh_",
+      "name": "caseoh",
+      "aliases": [
+        "CaseOh"
+      ]
+    },
+    {
+      "login": "adinross",
+      "name": "Adin Ross",
+      "aliases": []
+    },
+    {
+      "login": "zackrawrr",
+      "name": "zackrawrr",
+      "aliases": []
+    },
+    {
+      "login": "cohhcarnage",
+      "name": "CohhCarnage",
+      "aliases": [
+        "Cohh"
+      ]
+    },
+    {
+      "login": "castro_1021",
+      "name": "Castro_1021",
+      "aliases": [
+        "Castro"
+      ]
+    },
+    {
+      "login": "cellbit",
+      "name": "Cellbit",
+      "aliases": []
+    },
+    {
+      "login": "casimito",
+      "name": "Casimito",
+      "aliases": [
+        "Casimiro"
+      ]
+    },
+    {
+      "login": "coscu",
+      "name": "Coscu",
+      "aliases": []
+    },
+    {
+      "login": "elmariana",
+      "name": "El Mariana",
+      "aliases": [
+        "Mariana"
+      ]
+    },
+    {
+      "login": "rivers_gg",
+      "name": "Rivers_gg",
+      "aliases": [
+        "Rivers"
+      ]
+    },
+    {
+      "login": "illojuan",
+      "name": "IlloJuan",
+      "aliases": []
+    },
+    {
+      "login": "elxokas",
+      "name": "ElXokas",
+      "aliases": [
+        "Xokas"
+      ]
+    },
+    {
+      "login": "knekro",
+      "name": "Knekro",
+      "aliases": []
+    },
+    {
+      "login": "vegetta777",
+      "name": "Vegetta777",
+      "aliases": [
+        "Vegetta"
+      ]
+    },
+    {
+      "login": "willyrex",
+      "name": "Willyrex",
+      "aliases": []
+    },
+    {
+      "login": "mixwell",
+      "name": "Mixwell",
+      "aliases": []
+    },
+    {
+      "login": "staryuuki",
+      "name": "Staryuuki",
+      "aliases": []
+    },
+    {
+      "login": "zeling",
+      "name": "Zeling",
+      "aliases": []
+    },
+    {
+      "login": "djmariio",
+      "name": "DjMaRiiO",
+      "aliases": [
+        "DjMario"
+      ]
+    },
+    {
+      "login": "alexby11",
+      "name": "Alexby11",
+      "aliases": [
+        "Alexby"
+      ]
+    },
+    {
+      "login": "ampeterby7",
+      "name": "ampeterby7",
+      "aliases": [
+        "Ampeterby"
+      ]
+    },
+    {
+      "login": "reborn_live",
+      "name": "Reborn_Live",
+      "aliases": []
+    },
+    {
+      "login": "fernanfloo",
+      "name": "Fernanfloo",
+      "aliases": []
+    },
+    {
+      "login": "robleis",
+      "name": "Robleis",
+      "aliases": []
+    },
+    {
+      "login": "gemita",
+      "name": "Gemita",
+      "aliases": []
+    },
+    {
+      "login": "nexxuz",
+      "name": "Nexxuz",
+      "aliases": []
+    },
+    {
+      "login": "bobicraftmc",
+      "name": "BobicraftMC",
+      "aliases": [
+        "Bobicraft"
+      ]
+    },
+    {
+      "login": "mrkeroro10",
+      "name": "MrKeroro10",
+      "aliases": [
+        "Keroro"
+      ]
+    },
+    {
+      "login": "viniccius13",
+      "name": "Viniccius13",
+      "aliases": []
+    },
+    {
+      "login": "tumblurr",
+      "name": "Tumblurr",
+      "aliases": []
+    },
+    {
+      "login": "pimpeano",
+      "name": "Pimpeano",
+      "aliases": []
+    },
+    {
+      "login": "kingsleague",
+      "name": "Kings League",
+      "aliases": []
+    },
+    {
+      "login": "lvpes",
+      "name": "LVPes",
+      "aliases": [
+        "LVP"
+      ]
+    },
+    {
+      "login": "rocketleague",
+      "name": "Rocket League",
+      "aliases": []
+    },
+    {
+      "login": "playapex",
+      "name": "Apex Legends",
+      "aliases": []
+    },
+    {
+      "login": "valorant",
+      "name": "VALORANT",
+      "aliases": []
+    },
+    {
+      "login": "leagueoflegends",
+      "name": "League of Legends",
+      "aliases": []
+    },
+    {
+      "login": "dota2ti",
+      "name": "dota2ti",
+      "aliases": [
+        "The International"
+      ]
+    },
+    {
+      "login": "eslcs",
+      "name": "ESL CS",
+      "aliases": []
+    },
+    {
+      "login": "blastpremier",
+      "name": "BLAST Premier",
+      "aliases": [
+        "BLAST"
+      ]
+    },
+    {
+      "login": "overwatchleague",
+      "name": "Overwatch League",
+      "aliases": []
+    },
+    {
+      "login": "callofduty",
+      "name": "Call of Duty",
+      "aliases": []
+    },
+    {
+      "login": "xbox",
+      "name": "Xbox",
+      "aliases": []
+    },
+    {
+      "login": "playstation",
+      "name": "PlayStation",
+      "aliases": []
+    },
+    {
+      "login": "twitch",
+      "name": "Twitch",
+      "aliases": []
+    },
+    {
+      "login": "twitchgaming",
+      "name": "Twitch Gaming",
+      "aliases": []
+    },
+    {
+      "login": "twitchpresents",
+      "name": "Twitch Presents",
+      "aliases": []
+    },
+    {
+      "login": "nintendo",
+      "name": "Nintendo",
+      "aliases": []
+    },
+    {
+      "login": "zerator",
+      "name": "ZeratoR",
+      "aliases": []
+    },
+    {
+      "login": "squeezie",
+      "name": "Squeezie",
+      "aliases": []
+    },
+    {
+      "login": "gotaga",
+      "name": "Gotaga",
+      "aliases": []
+    },
+    {
+      "login": "kamet0",
+      "name": "Kamet0",
+      "aliases": []
+    },
+    {
+      "login": "locklear",
+      "name": "Locklear",
+      "aliases": []
+    },
+    {
+      "login": "domingo",
+      "name": "Domingo",
+      "aliases": []
+    },
+    {
+      "login": "mistermv",
+      "name": "MisterMV",
+      "aliases": []
+    },
+    {
+      "login": "inoxtag",
+      "name": "Inoxtag",
+      "aliases": []
+    },
+    {
+      "login": "amine",
+      "name": "Amine",
+      "aliases": []
+    },
+    {
+      "login": "michou",
+      "name": "Michou",
+      "aliases": []
+    },
+    {
+      "login": "montanablack88",
+      "name": "MontanaBlack88",
+      "aliases": [
+        "MontanaBlack"
+      ]
+    },
+    {
+      "login": "trymacs",
+      "name": "Trymacs",
+      "aliases": []
+    },
+    {
+      "login": "papaplatte",
+      "name": "Papaplatte",
+      "aliases": []
+    },
+    {
+      "login": "knossi",
+      "name": "Knossi",
+      "aliases": []
+    },
+    {
+      "login": "handofblood",
+      "name": "HandOfBlood",
+      "aliases": [
+        "Hänno"
+      ]
+    },
+    {
+      "login": "gronkh",
+      "name": "Gronkh",
+      "aliases": []
+    },
+    {
+      "login": "revedtv",
+      "name": "RevedTV",
+      "aliases": [
+        "Rewi"
+      ]
+    },
+    {
+      "login": "eliasn97",
+      "name": "EliasN97",
+      "aliases": []
+    },
+    {
+      "login": "unsympathisch_tv",
+      "name": "unsympathischTV",
+      "aliases": []
+    },
+    {
+      "login": "stegi",
+      "name": "Stegi",
+      "aliases": []
+    },
+    {
+      "login": "paluten",
+      "name": "Paluten",
+      "aliases": []
+    },
+    {
+      "login": "zarbex",
+      "name": "Zarbex",
+      "aliases": []
+    },
+    {
+      "login": "noway4u_sir",
+      "name": "NoWay4u_Sir",
+      "aliases": [
+        "NoWay"
+      ]
+    },
+    {
+      "login": "tarik",
+      "name": "tarik",
+      "aliases": []
+    },
+    {
+      "login": "s1mple",
+      "name": "s1mple",
+      "aliases": [
+        "Simple"
+      ]
+    },
+    {
+      "login": "ohnepixel",
+      "name": "ohnePixel",
+      "aliases": []
+    },
+    {
+      "login": "n0thing",
+      "name": "n0thing",
+      "aliases": []
+    },
+    {
+      "login": "hiko",
+      "name": "Hiko",
+      "aliases": []
+    },
+    {
+      "login": "tenz",
+      "name": "TenZ",
+      "aliases": []
+    },
+    {
+      "login": "scump",
+      "name": "Scump",
+      "aliases": []
+    },
+    {
+      "login": "nadeshot",
+      "name": "Nadeshot",
+      "aliases": []
+    },
+    {
+      "login": "couragejd",
+      "name": "CouRageJD",
+      "aliases": [
+        "CouRage"
+      ]
+    },
+    {
+      "login": "cloakzy",
+      "name": "cloakzy",
+      "aliases": []
+    },
+    {
+      "login": "symfuhny",
+      "name": "Symfuhny",
+      "aliases": []
+    },
+    {
+      "login": "aydan",
+      "name": "Aydan",
+      "aliases": []
+    },
+    {
+      "login": "swagg",
+      "name": "Swagg",
+      "aliases": []
+    },
+    {
+      "login": "zlaner",
+      "name": "ZLaner",
+      "aliases": []
+    },
+    {
+      "login": "tommey",
+      "name": "Tommey",
+      "aliases": []
+    },
+    {
+      "login": "teepee",
+      "name": "TeePee",
+      "aliases": []
+    },
+    {
+      "login": "cizzorz",
+      "name": "Cizzorz",
+      "aliases": []
+    },
+    {
+      "login": "benjyfishy",
+      "name": "benjyfishy",
+      "aliases": []
+    },
+    {
+      "login": "mrsavage",
+      "name": "MrSavage",
+      "aliases": []
+    },
+    {
+      "login": "zayt",
+      "name": "Zayt",
+      "aliases": []
+    },
+    {
+      "login": "lachlan",
+      "name": "Lachlan",
+      "aliases": []
+    },
+    {
+      "login": "muselk",
+      "name": "Muselk",
+      "aliases": []
+    },
+    {
+      "login": "lazarbeam",
+      "name": "LazarBeam",
+      "aliases": [
+        "Lazar"
+      ]
+    },
+    {
+      "login": "fresh",
+      "name": "Fresh",
+      "aliases": []
+    },
+    {
+      "login": "loserfruit",
+      "name": "Loserfruit",
+      "aliases": []
+    },
+    {
+      "login": "bobbypoffgaming",
+      "name": "BobbyPoffGaming",
+      "aliases": []
+    },
+    {
+      "login": "chica",
+      "name": "Chica",
+      "aliases": []
+    },
+    {
+      "login": "shotzzy",
+      "name": "Shotzzy",
+      "aliases": []
+    },
+    {
+      "login": "yassuo",
+      "name": "Yassuo",
+      "aliases": []
+    },
+    {
+      "login": "imaqtpie",
+      "name": "imaqtpie",
+      "aliases": [
+        "Qtpie"
+      ]
+    },
+    {
+      "login": "doublelift",
+      "name": "Doublelift",
+      "aliases": []
+    },
+    {
+      "login": "sneaky",
+      "name": "Sneaky",
+      "aliases": []
+    },
+    {
+      "login": "faker",
+      "name": "Faker",
+      "aliases": [
+        "T1 Faker"
+      ]
+    },
+    {
+      "login": "caedrel",
+      "name": "Caedrel",
+      "aliases": []
+    },
+    {
+      "login": "thebausffs",
+      "name": "Thebausffs",
+      "aliases": [
+        "Baus"
+      ]
+    },
+    {
+      "login": "tarzaned",
+      "name": "Tarzaned",
+      "aliases": []
+    },
+    {
+      "login": "gorgc",
+      "name": "Gorgc",
+      "aliases": []
+    },
+    {
+      "login": "dendi",
+      "name": "Dendi",
+      "aliases": []
+    },
+    {
+      "login": "xop0",
+      "name": "xop0",
+      "aliases": []
+    },
+    {
+      "login": "forsen",
+      "name": "forsen",
+      "aliases": []
+    },
+    {
+      "login": "nmplol",
+      "name": "Nmplol",
+      "aliases": [
+        "Nick Polom"
+      ]
+    },
+    {
+      "login": "esfandtv",
+      "name": "EsfandTV",
+      "aliases": [
+        "Esfand"
+      ]
+    },
+    {
+      "login": "cdawgva",
+      "name": "CDawgVA",
+      "aliases": [
+        "CDawg"
+      ]
+    },
+    {
+      "login": "ironmouse",
+      "name": "ironmouse",
+      "aliases": []
+    },
+    {
+      "login": "kitboga",
+      "name": "Kitboga",
+      "aliases": []
+    },
+    {
+      "login": "emiru",
+      "name": "Emiru",
+      "aliases": []
+    },
+    {
+      "login": "quarterjade",
+      "name": "QuarterJade",
+      "aliases": []
+    },
+    {
+      "login": "fuslie",
+      "name": "fuslie",
+      "aliases": []
+    },
+    {
+      "login": "disguisedtoast",
+      "name": "Disguised Toast",
+      "aliases": [
+        "Toast"
+      ]
+    },
+    {
+      "login": "xchocobars",
+      "name": "xChocoBars",
+      "aliases": []
+    },
+    {
+      "login": "lilypichu",
+      "name": "LilyPichu",
+      "aliases": []
+    },
+    {
+      "login": "scarra",
+      "name": "scarra",
+      "aliases": []
+    },
+    {
+      "login": "jacksepticeye",
+      "name": "jacksepticeye",
+      "aliases": [
+        "Seán McLoughlin"
+      ]
+    },
+    {
+      "login": "markiplier",
+      "name": "Markiplier",
+      "aliases": []
+    },
+    {
+      "login": "dantdm",
+      "name": "DanTDM",
+      "aliases": []
+    },
+    {
+      "login": "technoblade",
+      "name": "Technoblade",
+      "aliases": [
+        "Techno"
+      ]
+    },
+    {
+      "login": "wilbursoot",
+      "name": "Wilbur Soot",
+      "aliases": [
+        "Wilbur"
+      ]
+    },
+    {
+      "login": "nihachu",
+      "name": "Niki",
+      "aliases": [
+        "Nihachu"
+      ]
+    },
+    {
+      "login": "jschlatt",
+      "name": "jschlatt",
+      "aliases": [
+        "Schlatt"
+      ]
+    },
+    {
+      "login": "fundy",
+      "name": "Fundy",
+      "aliases": []
+    },
+    {
+      "login": "badboyhalo",
+      "name": "BadBoyHalo",
+      "aliases": [
+        "BBH"
+      ]
+    },
+    {
+      "login": "skeppy",
+      "name": "Skeppy",
+      "aliases": []
+    },
+    {
+      "login": "callmecarson",
+      "name": "CallMeCarson",
+      "aliases": [
+        "Carson"
+      ]
+    },
+    {
+      "login": "pestily",
+      "name": "Pestily",
+      "aliases": []
+    },
+    {
+      "login": "sacriel",
+      "name": "Sacriel",
+      "aliases": []
+    },
+    {
+      "login": "lvndmark",
+      "name": "LVNDMARK",
+      "aliases": []
+    },
+    {
+      "login": "sardoche",
+      "name": "Sardoche",
+      "aliases": []
+    },
+    {
+      "login": "baiano",
+      "name": "Baiano",
+      "aliases": []
+    },
+    {
+      "login": "coringa",
+      "name": "Coringa",
+      "aliases": []
+    },
+    {
+      "login": "loud_coringa",
+      "name": "LOUD Coringa",
+      "aliases": []
+    },
+    {
+      "login": "yoda",
+      "name": "Yoda",
+      "aliases": []
+    },
+    {
+      "login": "nobru",
+      "name": "Nobru",
+      "aliases": []
+    },
+    {
+      "login": "cerol",
+      "name": "Cerol",
+      "aliases": []
+    },
+    {
+      "login": "jukes",
+      "name": "Jukes",
+      "aliases": []
+    },
+    {
+      "login": "tck10",
+      "name": "TCK10",
+      "aliases": []
+    },
+    {
+      "login": "tecnosh",
+      "name": "Tecnosh",
+      "aliases": []
+    },
+    {
+      "login": "mch_agg",
+      "name": "MCH AGG",
+      "aliases": []
+    },
+    {
+      "login": "rakin",
+      "name": "Rakin",
+      "aliases": []
+    },
+    {
+      "login": "shadoune666",
+      "name": "Shadoune666",
+      "aliases": [
+        "Shadoune"
+      ]
+    },
+    {
+      "login": "luzu",
+      "name": "Luzu",
+      "aliases": [
+        "LuzuGames"
+      ]
+    },
+    {
+      "login": "lolito",
+      "name": "Lolito",
+      "aliases": [
+        "Lolito FDEZ"
+      ]
+    },
+    {
+      "login": "nil_ojeda",
+      "name": "Nil Ojeda",
+      "aliases": []
+    },
+    {
+      "login": "german",
+      "name": "German Garmendia",
+      "aliases": []
+    },
+    {
+      "login": "tanizen",
+      "name": "Tanizen",
+      "aliases": []
+    }
+  ]
+}
