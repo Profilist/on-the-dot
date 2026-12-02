@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import type { Guess } from '../../../types/game'
 import { EASE, T_IN } from '../../../lib/motion'
 import { heatColor, MAX_GUESSES } from '../../../lib/score'
+import { Instructions } from './Instructions'
 
 interface GameBarProps {
   guesses: Guess[]
@@ -10,15 +11,32 @@ interface GameBarProps {
   inProgress: boolean
   onNewCategory: () => void
   helpOpen: boolean
-  onToggleHelp: () => void
+  onHelpChange: (open: boolean) => void
+  category: string
 }
 
 /**
  * Floating pill at the top: the mark, your four guesses as coloured pips,
  * a new-category control and help. It stays put while the page changes.
  */
-export function GameBar({ guesses, inProgress, onNewCategory, helpOpen, onToggleHelp }: GameBarProps) {
+export function GameBar({ guesses, inProgress, onNewCategory, helpOpen, onHelpChange, category }: GameBarProps) {
   const [confirming, setConfirming] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
+
+  // The help sheet closes on Escape or a press anywhere outside the bar.
+  useEffect(() => {
+    if (!helpOpen) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onHelpChange(false)
+    const onDown = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) onHelpChange(false)
+    }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onDown)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onDown)
+    }
+  }, [helpOpen, onHelpChange])
 
   useEffect(() => {
     if (!confirming) return
@@ -36,12 +54,13 @@ export function GameBar({ guesses, inProgress, onNewCategory, helpOpen, onToggle
   }
 
   return (
+    <div ref={rootRef} className="fixed inset-x-0 top-4 z-20 mx-auto flex w-max max-w-[calc(100%-2rem)] flex-col items-center sm:top-6">
     <motion.nav
       aria-label="Game"
       initial={{ opacity: 0, y: -8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: T_IN, ease: EASE }}
-      className="fixed inset-x-0 top-4 z-20 mx-auto flex w-max max-w-[calc(100%-2rem)] items-center gap-3 whitespace-nowrap rounded-full border border-line bg-paper/90 py-1 pl-4 pr-1 backdrop-blur-md sm:top-6 sm:gap-5"
+      className="flex items-center gap-3 whitespace-nowrap rounded-full border border-line bg-paper/90 py-1 pl-4 pr-1 backdrop-blur-md sm:gap-5"
     >
       <img src="/logo.svg" alt="On the Dot" className="h-[14px] w-auto sm:h-4" />
 
@@ -79,7 +98,7 @@ export function GameBar({ guesses, inProgress, onNewCategory, helpOpen, onToggle
         </button>
         <button
           type="button"
-          onClick={onToggleHelp}
+          onClick={() => onHelpChange(!helpOpen)}
           aria-expanded={helpOpen}
           aria-label="How to play"
           className={`inline-flex h-8 w-8 items-center justify-center rounded-full text-sm transition-colors duration-150 ease-dot ${
@@ -90,6 +109,25 @@ export function GameBar({ guesses, inProgress, onNewCategory, helpOpen, onToggle
         </button>
       </div>
     </motion.nav>
+
+    <AnimatePresence>
+      {helpOpen && (
+        <motion.div
+          key="help"
+          role="dialog"
+          aria-label="How to play"
+          initial={{ opacity: 0, y: -6, scale: 0.97, filter: 'blur(2px)' }}
+          animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+          exit={{ opacity: 0, y: -4, scale: 0.98, filter: 'blur(2px)' }}
+          transition={{ duration: 0.32, ease: EASE }}
+          style={{ transformOrigin: '50% 0' }}
+          className="absolute top-[calc(100%+8px)] w-[min(24rem,calc(100vw-2rem))] whitespace-normal rounded-2xl border border-line bg-paper p-4 text-sm leading-6 shadow-[0_12px_40px_rgb(0_0_0/0.08)]"
+        >
+          <Instructions category={category} />
+        </motion.div>
+      )}
+    </AnimatePresence>
+    </div>
   )
 }
 

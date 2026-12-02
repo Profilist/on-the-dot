@@ -1,12 +1,10 @@
 import { useState, useCallback, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { GuessInput } from './components/GuessInput'
-import { GuessHistory } from './components/GuessHistory'
+import { GuessSlots } from './components/GuessSlots'
 import { Board } from './components/Board'
 import { GameBar } from './components/GameBar'
-import { Instructions } from './components/Instructions'
 import { Finished } from './components/Finished'
-import { Footer } from '../../components/Footer'
 import { DottedBackground } from '../../components/DottedBackground'
 import { useSupabase, type Category } from '../../hooks/useSupabase'
 import { useGame } from '../../hooks/useGame'
@@ -172,7 +170,7 @@ export function GamePage() {
   const inProgress = hasGuesses && !gameState.isGameOver
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col items-center px-4">
+    <div className="relative flex min-h-dvh w-full flex-col px-4">
       <DottedBackground fade />
 
       <GameBar
@@ -180,10 +178,11 @@ export function GamePage() {
         inProgress={inProgress}
         onNewCategory={startNewGame}
         helpOpen={helpOpen}
-        onToggleHelp={() => setHelpOpen(o => !o)}
+        onHelpChange={setHelpOpen}
+        category={gameState.currentCategory}
       />
 
-      <main className="relative z-10 mx-auto w-full max-w-[34rem] pb-16 pt-24 sm:pt-32">
+      <main className="relative z-10 mx-auto flex w-full max-w-[60rem] flex-1 items-center pb-5 pt-[4.75rem] sm:pt-24 lg:pb-10">
         <AnimatePresence mode="wait">
           {!showResults ? (
             <motion.div
@@ -192,15 +191,18 @@ export function GamePage() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.35, ease: EASE }}
-              className="flex flex-col gap-8 sm:gap-10"
+              className="grid w-full grid-cols-1 gap-y-4 [grid-template-areas:'head'_'board'_'input'_'slots']
+                         lg:grid-cols-[minmax(0,21rem)_auto] lg:grid-rows-[auto_auto_1fr] lg:justify-between lg:gap-x-16 lg:gap-y-6
+                         lg:[grid-template-areas:'head_board'_'input_board'_'slots_board']"
             >
               <motion.header
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: T_IN, ease: EASE }}
+                className="[grid-area:head]"
               >
-                <p className="font-tech-mono text-sm text-mute">top 100</p>
-                <h1 className="mt-1 text-4xl font-medium leading-[1.05] tracking-[-0.02em] sm:text-5xl">
+                <p className="font-tech-mono text-xs text-mute sm:text-sm">top 100</p>
+                <h1 className="mt-0.5 text-3xl font-medium leading-[1.05] tracking-[-0.02em] [text-wrap:balance] sm:text-4xl lg:text-5xl">
                   {gameState.currentCategory}
                 </h1>
               </motion.header>
@@ -209,12 +211,13 @@ export function GamePage() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: T_IN, ease: EASE, delay: stagger(1) }}
+                className="[grid-area:input]"
               >
                 {gameState.isGameOver && hasSeenFinished ? (
                   <button
                     type="button"
                     onClick={() => setShowResults(true)}
-                    className="h-14 w-full rounded-2xl bg-ink text-lg text-white transition-colors duration-150 ease-dot hover:bg-black sm:h-16"
+                    className="h-13 w-full rounded-2xl bg-ink text-lg text-white transition-colors duration-150 ease-dot hover:bg-black sm:h-14"
                   >
                     see results
                   </button>
@@ -228,36 +231,29 @@ export function GamePage() {
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: T_IN, ease: EASE, delay: stagger(2) }}
+                className="[grid-area:slots]"
               >
-                <Board guesses={gameState.guesses} activeIndex={activeIndex} onActiveChange={handleActiveChange} />
-              </motion.div>
-
-              <AnimatePresence initial={false}>
-                {(helpOpen || !hasGuesses) && (
-                  <motion.div
-                    key="help"
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.45, ease: EASE }}
-                    className="overflow-hidden"
-                  >
-                    <Instructions category={gameState.currentCategory} />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              {hasGuesses && (
-                <GuessHistory
+                <GuessSlots
                   guesses={gameState.guesses}
                   score={score}
                   activeIndex={activeIndex}
                   onActiveChange={handleActiveChange}
                 />
-              )}
+              </motion.div>
+
+              {/* Sized from the viewport height, so the whole game fits on one screen. */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: T_IN, ease: EASE, delay: stagger(1) }}
+                className="w-[min(100%,max(15rem,calc(100dvh-26.5rem)))] justify-self-center [grid-area:board]
+                           lg:w-[min(34rem,max(20rem,calc(100dvh-12rem)))] lg:justify-self-end"
+              >
+                <Board guesses={gameState.guesses} activeIndex={activeIndex} onActiveChange={handleActiveChange} />
+              </motion.div>
             </motion.div>
           ) : (
             <motion.div
@@ -283,8 +279,6 @@ export function GamePage() {
           )}
         </AnimatePresence>
       </main>
-
-      <Footer className="relative z-10 mt-auto py-8" />
     </div>
   )
 }
