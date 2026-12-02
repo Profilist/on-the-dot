@@ -1,8 +1,8 @@
 /**
  * POST /functions/v1/guess: judge one guess against the hidden list.
  *
- * The clock is the server's: a guess arriving more than GUESS_SECONDS +
- * GUESS_GRACE_SECONDS after its clock started is a timeout whatever was typed,
+ * The clock is the server's: a guess arriving after its deadline plus
+ * network grace is a timeout whatever was typed,
  * and '' is a timeout. Concurrent submits are serialised by the conditional
  * commit; the loser gets the winner's result instead of a second guess.
  */

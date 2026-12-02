@@ -16,8 +16,10 @@
 
 export const LIST_SIZE = 100
 export const MAX_GUESSES = 4
-/** Per guess: the clock restarts for each one. */
+/** The visible countdown for each guess. */
 export const GUESS_SECONDS = 60
+/** Time to read the category before the first countdown starts. */
+export const FIRST_GUESS_HEAD_START_SECONDS = 5
 /** Allowance for network lag before the server rejects a late guess. */
 export const GUESS_GRACE_SECONDS = 3
 /** The day resets at 11:59 PM here (DST-aware). See puzzle_date_for() in SQL. */
@@ -89,7 +91,7 @@ export interface GuessResult {
    * hit this item. Null for non-hits or before anyone else has finished.
    */
   crowdPercent: number | null
-  /** Time from the guess's clock start to the server receiving it. */
+  /** Time from the beginning of the guess (including any head start) to receipt on the server. */
   elapsedMs: number
 }
 
@@ -113,6 +115,8 @@ export interface SessionState {
   score: number
   /** When the current guess's clock runs out. Null when untimed or finished. */
   guessDeadline: Instant | null
+  /** Seconds represented by a full clock ring, excluding the first guess's head start. */
+  guessClockSeconds?: number
   /** Server time at response, so the client can correct for clock skew. */
   serverNow: Instant
 }

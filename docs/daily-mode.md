@@ -1,8 +1,8 @@
 # Daily mode
 
-On The Dot is becoming a daily game: everyone plays the same category each day,
-once, against a 60-second clock per guess. This file is the spec that the
-parallel build tracks work from.
+On The Dot is becoming a daily game. Everyone plays the same category once a day,
+with a 60-second countdown and five extra seconds on the first guess. This file
+is the spec that the parallel build tracks work from.
 
 ## Decisions
 
@@ -13,8 +13,8 @@ parallel build tracks work from.
 | Cadence | One shared category a day, one play per player, puzzle number #1, #2… |
 | Reset | 11:59 PM New York time (DST-aware), one global reset. The minute early is intentional. |
 | Random play | The "new category" button is removed. |
-| Timer | 60 seconds per guess. A guess not sent in time is a ✕ (timeout). The clock is held on the server. A/B tested timed vs untimed. |
-| Category reveal | The category is hidden until you press Start, so nobody gets free thinking time. |
+| Timer | 65 seconds for the first guess and 60 for each later guess. The first ring holds full for five seconds while you read the category. A guess not sent in time is a ✕ (timeout). The clock is held on the server. A/B tested timed vs untimed. |
+| Category reveal | The category appears when you play today's puzzle. First-time players see How To Play before the clock starts. |
 | Anchor clue | "#100 has 4.2M followers", behind a "Show hint" button. The server sends it only when asked (POST /hint) and records the use: results show the share of players who used it, and the share text marks the score with 💡. Handwritten for lists with no number. |
 | Hits show their number | "#73 · 6.8M followers", to help players calibrate. |
 | Answers | Never sent to the browser before the game ends. Guesses are checked by edge functions. |
@@ -129,7 +129,7 @@ Owns: `supabase/functions/{today,start,hint,guess,reveal}/`, `supabase/functions
 Starts after A has a working local schema and seed.
 
 - Implement the four endpoints exactly as typed in `contracts.ts`.
-- The server holds the clock: `current_guess_started_at`, timeouts after `GUESS_SECONDS + GUESS_GRACE_SECONDS`, and a reload mid-guess keeps the clock running.
+- The server holds the clock using `current_guess_started_at`. The first deadline includes `FIRST_GUESS_HEAD_START_SECONDS`; network grace applies after each deadline. Reloading mid-guess keeps the same deadline.
 - One play per day (`sessions` unique key), variant by a stable hash of the anon id with a `TIMER_EXPERIMENT` env var, crowd tallies, miss log, anchor clue rendered from #100's metric when `anchor_clue` is null.
 - Streak = consecutive puzzle numbers played.
 
@@ -137,7 +137,7 @@ Starts after A has a working local schema and seed.
 Owns: `src/`. **Branch from `board-redesign`**, which has the current visual direction
 (flat, inked puzzle style). Keep to logic and new components; don't restyle the board.
 
-- Start screen (puzzle number, countdown, Start), category reveal, anchor clue behind a hint button, 60-second ring, timeout ✕, hits showing their number, no autocomplete (it would hand players the answers), resume after reload, results lock until `endsAt`, share text with the puzzle number, "new category" button removed.
+- Open the puzzle directly from the landing page. Reveal the category, put the anchor clue behind a hint button, and show a 60-second ring with a five-second hold on the first guess. Show timeout ✕ and hits with their rank. Omit autocomplete, resume after reload, lock results until `endsAt`, include the puzzle number in share text, and remove the "new category" button.
 - Results name only what you found. The reveal endpoint sends your hits (with crowd share and metric) and the crowd stats, never the rest of the list: other players are still on today's puzzle, and the answers would spread. It also sends `foundByRank`, the share of players who hit each rank (numbers only), so hovering any dot on the finished board says "12% of players found this" without naming it.
 - Results show `category.sourceNote` when present (e.g. "Data from Steam; not endorsed by Valve" with a link to Steam). Steam's API terms require it on any page showing Steam data.
 - Build against a mock implementing `contracts.ts` until C lands; swap in the real API behind one module.

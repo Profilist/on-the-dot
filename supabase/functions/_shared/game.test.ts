@@ -53,21 +53,28 @@ describe('settleTimeouts', () => {
   it('the default clock is the contract\'s', () => {
     expect(DEFAULT_CLOCK).toEqual({ guessSeconds: GUESS_SECONDS, graceSeconds: GUESS_GRACE_SECONDS })
   })
-  it('nothing due inside the grace window', () => {
-    const { added } = settleTimeouts(fresh(), at(33), CLOCK_30)
-    expect(added).toEqual([])
+  it('allows 65 seconds for the first guess and 60 for the next, even after an early guess', () => {
+    const state = fresh()
+    expect(guessDeadline(state, DEFAULT_CLOCK)).toEqual(at(65))
+    expect(settleTimeouts(state, at(64.9), DEFAULT_CLOCK).added).toEqual([])
+    const result = judgementToResult(judgeGuess('Taylor', list, []), 'Taylor', 0, 2000, null)
+    expect(guessDeadline(recordGuess(state, result, at(2)), DEFAULT_CLOCK)).toEqual(at(62))
   })
-  it('one timeout just past 30 + 3 seconds; the next clock starts at the visible deadline', () => {
-    const { state, added } = settleTimeouts(fresh(), at(33.5), CLOCK_30)
+  it('allows network grace on top of the first deadline', () => {
+    expect(settleTimeouts(fresh(), at(38), CLOCK_30).added).toEqual([])
+  })
+  it('the next clock starts at the first deadline, including the head start', () => {
+    const { state, added } = settleTimeouts(fresh(), at(38.5), CLOCK_30)
     expect(added).toHaveLength(1)
-    expect(added[0]).toMatchObject({ index: 0, outcome: 'timeout', text: '', elapsedMs: 30_000 })
-    expect(state.clockStartedAt).toEqual(at(30))
-    expect(guessDeadline(state, CLOCK_30)).toEqual(at(60))
+    expect(added[0]).toMatchObject({ index: 0, outcome: 'timeout', text: '', elapsedMs: 35_000 })
+    expect(state.clockStartedAt).toEqual(at(35))
+    expect(guessDeadline(state, CLOCK_30)).toEqual(at(65))
   })
   it('several timeouts for a player who left', () => {
-    const { state, added } = settleTimeouts(fresh(), at(64), CLOCK_30)
+    const { state, added } = settleTimeouts(fresh(), at(69), CLOCK_30)
     expect(added.map((g) => g.index)).toEqual([0, 1])
-    expect(state.clockStartedAt).toEqual(at(60))
+    expect(added.map((g) => g.elapsedMs)).toEqual([35_000, 30_000])
+    expect(state.clockStartedAt).toEqual(at(65))
   })
   it('finishes the game when all four ran out', () => {
     const { state, added } = settleTimeouts(fresh(), at(1000), DEFAULT_CLOCK)
@@ -80,7 +87,9 @@ describe('settleTimeouts', () => {
     expect(guessDeadline(fresh('untimed'), DEFAULT_CLOCK)).toBeNull()
   })
   it('respects a shortened clock', () => {
-    expect(settleTimeouts(fresh(), at(5.1), { guessSeconds: 2, graceSeconds: 3 }).added).toHaveLength(1)
+    const clock = { guessSeconds: 2, graceSeconds: 3 }
+    expect(guessDeadline(fresh(), clock)).toEqual(at(7))
+    expect(settleTimeouts(fresh(), at(10.1), clock).added).toHaveLength(1)
   })
 })
 

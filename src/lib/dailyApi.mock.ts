@@ -9,6 +9,7 @@
  * ?mock=no_puzzle | not_live | network to the URL.
  */
 import {
+  GUESS_GRACE_SECONDS,
   GUESS_SECONDS,
   MAX_GUESSES,
   type CategoryInfo,
@@ -196,7 +197,7 @@ interface MockSession {
 
 export function createMockApi(opts: MockOptions): DailyApi {
   const list = buildList()
-  const clock: ClockConfig = { guessSeconds: opts.guessSeconds, graceSeconds: 3 }
+  const clock: ClockConfig = { guessSeconds: opts.guessSeconds, graceSeconds: GUESS_GRACE_SECONDS }
   const sessions = new Map<string, MockSession>()
   const latency = opts.latencyMs ?? 250
   const PLAYERS = 1_284
@@ -237,6 +238,7 @@ export function createMockApi(opts: MockOptions): DailyApi {
       status: finished ? 'finished' : 'playing',
       score: s.play.score,
       guessDeadline: finished ? null : (guessDeadline(s.play, clock)?.toISOString() ?? null),
+      guessClockSeconds: clock.guessSeconds,
       serverNow: now.toISOString(),
     }
   }

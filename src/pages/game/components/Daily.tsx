@@ -110,18 +110,22 @@ export function ClockRing({
   paused: boolean
 }) {
   const now = useNow(100, !paused)
-  const left = msUntil(deadline, offsetMs, now) ?? 0
+  const remainingMs = msUntil(deadline, offsetMs, now) ?? 0
+  const totalMs = totalSeconds * 1000
+  // The first deadline includes time to read the category with the ring held full.
+  const holding = remainingMs > totalMs
+  const left = Math.min(remainingMs, totalMs)
   const seconds = secondsShown(left)
-  const fraction = Math.min(1, left / (totalSeconds * 1000))
+  const fraction = left / totalMs
   const low = fraction <= LOW_FRACTION
 
   // A soft tick for each of the last few seconds, once per second.
   const ticked = useRef<number | null>(null)
   useEffect(() => {
-    if (paused || seconds > TICK_SECONDS || seconds < 1 || ticked.current === seconds) return
+    if (paused || holding || seconds > TICK_SECONDS || seconds < 1 || ticked.current === seconds) return
     ticked.current = seconds
     playClockTick(seconds)
-  }, [seconds, paused])
+  }, [seconds, paused, holding])
 
   return (
     <span role="timer" aria-label={`${seconds} seconds left for this guess`} title={`${seconds}s left`} className="flex">

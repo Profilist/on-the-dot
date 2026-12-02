@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { GUESS_SECONDS } from '../../../../supabase/functions/_shared/contracts.ts'
+import { FIRST_GUESS_HEAD_START_SECONDS, GUESS_SECONDS } from '../../../../supabase/functions/_shared/contracts.ts'
 import { heatColor, MAX_GUESSES, MAX_SCORE } from '../../../lib/score'
 import { PITCH, TERMS } from '../../../lib/terms'
 
@@ -65,9 +65,10 @@ export function HelpModal({ open, onClose, timed }: HelpModalProps) {
             <p className="mt-1 text-xl font-medium leading-snug">{PITCH}</p>
 
             <ul className="mt-5 list-disc space-y-1.5 pl-5 text-base">
-              <li>One top 100 a day, the same for everyone. The category stays hidden until you press Start.</li>
+              <li>One top 100 a day, the same for everyone. The category appears when you start playing.</li>
               <li>
-                {MAX_GUESSES} guesses{timed ? <>, <Num>{GUESS_SECONDS}</Num> seconds each</> : null}. Each one lands on the board at its rank.
+                {MAX_GUESSES} guesses. Each one lands on the board at its rank.
+                {timed && <> The clock gives you <Num>{GUESS_SECONDS}</Num> seconds per guess, with <Num>{FIRST_GUESS_HEAD_START_SECONDS}</Num> extra seconds up front to read the category.</>}
               </li>
               <li>
                 You score the rank you hit: <Num>#92</Num> is <Num>92</Num> points. A perfect game is <Num>{MAX_SCORE}</Num>.

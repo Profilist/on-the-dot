@@ -47,6 +47,7 @@ export function toSessionState(
     status: finished ? 'finished' : 'playing',
     score: row.score,
     guessDeadline: finished ? null : (guessDeadline(state, clock)?.toISOString() ?? null),
+    guessClockSeconds: clock.guessSeconds,
     serverNow: now.toISOString(),
   }
 }

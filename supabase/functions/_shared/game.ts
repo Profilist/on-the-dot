@@ -6,6 +6,7 @@
  * vitest can import it.
  */
 import {
+  FIRST_GUESS_HEAD_START_SECONDS,
   GUESS_GRACE_SECONDS,
   GUESS_SECONDS,
   MAX_GUESSES,
@@ -53,7 +54,7 @@ export function buildGameList(items: ListItem[], offListNormalized: Iterable<str
 // ---------------------------------------------------------------------------
 
 export interface ClockConfig {
-  /** Seconds the player sees per guess (GUESS_SECONDS). */
+  /** Seconds the clock counts down for each guess (GUESS_SECONDS). */
   guessSeconds: number
   /** Extra seconds allowed for network lag before a guess counts as late. */
   graceSeconds: number
@@ -68,7 +69,7 @@ export interface PlayState {
   variant: TimerVariant
   guesses: GuessResult[]
   score: number
-  /** When the current guess's clock started; null once finished. */
+  /** When the current guess became available; null once finished. */
   clockStartedAt: Date | null
 }
 
@@ -76,10 +77,14 @@ export function isFinished(state: PlayState): boolean {
   return state.guesses.length >= MAX_GUESSES
 }
 
+function guessDurationMs(index: number, clock: ClockConfig): number {
+  return (clock.guessSeconds + (index === 0 ? FIRST_GUESS_HEAD_START_SECONDS : 0)) * 1000
+}
+
 /** The visible deadline for the current guess. Null when untimed or finished. */
 export function guessDeadline(state: PlayState, clock: ClockConfig): Date | null {
   if (state.variant !== 'timed' || isFinished(state) || state.clockStartedAt === null) return null
-  return new Date(state.clockStartedAt.getTime() + clock.guessSeconds * 1000)
+  return new Date(state.clockStartedAt.getTime() + guessDurationMs(state.guesses.length, clock))
 }
 
 export function timeoutResult(index: number, elapsedMs: number): GuessResult {
@@ -96,10 +101,9 @@ export function timeoutResult(index: number, elapsedMs: number): GuessResult {
 }
 
 /**
- * Records every timeout that is due (timed variant only): a guess whose clock
- * started more than guessSeconds + graceSeconds ago becomes a ✕. The next
- * clock starts at the previous one's visible deadline, so a player who left
- * for two minutes comes back to however many ✕ they would have seen.
+ * Records every timeout past its deadline plus network grace (timed only).
+ * The next guess begins at the previous one's deadline, so a player who
+ * leaves comes back to however many ✕ they would have seen.
  */
 export function settleTimeouts(
   state: PlayState,
@@ -109,16 +113,18 @@ export function settleTimeouts(
   if (state.variant !== 'timed' || state.clockStartedAt === null || isFinished(state)) {
     return { state, added: [] }
   }
-  const visibleMs = clock.guessSeconds * 1000
-  const limitMs = (clock.guessSeconds + clock.graceSeconds) * 1000
+  const nowMs = now.getTime()
+  const graceMs = clock.graceSeconds * 1000
   const guesses = [...state.guesses]
   const added: GuessResult[] = []
   let started = state.clockStartedAt.getTime()
-  while (guesses.length < MAX_GUESSES && now.getTime() - started > limitMs) {
-    const result = timeoutResult(guesses.length, visibleMs)
+  while (guesses.length < MAX_GUESSES) {
+    const durationMs = guessDurationMs(guesses.length, clock)
+    if (nowMs - started <= durationMs + graceMs) break
+    const result = timeoutResult(guesses.length, durationMs)
     guesses.push(result)
     added.push(result)
-    started += visibleMs
+    started += durationMs
   }
   if (added.length === 0) return { state, added }
   const finished = guesses.length >= MAX_GUESSES

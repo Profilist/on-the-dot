@@ -1,10 +1,10 @@
 /**
- * The daily loop: today → Start → four guesses against the server's clock →
+ * The daily loop: find or start today's session, play four guesses, then
  * reveal. The server is the truth for everything; this hook only asks it,
  * keeps the latest SessionState, and sends a timeout when the clock runs out.
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { PuzzleInfo, RevealResponse, SessionState } from '../../supabase/functions/_shared/contracts.ts'
+import type { RevealResponse, SessionState } from '../../supabase/functions/_shared/contracts.ts'
 import { asDailyError, getDailyApi, type DailyApi, type DailyApiError } from '../lib/dailyApi'
 import { clockOffsetMs, msUntil } from '../lib/clock'
 import { getAnonId, rememberVariant } from '../lib/player'
@@ -13,8 +13,7 @@ export type DailyView =
   | { kind: 'loading' }
   /** Nothing to play: no puzzle today, a stale tab, or the server unreachable on load. */
   | { kind: 'error'; error: DailyApiError }
-  /** Today's puzzle, not started: the Start screen. */
-  | { kind: 'start'; puzzle: PuzzleInfo }
+  | { kind: 'new-puzzle' }
   | { kind: 'game'; session: SessionState }
 
 /** A guess to call out (verdict toast, shake). `id` changes every time. */
@@ -28,11 +27,9 @@ export interface DailyGame {
   anonId: string
   /** Server clock minus ours, ms. */
   offsetMs: number
-  /** Start pressed, waiting for the server. */
-  starting: boolean
   /** A guess (or timeout) is in flight. */
   busy: boolean
-  /** The last start/guess failed but the game can go on (retry). */
+  /** The last in-game action failed but the game can go on. */
   actionError: DailyApiError | null
   lastEvent: GuessEvent | null
   /** The fourth guess landed during this visit (rather than a finished game being resumed). */
@@ -40,8 +37,6 @@ export interface DailyGame {
   reveal: RevealResponse | null
   revealError: DailyApiError | null
   reload: () => void
-  /** Resolves true once the category is revealed. */
-  start: () => Promise<boolean>
   /** Resolves true when the server took the guess. */
   guess: (text: string) => Promise<boolean>
   /** Asks the server for the hint (recorded as used). Resolves true once the clue is in. */
@@ -53,14 +48,13 @@ export interface DailyGame {
   retryReveal: () => void
 }
 
-export function useDailyGame(): DailyGame {
+export function useDailyGame(readyToPlay: boolean, onStarted: () => void): DailyGame {
   const [anonId] = useState(getAnonId)
   const apiRef = useRef<Promise<DailyApi>>(null)
   apiRef.current ??= getDailyApi()
 
   const [view, setView] = useState<DailyView>({ kind: 'loading' })
   const [offsetMs, setOffsetMs] = useState(0)
-  const [starting, setStarting] = useState(false)
   const [busy, setBusy] = useState(false)
   const [hinting, setHinting] = useState(false)
   const [actionError, setActionError] = useState<DailyApiError | null>(null)
@@ -71,6 +65,7 @@ export function useDailyGame(): DailyGame {
   const [revealTry, setRevealTry] = useState(0)
 
   const sessionRef = useRef<SessionState | null>(null)
+  const loadingRef = useRef(false)
   const busyRef = useRef(false)
   const eventId = useRef(0)
 
@@ -96,52 +91,43 @@ export function useDailyGame(): DailyGame {
   }, [])
 
   const load = useCallback(async () => {
+    if (loadingRef.current) return
+    loadingRef.current = true
     setView({ kind: 'loading' })
     setActionError(null)
     try {
       const res = await timed((api) => api.today({ anonId }), (r) => r.serverNow)
-      if (res.session) applySession(res.session, { announce: false })
-      else {
-        sessionRef.current = null
-        setView({ kind: 'start', puzzle: res.puzzle })
+      if (res.session) {
+        applySession(res.session, { announce: false })
+      } else {
+        const { session } = await timed(
+          (api) => api.start({ anonId, puzzleNo: res.puzzle.puzzleNo }),
+          (r) => r.session.serverNow,
+        )
+        applySession(session, { announce: false })
+        onStarted()
       }
     } catch (err) {
       setView({ kind: 'error', error: asDailyError(err) })
-    }
-  }, [anonId, timed, applySession])
-
-  // The first load; everything after it is driven by the player. (load is stable.)
-  useEffect(() => {
-    load()
-  }, [load])
-
-  const start = useCallback(async (): Promise<boolean> => {
-    if (view.kind !== 'start' || starting) return false
-    setStarting(true)
-    setActionError(null)
-    try {
-      const res = await timed(
-        (api) => api.start({ anonId, puzzleNo: view.puzzle.puzzleNo }),
-        (r) => r.session.serverNow,
-      )
-      applySession(res.session, { announce: false })
-      return true
-    } catch (err) {
-      const e = asDailyError(err)
-      if (e.code === 'puzzle_not_live' || e.code === 'no_puzzle_today') setView({ kind: 'error', error: e })
-      else setActionError(e)
-      return false
     } finally {
-      setStarting(false)
+      loadingRef.current = false
     }
-  }, [view, starting, anonId, timed, applySession])
+  }, [anonId, timed, applySession, onStarted])
+
+  // Keep the first clock from running behind the first-visit help dialog.
+  useEffect(() => {
+    if (readyToPlay) load()
+  }, [readyToPlay, load])
 
   const resync = useCallback(async () => {
     setActionError(null)
     try {
       const res = await timed((api) => api.today({ anonId }), (r) => r.serverNow)
       if (res.session) applySession(res.session, { announce: true })
-      else setView({ kind: 'start', puzzle: res.puzzle })
+      else {
+        sessionRef.current = null
+        setView({ kind: 'new-puzzle' })
+      }
     } catch (err) {
       setActionError(asDailyError(err))
     }
@@ -258,7 +244,6 @@ export function useDailyGame(): DailyGame {
     view,
     anonId,
     offsetMs,
-    starting,
     busy,
     actionError,
     lastEvent,
@@ -266,7 +251,6 @@ export function useDailyGame(): DailyGame {
     reveal,
     revealError,
     reload: load,
-    start,
     guess,
     showHint,
     hinting,

@@ -11,9 +11,8 @@ export function timerExperiment(): TimerExperiment {
 }
 
 /**
- * The per-guess clock: GUESS_SECONDS (60) + GUESS_GRACE_SECONDS (3) from the
- * contract. GUESS_SECONDS_OVERRIDE exists only so local integration tests can
- * shorten the clock; never set it in production.
+ * The countdown and network grace for each guess. GUESS_SECONDS_OVERRIDE
+ * shortens the countdown for local integration tests.
  */
 export function clockConfig(): ClockConfig {
   const override = Number(Deno.env.get('GUESS_SECONDS_OVERRIDE'))

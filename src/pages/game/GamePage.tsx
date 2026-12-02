@@ -1,37 +1,39 @@
 import { useState, useCallback, useEffect, type ReactNode } from 'react'
 import { motion, AnimatePresence, useAnimate, useReducedMotion } from 'framer-motion'
-import { GUESS_SECONDS, type PuzzleInfo, type SessionState } from '../../../supabase/functions/_shared/contracts.ts'
+import { GUESS_SECONDS, type SessionState } from '../../../supabase/functions/_shared/contracts.ts'
 import { GuessInput } from './components/GuessInput'
 import { GuessList } from './components/GuessList'
 import { Board } from './components/Board'
 import { Header } from './components/Header'
 import { HelpModal } from './components/Instructions'
 import { Finished } from './components/Finished'
-import { ClockRing, Hint, InlineError, NextPuzzleCountdown, Notice, PuzzleHeading } from './components/Daily'
+import { ClockRing, Hint, InlineError, Notice, PuzzleHeading } from './components/Daily'
 import { DottedBackground } from '../../components/DottedBackground'
 import { useDailyGame, type DailyGame, type GuessEvent } from '../../hooks/useDailyGame'
 import type { DailyApiError } from '../../lib/dailyApi'
 import { expectedVariant } from '../../lib/player'
 import { buildShareText, categoryTitle } from '../../lib/share'
 import { EASE, T_IN, stagger } from '../../lib/motion'
-import { hitRank, isRareFind, MAX_GUESSES } from '../../lib/score'
+import { hitRank, isRareFind } from '../../lib/score'
 import { playGuess, playHint, playReveal, startRiser } from '../../lib/sfx'
 
 /** How long a finished game's last dot sits on the board before the results come in. */
 const RESULTS_DELAY_MS = 1800
 
 export function GamePage() {
-  const game = useDailyGame()
-  const { view } = game
   // Like any daily puzzle, show how to play on the first visit.
-  const [helpOpen, setHelpOpen] = useState(() => {
+  const [needsIntro, setNeedsIntro] = useState(() => {
     try {
       return !localStorage.getItem('otd-seen-help')
     } catch {
       return false
     }
   })
+  const [helpOpen, setHelpOpen] = useState(false)
+  const game = useDailyGame(!needsIntro, playReveal)
+  const { view } = game
   const closeHelp = useCallback(() => {
+    setNeedsIntro(false)
     setHelpOpen(false)
     try {
       localStorage.setItem('otd-seen-help', '1')
@@ -57,18 +59,15 @@ export function GamePage() {
 
   let body: ReactNode
   let key: string
-  if (stale && (view.kind === 'start' || session?.status === 'finished')) {
+  if (view.kind === 'new-puzzle' || (stale && session?.status === 'finished')) {
     key = 'stale'
     body = <NewPuzzleNotice />
   } else if (view.kind === 'loading') {
     key = 'loading'
-    body = <p className="pt-[18vh] text-center text-[15px] text-mute" role="status">Loading today's puzzle…</p>
+    body = needsIntro ? null : <p className="pt-[18vh] text-center text-[15px] text-mute" role="status">Loading today's puzzle…</p>
   } else if (view.kind === 'error') {
     key = 'error'
     body = <ErrorNotice error={view.error} onRetry={game.reload} />
-  } else if (view.kind === 'start') {
-    key = 'start'
-    body = <StartScreen puzzle={view.puzzle} game={game} timed={timed} onElapsed={markStale} />
   } else if (view.session.status === 'finished' && (!game.finishedHere || resultsReady)) {
     key = 'results'
     body = (
@@ -114,85 +113,12 @@ export function GamePage() {
         </AnimatePresence>
       </main>
 
-      <HelpModal open={helpOpen} onClose={closeHelp} timed={timed} />
+      <HelpModal open={needsIntro || helpOpen} onClose={closeHelp} timed={timed} />
     </div>
   )
 }
 
 // ---------------------------------------------------------------------------
-
-/** Before Start: the day's number and date, but not its category. */
-function StartScreen({
-  puzzle,
-  game,
-  timed,
-  onElapsed,
-}: {
-  puzzle: PuzzleInfo
-  game: DailyGame
-  timed: boolean
-  onElapsed: () => void
-}) {
-  return (
-    <div className="flex w-full flex-col gap-4">
-      <motion.header initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: T_IN, ease: EASE }}>
-        <PuzzleHeading puzzle={puzzle} title="Today's top 100">
-          <p className="mt-2 text-[15px] leading-snug text-mute sm:text-base">The category drops when you press Start. Then find the least famous thing on the list.</p>
-        </PuzzleHeading>
-      </motion.header>
-
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: T_IN, ease: EASE, delay: stagger(1) }}
-      >
-        <button
-          type="button"
-          onClick={() => game.start().then(started => started && playReveal())}
-          disabled={game.starting}
-          className="h-12 w-full rounded-full bg-ink text-[17px] font-semibold text-white transition-opacity disabled:opacity-60 sm:h-13"
-        >
-          {game.starting ? 'Starting…' : 'Start'}
-        </button>
-        {game.actionError ? (
-          <InlineError message={errorLine(game.actionError)} />
-        ) : (
-          <p className="mt-2.5 text-center text-sm text-mute [text-wrap:balance]">
-            {timed ? (
-              <>
-                The clock starts with the category: <strong className="font-semibold text-ink">{GUESS_SECONDS} seconds</strong> a guess.
-              </>
-            ) : (
-              <>
-                {MAX_GUESSES} guesses. No clock. Make them count.
-              </>
-            )}
-          </p>
-        )}
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: T_IN, ease: EASE, delay: stagger(1) }}
-        className="mx-auto w-[min(100%,max(12.5rem,calc(100dvh-27rem)))]"
-      >
-        <Board guesses={[]} category={{ metricLabel: null, metricFormat: 'none' }} activeIndex={null} onActiveChange={noop} toast={null} />
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: T_IN, ease: EASE, delay: stagger(2) }}
-        className="text-center"
-      >
-        <NextPuzzleCountdown endsAt={puzzle.endsAt} offsetMs={game.offsetMs} onElapsed={onElapsed} />
-      </motion.div>
-    </div>
-  )
-}
-
-const noop = () => {}
 
 /** The game: the category and its clue, the input and clock, the board, your guesses. */
 function PlayView({ session, game }: { session: SessionState; game: DailyGame }) {
@@ -257,7 +183,13 @@ function PlayView({ session, game }: { session: SessionState; game: DailyGame })
           round={guesses.length}
           adornment={
             timed && playing && session.guessDeadline ? (
-              <ClockRing deadline={session.guessDeadline} offsetMs={game.offsetMs} totalSeconds={GUESS_SECONDS} paused={game.busy} />
+              <ClockRing
+                key={guesses.length}
+                deadline={session.guessDeadline}
+                offsetMs={game.offsetMs}
+                totalSeconds={session.guessClockSeconds ?? GUESS_SECONDS}
+                paused={game.busy}
+              />
             ) : undefined
           }
         />
