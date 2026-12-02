@@ -78,7 +78,7 @@ export function HelpModal({ open, onClose, timed }: HelpModalProps) {
               <li>
                 <Num>#90</Num>–<Num>99</Num> is <strong>{TERMS.onTheDot.toLowerCase()}</strong>. Exactly <Num>#100</Num> and you've <strong>dotted</strong> it.
               </li>
-              <li>Stuck? Peek at <Num>#100</Num> for a clue. Your share will show you peeked.</li>
+              <li>Stuck? Ask for a hint about <Num>#100</Num>. Your share will show you peeked.</li>
             </ul>
 
             <p className="mt-6 text-base font-bold">The closer to #100, the redder</p>

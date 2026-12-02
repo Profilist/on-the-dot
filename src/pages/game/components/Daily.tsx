@@ -11,24 +11,24 @@ import { useNow } from '../../../hooks/useNow'
 import { dotName, TERMS } from '../../../lib/terms'
 
 /**
- * The top of every daily screen: a small label ("DOT #12 · TUESDAY, DECEMBER 1",
- * short date on phones) set like the list headers, then the title.
+ * The top of every daily screen, set lightly: the puzzle and date on one small
+ * line ("Dot #12 · Tuesday, December 1"), then the title.
  */
 export function PuzzleHeading({ puzzle, title, children }: { puzzle: PuzzleInfo; title: string; children?: ReactNode }) {
-  const long = title.length > 24
+  const long = title.length > 22
   return (
     <>
-      <p className="text-[12px] font-semibold uppercase leading-none tracking-[0.08em] text-mute">
-        <span className="text-ink">{dotName(puzzle.puzzleNo)}</span>
-        <span aria-hidden className="mx-1">
-          ·
+      <p className="text-[13px]">
+        <span className="font-bold">{dotName(puzzle.puzzleNo)}</span>
+        <span className="text-mute">
+          {' · '}
+          <span className="hidden sm:inline">{puzzleDateLabel(puzzle.puzzleDate, 'long')}</span>
+          <span className="sm:hidden">{puzzleDateLabel(puzzle.puzzleDate, 'short')}</span>
         </span>
-        <span className="hidden sm:inline">{puzzleDateLabel(puzzle.puzzleDate, 'long')}</span>
-        <span className="sm:hidden">{puzzleDateLabel(puzzle.puzzleDate, 'short')}</span>
       </p>
       <h1
-        className={`mt-2.5 font-extrabold leading-[1.1] tracking-[-0.014em] [text-wrap:balance] ${
-          long ? 'text-[1.625rem] sm:text-[2.125rem]' : 'text-[2rem] sm:text-[2.5rem]'
+        className={`mt-1.5 font-extrabold leading-[1.05] tracking-[-0.02em] [text-wrap:balance] ${
+          long ? 'text-[1.75rem] sm:text-[2rem]' : 'text-[2rem] sm:text-[2.5rem]'
         }`}
       >
         {title}
@@ -39,45 +39,35 @@ export function PuzzleHeading({ puzzle, title, children }: { puzzle: PuzzleInfo;
 }
 
 /**
- * The anchor clue, kept behind a button: some players want the help, some
- * would rather go in blind. The server only sends the clue once asked, so
- * `clue` is null until then and using it is always recorded.
+ * The line under the title, with the #100 clue offered as a light aside
+ * ("Want a hint?") rather than a button. The server only sends the clue once
+ * asked, so `clue` is null until then and using it is always recorded.
  */
 export function Hint({ clue, loading, onShow }: { clue: string | null; loading: boolean; onShow: () => void }) {
-  const shown = clue !== null
   return (
-    <div className="mt-3 flex min-h-8 items-center">
+    <p className="mt-1.5 min-h-6 text-[15px] text-mute sm:text-base">
       <AnimatePresence mode="wait" initial={false}>
-        {shown ? (
-          <motion.p
-            key="clue"
-            initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.25 }}
-            className="flex items-start gap-2 text-[15px] font-medium leading-snug text-ink sm:text-base"
-          >
-            <TargetDot className="mt-[2px] h-4 w-4 sm:mt-[3px]" />
-            <span>
-              <span className="sr-only">Peek: </span>
-              {clue}
-            </span>
-          </motion.p>
+        {clue !== null ? (
+          <motion.span key="clue" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }}>
+            <span className="sr-only">Hint: </span>
+            Psst… <span className="text-ink">{clue}</span>
+          </motion.span>
         ) : (
-          <motion.button
-            key="button"
-            type="button"
-            onClick={onShow}
-            disabled={loading}
-            aria-busy={loading}
-            exit={{ opacity: 0, transition: { duration: 0.12 } }}
-            className="inline-flex h-8 items-center gap-2 rounded-full border border-line pl-2.5 pr-3.5 text-[14px] font-semibold text-ink transition-colors hover:bg-soft disabled:opacity-60"
-          >
-            <TargetDot className="h-3.5 w-3.5" />
-            {TERMS.peek}
-          </motion.button>
+          <motion.span key="ask" exit={{ opacity: 0, transition: { duration: 0.12 } }}>
+            Get as close to #100 as you can.{' '}
+            <button
+              type="button"
+              onClick={onShow}
+              disabled={loading}
+              aria-busy={loading}
+              className="font-medium text-ink underline decoration-dotted decoration-[1.5px] underline-offset-[3px] hover:decoration-solid disabled:opacity-60"
+            >
+              {TERMS.peek}
+            </button>
+          </motion.span>
         )}
       </AnimatePresence>
-    </div>
+    </p>
   )
 }
 
@@ -91,12 +81,15 @@ export function TargetDot({ className = 'h-4 w-4' }: { className?: string }) {
 }
 
 const LOW_SECONDS = 10
+const RING = 2 * Math.PI * 7
 
 /**
- * The per-guess clock: a bar that empties and the seconds left. It only shows
- * the server's deadline (corrected for clock skew); it never decides anything.
+ * The per-guess clock, kept small and quiet: a thin ring inside the guess
+ * field that empties as time runs down, turning the dot's red only for the
+ * last few seconds. It only shows the server's deadline (corrected for clock
+ * skew); it never decides anything.
  */
-export function GuessClock({
+export function ClockRing({
   deadline,
   offsetMs,
   totalSeconds,
@@ -115,19 +108,27 @@ export function GuessClock({
   const low = seconds <= LOW_SECONDS
 
   return (
-    <div className="mt-2.5 flex items-center gap-3" role="timer" aria-label={`${seconds} seconds left for this guess`}>
-      <div className="h-1 flex-1 overflow-hidden rounded-full bg-soft">
-        <div
-          className="h-full rounded-full"
-          style={{ width: `${fraction * 100}%`, background: low ? 'var(--color-dot)' : 'var(--color-ink)' }}
+    <span role="timer" aria-label={`${seconds} seconds left for this guess`} title={`${seconds}s left`} className="flex">
+      <svg viewBox="0 0 18 18" className="h-[18px] w-[18px] -rotate-90" aria-hidden>
+        <circle cx="9" cy="9" r="7" fill="none" stroke="var(--color-line)" strokeWidth="2" />
+        <circle
+          cx="9"
+          cy="9"
+          r="7"
+          fill="none"
+          stroke={low ? 'var(--color-dot)' : 'var(--color-mute)'}
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeDasharray={RING}
+          strokeDashoffset={RING * (1 - fraction)}
+          style={{ transition: 'stroke 0.4s ease' }}
         />
-      </div>
-      <span className={`w-9 text-right font-tech-mono text-[15px] tabular ${low ? 'text-dot' : 'text-ink'}`}>{seconds}s</span>
+      </svg>
       {/* Read out only at the marks that matter, not every second. */}
       <span className="sr-only" aria-live="polite">
         {seconds === 10 || seconds === 5 ? `${seconds} seconds left` : ''}
       </span>
-    </div>
+    </span>
   )
 }
 

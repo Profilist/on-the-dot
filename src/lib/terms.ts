@@ -14,8 +14,8 @@ export const TERMS = {
   tooFamous: 'Too famous',
   /** A hit that few of today's players found. */
   rareDot: 'Rare dot',
-  /** The #100 clue. Using it is a "peek"; a clean game is a "no peek". */
-  peek: 'Peek at #100',
+  /** Asks for the #100 clue. Using it is a "peek"; a clean game is a "no peek". */
+  peek: 'Want a hint?',
 } as const
 
 /** The day's puzzle: "Dot #142". */

@@ -7,7 +7,7 @@ import { Board } from './components/Board'
 import { Header } from './components/Header'
 import { HelpModal } from './components/Instructions'
 import { Finished } from './components/Finished'
-import { GuessClock, Hint, InlineError, NextPuzzleCountdown, Notice, PuzzleHeading } from './components/Daily'
+import { ClockRing, Hint, InlineError, NextPuzzleCountdown, Notice, PuzzleHeading } from './components/Daily'
 import { DottedBackground } from '../../components/DottedBackground'
 import { useDailyGame, type DailyGame, type GuessEvent } from '../../hooks/useDailyGame'
 import type { DailyApiError } from '../../lib/dailyApi'
@@ -254,10 +254,12 @@ function PlayView({ session, game }: { session: SessionState; game: DailyGame })
           pool={session.suggestionPool}
           exclude={guessed}
           round={guesses.length}
+          adornment={
+            timed && playing && session.guessDeadline ? (
+              <ClockRing deadline={session.guessDeadline} offsetMs={game.offsetMs} totalSeconds={GUESS_SECONDS} paused={game.busy} />
+            ) : undefined
+          }
         />
-        {timed && playing && session.guessDeadline && (
-          <GuessClock deadline={session.guessDeadline} offsetMs={game.offsetMs} totalSeconds={GUESS_SECONDS} paused={game.busy} />
-        )}
         {error && <InlineError message={errorLine(error)} onRetry={game.resync} />}
       </motion.div>
 
@@ -266,7 +268,7 @@ function PlayView({ session, game }: { session: SessionState; game: DailyGame })
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: T_IN, ease: EASE, delay: stagger(1) }}
-        className={`mx-auto ${timed ? 'w-[min(100%,max(12.5rem,calc(100dvh-33rem)))]' : 'w-[min(100%,max(12.5rem,calc(100dvh-31.5rem)))]'}`}
+        className="mx-auto w-[min(100%,max(12.5rem,calc(100dvh-31.5rem)))]"
       >
         <Board guesses={guesses} category={category} activeIndex={activeIndex} onActiveChange={setActiveIndex} toast={toast} />
       </motion.div>

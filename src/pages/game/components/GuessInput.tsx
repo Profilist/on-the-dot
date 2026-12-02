@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
 import { foldForSearch, suggest, type Suggestion } from '../../../lib/suggest'
 
 interface GuessInputProps {
@@ -14,6 +14,8 @@ interface GuessInputProps {
   exclude?: readonly string[]
   /** Changes with every guess the server records, so a timeout clears the field too. */
   round?: number
+  /** Something small shown inside the field, before the send button (the clock). */
+  adornment?: ReactNode
 }
 
 const LIMIT = 5
@@ -26,6 +28,7 @@ export function GuessInput({
   pool = [],
   exclude = [],
   round = 0,
+  adornment,
 }: GuessInputProps) {
   const [input, setInput] = useState('')
   const [open, setOpen] = useState(false)
@@ -131,26 +134,29 @@ export function GuessInput({
         disabled={disabled}
         readOnly={busy}
         placeholder={placeholder}
-        className="h-12 w-full rounded-full border-2 border-line bg-paper pl-5 pr-28 text-[17px] text-ink outline-none
+        className={`h-12 w-full rounded-full border-2 border-line bg-paper pl-5 ${adornment ? 'pr-36' : 'pr-28'} text-[17px] text-ink outline-none
                    transition-colors duration-150 placeholder:text-mute focus:border-ink
-                   disabled:cursor-not-allowed disabled:opacity-60 sm:h-13"
+                   disabled:cursor-not-allowed disabled:opacity-60 sm:h-13`}
       />
-      <button
-        type="submit"
-        disabled={!canSubmit}
-        className="absolute right-1.5 top-1/2 inline-flex h-9 -translate-y-1/2 items-center rounded-full bg-ink px-5 text-[15px] font-semibold text-white
-                   transition-opacity duration-150 disabled:opacity-20 sm:h-10"
-      >
-        {busy ? (
-          <span className="inline-flex items-center gap-1" aria-label="Checking">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white [animation-delay:120ms]" />
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white [animation-delay:240ms]" />
-          </span>
-        ) : (
-          'Submit'
-        )}
-      </button>
+      <div className="absolute right-1.5 top-1/2 flex -translate-y-1/2 items-center gap-2.5">
+        {adornment}
+        <button
+          type="submit"
+          disabled={!canSubmit}
+          className="inline-flex h-9 items-center rounded-full bg-ink px-5 text-[15px] font-semibold text-white
+                     transition-opacity duration-150 disabled:opacity-20 sm:h-10"
+        >
+          {busy ? (
+            <span className="inline-flex items-center gap-1" aria-label="Checking">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white [animation-delay:120ms]" />
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white [animation-delay:240ms]" />
+            </span>
+          ) : (
+            'Submit'
+          )}
+        </button>
+      </div>
 
       <ul
         id={listId}
