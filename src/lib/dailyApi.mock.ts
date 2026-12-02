@@ -320,6 +320,7 @@ export function createMockApi(opts: MockOptions): DailyApi {
       const players = histogram.reduce((a, b) => a + b, 0) || PLAYERS
       const found = new Set(s.play.guesses.filter((g) => g.outcome === 'hit').map((g) => g.rank))
       return {
+        foundByRank: Array.from({ length: 100 }, (_, i) => crowdShare(i + 1)),
         items: list.items.filter((item) => found.has(item.rank)).map((item) => ({
           rank: item.rank,
           title: item.title,

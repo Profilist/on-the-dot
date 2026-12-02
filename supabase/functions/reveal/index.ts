@@ -44,7 +44,12 @@ Deno.serve(
       ])
 
       const hitRanks = new Set(row.guesses.filter((g) => g.outcome === 'hit' && g.rank !== null).map((g) => g.rank))
+      const foundByRank = Array.from({ length: 100 }, () => 0)
+      for (const item of snapshot.list.items) {
+        foundByRank[item.rank - 1] += percent(tallies.get(item.id) ?? 0, stats.players) ?? 0
+      }
       return {
+        foundByRank,
         items: snapshot.list.items.filter((item) => hitRanks.has(item.rank)).map((item) => ({
           rank: item.rank,
           title: item.title,

@@ -84,6 +84,7 @@ export function Finished({ session, reveal, revealError, onRetryReveal, offsetMs
           activeIndex={activeIndex}
           onActiveChange={setActiveIndex}
           toast={null}
+          foundByRank={reveal?.foundByRank ?? null}
         />
       </motion.div>
 

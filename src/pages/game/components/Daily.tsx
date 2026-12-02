@@ -65,7 +65,7 @@ export function Hint({ clue, loading, onShow }: { clue: string | null; loading: 
               onClick={onShow}
               disabled={loading}
               aria-busy={loading}
-              className="font-medium text-ink underline decoration-dotted decoration-[1.5px] underline-offset-[3px] hover:decoration-solid disabled:opacity-60"
+              className="underline decoration-line decoration-dotted underline-offset-[3px] transition-colors hover:text-ink hover:decoration-ink disabled:opacity-60"
             >
               {TERMS.peek}
             </button>

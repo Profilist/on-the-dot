@@ -1,4 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { useState } from 'react'
 import type { CategoryInfo, GuessResult } from '../../../../supabase/functions/_shared/contracts.ts'
 import { EASE, T_UI } from '../../../lib/motion'
 import { heatColor, hitRank, isOnTheDot, isRareFind, ON_THE_DOT, verdictFor } from '../../../lib/score'
@@ -16,6 +17,12 @@ interface BoardProps {
   /** The guess whose dot is raised (hovered, focused or tapped). */
   activeIndex: number | null
   onActiveChange: (index: number | null) => void
+  /**
+   * Share of today's players who hit each rank (index 0 is #1), once the game
+   * is over. With it, hovering any empty dot says how many found that rank;
+   * the name stays hidden.
+   */
+  foundByRank?: number[] | null
   /** The guess to call out in a toast, and an id that changes per guess. */
   toast: { id: number; guess: Guess } | null
 }
@@ -29,7 +36,8 @@ const POP = [0.34, 1.56, 0.64, 1] as const
  * last dot. Each guess fills its dot in a warm colour: pale for the famous
  * picks, red once you are on the dot. Misses are not on the board.
  */
-export function Board({ guesses, category, activeIndex, onActiveChange, toast }: BoardProps) {
+export function Board({ guesses, category, activeIndex, onActiveChange, toast, foundByRank = null }: BoardProps) {
+  const [activeRank, setActiveRank] = useState<number | null>(null)
   const byRank = new Map<number, number>()
   guesses.forEach((g, i) => {
     const rank = hitRank(g)
@@ -41,7 +49,10 @@ export function Board({ guesses, category, activeIndex, onActiveChange, toast }:
   return (
     <div
       className="relative w-full select-none"
-      onPointerLeave={() => onActiveChange(null)}
+      onPointerLeave={() => {
+        onActiveChange(null)
+        setActiveRank(null)
+      }}
       role="group"
       aria-label="The top 100 board. #100, the dot, is the last one."
     >
@@ -70,7 +81,22 @@ export function Board({ guesses, category, activeIndex, onActiveChange, toast }:
                 style={{ animationDelay: dotted && row === 9 ? `${350 + col * 70}ms` : undefined }}
               >
                 {guessIndex === undefined ? (
-                  <EmptyDot rank={rank} row={row} col={col} />
+                  foundByRank ? (
+                    <CrowdDot
+                      rank={rank}
+                      row={row}
+                      col={col}
+                      found={foundByRank[rank - 1] ?? 0}
+                      active={activeRank === rank}
+                      dim={dimOthers}
+                      onActiveChange={r => {
+                        setActiveRank(r)
+                        if (r !== null) onActiveChange(null)
+                      }}
+                    />
+                  ) : (
+                    <EmptyDot rank={rank} row={row} col={col} />
+                  )
                 ) : (
                   <GuessDot
                     guess={guesses[guessIndex]}
@@ -79,7 +105,10 @@ export function Board({ guesses, category, activeIndex, onActiveChange, toast }:
                     col={col}
                     active={activeIndex === guessIndex}
                     dim={dimOthers && activeIndex !== guessIndex}
-                    onActiveChange={onActiveChange}
+                    onActiveChange={i => {
+                      onActiveChange(i)
+                      if (i !== null) setActiveRank(null)
+                    }}
                   />
                 )}
               </div>
@@ -111,12 +140,71 @@ function EmptyDot({ rank, row, col }: { rank: number; row: number; col: number }
   return (
     <span
       aria-hidden
-      className="dot-in block h-[6px] w-[6px] rounded-full sm:h-[7px] sm:w-[7px]"
+      className="dot-in block h-[5px] w-[5px] rounded-full sm:h-[6px] sm:w-[6px]"
       style={{
         animationDelay: `${delay}ms`,
-        background: rank >= ON_THE_DOT ? 'color-mix(in oklab, var(--color-dot) 48%, white)' : 'color-mix(in oklab, var(--color-faint) 82%, var(--color-mute))',
+        background: rank >= ON_THE_DOT ? 'color-mix(in oklab, var(--color-dot) 40%, white)' : 'var(--color-faint)',
       }}
     />
+  )
+}
+
+/**
+ * An empty dot on the finished board. The whole cell is the hover target (the
+ * dot itself is a few pixels); raising it says how many players found this
+ * rank today, never what it was.
+ */
+function CrowdDot({
+  rank,
+  row,
+  col,
+  found,
+  active,
+  dim,
+  onActiveChange,
+}: {
+  rank: number
+  row: number
+  col: number
+  found: number
+  active: boolean
+  dim: boolean
+  onActiveChange: (rank: number | null) => void
+}) {
+  const dx = col <= 1 ? 72 - col * 28 : col >= 8 ? -72 + (9 - col) * 28 : 0
+  const shown = useCountUp(Math.round(found), active)
+  return (
+    <>
+      <button
+        type="button"
+        aria-label={`#${rank}: ${found === 0 ? 'no one found it today' : `${formatPercent(found)} of players found it today`}`}
+        onPointerEnter={e => e.pointerType === 'mouse' && onActiveChange(rank)}
+        onClick={() => onActiveChange(active ? null : rank)}
+        onFocus={() => onActiveChange(rank)}
+        onBlur={() => onActiveChange(null)}
+        className="absolute inset-0 flex cursor-default items-center justify-center rounded-full outline-none transition-[opacity,scale] duration-200 ease-out focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
+        style={{ opacity: dim && !active ? 0.35 : 1, scale: active ? 1.6 : 1 }}
+      >
+        <EmptyDot rank={rank} row={row} col={col} />
+      </button>
+      <span
+        role="tooltip"
+        data-on={active}
+        className="raise pointer-events-none absolute bottom-[calc(100%+2px)] left-1/2 z-10 flex flex-col items-start gap-0.5 whitespace-nowrap rounded-md bg-ink px-3 py-2 text-left text-[13px] leading-5 text-white/70"
+        style={{ ['--dx' as string]: `${dx}px` }}
+      >
+        <strong className="font-tech-mono font-normal text-white tabular">#{rank}</strong>
+        <span>
+          {found === 0 ? (
+            'No one found this today'
+          ) : (
+            <>
+              <span className="tabular text-white">{found >= 1 ? `${shown}%` : formatPercent(found)}</span> of players found this
+            </>
+          )}
+        </span>
+      </span>
+    </>
   )
 }
 
@@ -144,7 +232,7 @@ function GuessDot({ guess, category, index, col, active, dim, onActiveChange }: 
         onClick={() => onActiveChange(active ? null : index)}
         onFocus={() => onActiveChange(index)}
         onBlur={() => onActiveChange(null)}
-        className="relative h-[64%] w-[64%] cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
+        className="relative h-[60%] w-[60%] cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
         style={{
           background: heatColor(rank),
           boxShadow: onDot ? '0 0 0 2.5px var(--color-paper), 0 0 0 4px var(--color-dot)' : undefined,

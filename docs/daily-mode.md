@@ -138,7 +138,7 @@ Owns: `src/`. **Branch from `board-redesign`**, which has the current visual dir
 (flat, inked puzzle style). Keep to logic and new components; don't restyle the board.
 
 - Start screen (puzzle number, countdown, Start), category reveal, anchor clue behind a hint button, 60-second ring, timeout ✕, hits showing their number, no autocomplete (it would hand players the answers), resume after reload, results lock until `endsAt`, share text with the puzzle number, "new category" button removed.
-- Results name only what you found. The reveal endpoint sends your hits (with crowd share and metric) and the crowd stats, never the rest of the list: other players are still on today's puzzle, and the answers would spread.
+- Results name only what you found. The reveal endpoint sends your hits (with crowd share and metric) and the crowd stats, never the rest of the list: other players are still on today's puzzle, and the answers would spread. It also sends `foundByRank`, the share of players who hit each rank (numbers only), so hovering any dot on the finished board says "12% of players found this" without naming it.
 - Results show `category.sourceNote` when present (e.g. "Data from Steam; not endorsed by Valve" with a link to Steam). Steam's API terms require it on any page showing Steam data.
 - Build against a mock implementing `contracts.ts` until C lands; swap in the real API behind one module.
 
