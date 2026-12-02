@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-02T06:36:56Z",
+  "rules": {
+    "repeatDays": 90,
+    "noSameFamilyOnConsecutiveDays": true,
+    "easyWeekdays": [
+      "Mon",
+      "Tue",
+      "Wed"
+    ],
+    "maxEasyDifficulty": 2,
+    "minDaysAhead": 30
+  },
+  "days": [
+    {
+      "date": "2026-12-03",
+      "weekday": "Thu",
+      "primary": {
+        "slug": "steam-most-played",
+        "family": "gaming",
+        "difficulty": 3,
+        "snapshot": "content/snapshots/steam-most-played/2026-12-02.json",
+        "refresh": true
+      },
+      "backup": null
+    }
+  ],
+  "warnings": [
+    "2026-12-03: no backup category fits the rules",
+    "2026-12-04: no category fits (family spacing, 90-day repeat rule); stopped planning. Add more snapshots to content/snapshots/.",
+    "only 1 day(s) scheduled ahead of 2026-12-02 (want at least 30); add categories or snapshots"
+  ]
+}

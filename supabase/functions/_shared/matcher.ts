@@ -1,12 +1,12 @@
 /**
- * Guess matching.
+ * Guess matching. Owned by track B (see docs/daily-mode.md).
  *
  * Pure TypeScript, no imports: used by the edge functions (Deno), the content
  * importer (Node) and, until the daily client ships, the old client.
  *
  * If normalizeTitle changes, the importer's renormalize step must be re-run.
  *
- * ## Rules
+ * ## Rules (docs/daily-mode.md, "Matching rules")
  *
  * 1. Exact: the guess equals an item's title or alias, compared by
  *    `compactTitle(normalizeTitle(…))`. If two items share that spelling the

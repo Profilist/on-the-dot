@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://playonthedot.com/schemas/snapshot.json",
+  "title": "On The Dot content snapshot",
+  "description": "One frozen top-100 list. Written by the pipeline (pipeline/), read by the importer. Twin of ContentSnapshot in supabase/functions/_shared/contracts.ts; keep them in step.",
+  "type": "object",
+  "required": ["category", "asOf", "sources", "items", "candidates", "review"],
+  "additionalProperties": false,
+  "properties": {
+    "category": {
+      "type": "object",
+      "required": ["slug", "displayName", "family", "metricLabel", "metricFormat", "difficulty"],
+      "additionalProperties": false,
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "displayName": { "type": "string", "minLength": 1 },
+        "family": { "type": "string", "minLength": 1 },
+        "metricLabel": { "type": ["string", "null"] },
+        "metricFormat": { "enum": ["compact", "currency_usd", "count", "year", "none"] },
+        "difficulty": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "sourceNote": { "type": "string" }
+      }
+    },
+    "asOf": { "type": "string", "format": "date-time" },
+    "sources": { "type": "array", "items": { "type": "string", "format": "uri" }, "minItems": 1 },
+    "items": {
+      "type": "array",
+      "minItems": 100,
+      "items": {
+        "type": "object",
+        "required": ["rank", "title", "metricValue", "aliases"],
+        "additionalProperties": false,
+        "properties": {
+          "rank": { "type": "integer", "minimum": 1, "maximum": 100 },
+          "title": { "type": "string", "minLength": 1 },
+          "metricValue": { "type": ["number", "null"] },
+          "aliases": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "minItems": 50,
+      "items": {
+        "type": "object",
+        "required": ["name", "metricValue"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "metricValue": { "type": ["number", "null"] }
+        }
+      }
+    },
+    "anchorClue": { "type": "string", "minLength": 1 },
+    "review": {
+      "type": "object",
+      "required": ["nearTies", "fuzzyCollisions", "approvedBy"],
+      "additionalProperties": false,
+      "properties": {
+        "nearTies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["ranks", "gapPercent"],
+            "additionalProperties": false,
+            "properties": {
+              "ranks": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
+              "gapPercent": { "type": "number" }
+            }
+          }
+        },
+        "fuzzyCollisions": {
+          "type": "array",
+          "items": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 2 }
+        },
+        "approvedBy": { "type": ["string", "null"] }
+      }
+    }
+  },
+  "if": { "properties": { "category": { "properties": { "metricFormat": { "const": "none" } } } } },
+  "then": { "required": ["anchorClue"] }
+}

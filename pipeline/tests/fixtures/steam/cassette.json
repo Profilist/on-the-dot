@@ -1,0 +1,2890 @@
+{
+ "GET https://api.steampowered.com/ISteamChartsService/GetGamesByConcurrentPlayers/v1/": {
+  "json": {
+   "response": {
+    "last_update": 1796193001,
+    "ranks": [
+     {
+      "appid": 730,
+      "concurrent_in_game": 479298,
+      "peak_in_game": 1118828,
+      "rank": 1
+     },
+     {
+      "appid": 570,
+      "concurrent_in_game": 421379,
+      "peak_in_game": 769365,
+      "rank": 2
+     },
+     {
+      "appid": 3419430,
+      "concurrent_in_game": 183882,
+      "peak_in_game": 192980,
+      "rank": 3
+     },
+     {
+      "appid": 4262460,
+      "concurrent_in_game": 148920,
+      "peak_in_game": 415394,
+      "rank": 4
+     },
+     {
+      "appid": 1422450,
+      "concurrent_in_game": 123237,
+      "peak_in_game": 183954,
+      "rank": 5
+     },
+     {
+      "appid": 440,
+      "concurrent_in_game": 97726,
+      "peak_in_game": 113643,
+      "rank": 6
+     },
+     {
+      "appid": 1172470,
+      "concurrent_in_game": 76103,
+      "peak_in_game": 228621,
+      "rank": 7
+     },
+     {
+      "appid": 431960,
+      "concurrent_in_game": 71872,
+      "peak_in_game": 109137,
+      "rank": 8
+     },
+     {
+      "appid": 2868840,
+      "concurrent_in_game": 67951,
+      "peak_in_game": 126319,
+      "rank": 9
+     },
+     {
+      "appid": 3240220,
+      "concurrent_in_game": 56989,
+      "peak_in_game": 117467,
+      "rank": 10
+     },
+     {
+      "appid": 5052450,
+      "concurrent_in_game": 56459,
+      "peak_in_game": 86241,
+      "rank": 11
+     },
+     {
+      "appid": 3678970,
+      "concurrent_in_game": 54340,
+      "peak_in_game": 66161,
+      "rank": 12
+     },
+     {
+      "appid": 1938090,
+      "concurrent_in_game": 53660,
+      "peak_in_game": 81613,
+      "rank": 13
+     },
+     {
+      "appid": 1091500,
+      "concurrent_in_game": 49258,
+      "peak_in_game": 79510,
+      "rank": 14
+     },
+     {
+      "appid": 359550,
+      "concurrent_in_game": 48584,
+      "peak_in_game": 92888,
+      "rank": 15
+     },
+     {
+      "appid": 3393110,
+      "concurrent_in_game": 47921,
+      "peak_in_game": 102635,
+      "rank": 16
+     },
+     {
+      "appid": 1174180,
+      "concurrent_in_game": 44512,
+      "peak_in_game": 83492,
+      "rank": 17
+     },
+     {
+      "appid": 438100,
+      "concurrent_in_game": 40575,
+      "peak_in_game": 55136,
+      "rank": 18
+     },
+     {
+      "appid": 230410,
+      "concurrent_in_game": 40520,
+      "peak_in_game": 63517,
+      "rank": 19
+     },
+     {
+      "appid": 2507950,
+      "concurrent_in_game": 40092,
+      "peak_in_game": 92057,
+      "rank": 20
+     },
+     {
+      "appid": 252490,
+      "concurrent_in_game": 40040,
+      "peak_in_game": 83599,
+      "rank": 21
+     },
+     {
+      "appid": 271590,
+      "concurrent_in_game": 39163,
+      "peak_in_game": 83157,
+      "rank": 22
+     },
+     {
+      "appid": 2767030,
+      "concurrent_in_game": 37926,
+      "peak_in_game": 59320,
+      "rank": 23
+     },
+     {
+      "appid": 4115450,
+      "concurrent_in_game": 37057,
+      "peak_in_game": 113881,
+      "rank": 24
+     },
+     {
+      "appid": 413150,
+      "concurrent_in_game": 35528,
+      "peak_in_game": 69232,
+      "rank": 25
+     },
+     {
+      "appid": 4348910,
+      "concurrent_in_game": 32152,
+      "peak_in_game": 60891,
+      "rank": 26
+     },
+     {
+      "appid": 1973530,
+      "concurrent_in_game": 30775,
+      "peak_in_game": 47427,
+      "rank": 27
+     },
+     {
+      "appid": 381210,
+      "concurrent_in_game": 30016,
+      "peak_in_game": 52309,
+      "rank": 28
+     },
+     {
+      "appid": 236390,
+      "concurrent_in_game": 29310,
+      "peak_in_game": 67094,
+      "rank": 29
+     },
+     {
+      "appid": 2357570,
+      "concurrent_in_game": 28734,
+      "peak_in_game": 42728,
+      "rank": 30
+     },
+     {
+      "appid": 578080,
+      "concurrent_in_game": 26836,
+      "peak_in_game": 723447,
+      "rank": 31
+     },
+     {
+      "appid": 1366800,
+      "concurrent_in_game": 24440,
+      "peak_in_game": 38405,
+      "rank": 32
+     },
+     {
+      "appid": 1086940,
+      "concurrent_in_game": 24020,
+      "peak_in_game": 41745,
+      "rank": 33
+     },
+     {
+      "appid": 1867240,
+      "concurrent_in_game": 23929,
+      "peak_in_game": 51195,
+      "rank": 34
+     },
+     {
+      "appid": 4162040,
+      "concurrent_in_game": 23843,
+      "peak_in_game": 29421,
+      "rank": 35
+     },
+     {
+      "appid": 322330,
+      "concurrent_in_game": 23042,
+      "peak_in_game": 51076,
+      "rank": 36
+     },
+     {
+      "appid": 322170,
+      "concurrent_in_game": 22034,
+      "peak_in_game": 49875,
+      "rank": 37
+     },
+     {
+      "appid": 3218350,
+      "concurrent_in_game": 21573,
+      "peak_in_game": 28035,
+      "rank": 38
+     },
+     {
+      "appid": 4530370,
+      "concurrent_in_game": 20642,
+      "peak_in_game": 60387,
+      "rank": 39
+     },
+     {
+      "appid": 108600,
+      "concurrent_in_game": 20529,
+      "peak_in_game": 32511,
+      "rank": 40
+     },
+     {
+      "appid": 250900,
+      "concurrent_in_game": 20141,
+      "peak_in_game": 39253,
+      "rank": 41
+     },
+     {
+      "appid": 289070,
+      "concurrent_in_game": 19917,
+      "peak_in_game": 33456,
+      "rank": 42
+     },
+     {
+      "appid": 1808500,
+      "concurrent_in_game": 19727,
+      "peak_in_game": 41592,
+      "rank": 43
+     },
+     {
+      "appid": 294100,
+      "concurrent_in_game": 19547,
+      "peak_in_game": 29533,
+      "rank": 44
+     },
+     {
+      "appid": 1203220,
+      "concurrent_in_game": 18694,
+      "peak_in_game": 60209,
+      "rank": 45
+     },
+     {
+      "appid": 105600,
+      "concurrent_in_game": 18395,
+      "peak_in_game": 33789,
+      "rank": 46
+     },
+     {
+      "appid": 394360,
+      "concurrent_in_game": 18366,
+      "peak_in_game": 37845,
+      "rank": 47
+     },
+     {
+      "appid": 1623730,
+      "concurrent_in_game": 18085,
+      "peak_in_game": 32553,
+      "rank": 48
+     },
+     {
+      "appid": 489830,
+      "concurrent_in_game": 18047,
+      "peak_in_game": 31019,
+      "rank": 49
+     },
+     {
+      "appid": 216150,
+      "concurrent_in_game": 17612,
+      "peak_in_game": 19946,
+      "rank": 50
+     },
+     {
+      "appid": 4623570,
+      "concurrent_in_game": 17088,
+      "peak_in_game": 19355,
+      "rank": 51
+     },
+     {
+      "appid": 4080220,
+      "concurrent_in_game": 16728,
+      "peak_in_game": 58292,
+      "rank": 52
+     },
+     {
+      "appid": 238960,
+      "concurrent_in_game": 16673,
+      "peak_in_game": 38868,
+      "rank": 53
+     },
+     {
+      "appid": 550,
+      "concurrent_in_game": 16392,
+      "peak_in_game": 27342,
+      "rank": 54
+     },
+     {
+      "appid": 2344520,
+      "concurrent_in_game": 16177,
+      "peak_in_game": 17938,
+      "rank": 55
+     },
+     {
+      "appid": 1905180,
+      "concurrent_in_game": 16119,
+      "peak_in_game": 30813,
+      "rank": 56
+     },
+     {
+      "appid": 304930,
+      "concurrent_in_game": 16092,
+      "peak_in_game": 18065,
+      "rank": 57
+     },
+     {
+      "appid": 221100,
+      "concurrent_in_game": 15783,
+      "peak_in_game": 40286,
+      "rank": 58
+     },
+     {
+      "appid": 1962700,
+      "concurrent_in_game": 15465,
+      "peak_in_game": 31708,
+      "rank": 59
+     },
+     {
+      "appid": 3932890,
+      "concurrent_in_game": 15449,
+      "peak_in_game": 33425,
+      "rank": 60
+     },
+     {
+      "appid": 1222670,
+      "concurrent_in_game": 15406,
+      "peak_in_game": 26828,
+      "rank": 61
+     },
+     {
+      "appid": 892970,
+      "concurrent_in_game": 15291,
+      "peak_in_game": 38373,
+      "rank": 62
+     },
+     {
+      "appid": 1245620,
+      "concurrent_in_game": 14874,
+      "peak_in_game": 26591,
+      "rank": 63
+     },
+     {
+      "appid": 1085660,
+      "concurrent_in_game": 14739,
+      "peak_in_game": 21686,
+      "rank": 64
+     },
+     {
+      "appid": 553850,
+      "concurrent_in_game": 13955,
+      "peak_in_game": 26036,
+      "rank": 65
+     },
+     {
+      "appid": 261550,
+      "concurrent_in_game": 13933,
+      "peak_in_game": 27104,
+      "rank": 66
+     },
+     {
+      "appid": 1142710,
+      "concurrent_in_game": 13677,
+      "peak_in_game": 26476,
+      "rank": 67
+     },
+     {
+      "appid": 4000,
+      "concurrent_in_game": 13655,
+      "peak_in_game": 28150,
+      "rank": 68
+     },
+     {
+      "appid": 39210,
+      "concurrent_in_game": 13172,
+      "peak_in_game": 20932,
+      "rank": 69
+     },
+     {
+      "appid": 2807960,
+      "concurrent_in_game": 13158,
+      "peak_in_game": 30246,
+      "rank": 70
+     },
+     {
+      "appid": 3321460,
+      "concurrent_in_game": 12574,
+      "peak_in_game": 23613,
+      "rank": 71
+     },
+     {
+      "appid": 3224770,
+      "concurrent_in_game": 12461,
+      "peak_in_game": 27030,
+      "rank": 72
+     },
+     {
+      "appid": 960090,
+      "concurrent_in_game": 12440,
+      "peak_in_game": 17064,
+      "rank": 73
+     },
+     {
+      "appid": 1281930,
+      "concurrent_in_game": 12088,
+      "peak_in_game": 25419,
+      "rank": 74
+     },
+     {
+      "appid": 2399830,
+      "concurrent_in_game": 12075,
+      "peak_in_game": 19696,
+      "rank": 75
+     },
+     {
+      "appid": 227300,
+      "concurrent_in_game": 11845,
+      "peak_in_game": 45402,
+      "rank": 76
+     },
+     {
+      "appid": 251570,
+      "concurrent_in_game": 11791,
+      "peak_in_game": 23041,
+      "rank": 77
+     },
+     {
+      "appid": 4356430,
+      "concurrent_in_game": 11762,
+      "peak_in_game": 23143,
+      "rank": 78
+     },
+     {
+      "appid": 1158310,
+      "concurrent_in_game": 11728,
+      "peak_in_game": 20147,
+      "rank": 79
+     },
+     {
+      "appid": 365670,
+      "concurrent_in_game": 11726,
+      "peak_in_game": 17252,
+      "rank": 80
+     },
+     {
+      "appid": 376210,
+      "concurrent_in_game": 11484,
+      "peak_in_game": 18725,
+      "rank": 81
+     },
+     {
+      "appid": 582660,
+      "concurrent_in_game": 11475,
+      "peak_in_game": 15483,
+      "rank": 82
+     },
+     {
+      "appid": 1203620,
+      "concurrent_in_game": 11399,
+      "peak_in_game": 29325,
+      "rank": 83
+     },
+     {
+      "appid": 4891320,
+      "concurrent_in_game": 11357,
+      "peak_in_game": 11367,
+      "rank": 84
+     },
+     {
+      "appid": 218620,
+      "concurrent_in_game": 11318,
+      "peak_in_game": 15512,
+      "rank": 85
+     },
+     {
+      "appid": 4126040,
+      "concurrent_in_game": 11280,
+      "peak_in_game": 20053,
+      "rank": 86
+     },
+     {
+      "appid": 1771300,
+      "concurrent_in_game": 11003,
+      "peak_in_game": 24330,
+      "rank": 87
+     },
+     {
+      "appid": 1364780,
+      "concurrent_in_game": 10629,
+      "peak_in_game": 28919,
+      "rank": 88
+     },
+     {
+      "appid": 2139460,
+      "concurrent_in_game": 10572,
+      "peak_in_game": 18929,
+      "rank": 89
+     },
+     {
+      "appid": 813780,
+      "concurrent_in_game": 10320,
+      "peak_in_game": 19964,
+      "rank": 90
+     },
+     {
+      "appid": 292030,
+      "concurrent_in_game": 10280,
+      "peak_in_game": 25767,
+      "rank": 91
+     },
+     {
+      "appid": 3241660,
+      "concurrent_in_game": 10258,
+      "peak_in_game": 28117,
+      "rank": 92
+     },
+     {
+      "appid": 1325860,
+      "concurrent_in_game": 10173,
+      "peak_in_game": 20037,
+      "rank": 93
+     },
+     {
+      "appid": 2183900,
+      "concurrent_in_game": 10110,
+      "peak_in_game": 17909,
+      "rank": 94
+     },
+     {
+      "appid": 1426210,
+      "concurrent_in_game": 10001,
+      "peak_in_game": 50583,
+      "rank": 95
+     },
+     {
+      "appid": 1623660,
+      "concurrent_in_game": 9928,
+      "peak_in_game": 10606,
+      "rank": 96
+     },
+     {
+      "appid": 583950,
+      "concurrent_in_game": 9753,
+      "peak_in_game": 10631,
+      "rank": 97
+     },
+     {
+      "appid": 252950,
+      "concurrent_in_game": 9718,
+      "peak_in_game": 25545,
+      "rank": 98
+     },
+     {
+      "appid": 2073620,
+      "concurrent_in_game": 9454,
+      "peak_in_game": 24528,
+      "rank": 99
+     },
+     {
+      "appid": 2246340,
+      "concurrent_in_game": 9365,
+      "peak_in_game": 19774,
+      "rank": 100
+     }
+    ]
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamChartsService/GetMostPlayedGames/v1/": {
+  "json": {
+   "response": {
+    "ranks": [
+     {
+      "appid": 730,
+      "last_week_rank": 1,
+      "peak_in_game": 1118828,
+      "rank": 1
+     },
+     {
+      "appid": 570,
+      "last_week_rank": 2,
+      "peak_in_game": 769365,
+      "rank": 2
+     },
+     {
+      "appid": 578080,
+      "last_week_rank": 3,
+      "peak_in_game": 723447,
+      "rank": 3
+     },
+     {
+      "appid": 431960,
+      "last_week_rank": 4,
+      "peak_in_game": 109137,
+      "rank": 4
+     },
+     {
+      "appid": 4262460,
+      "last_week_rank": 5,
+      "peak_in_game": 415394,
+      "rank": 5
+     },
+     {
+      "appid": 1422450,
+      "last_week_rank": 6,
+      "peak_in_game": 183954,
+      "rank": 6
+     },
+     {
+      "appid": 1172470,
+      "last_week_rank": 7,
+      "peak_in_game": 228621,
+      "rank": 7
+     },
+     {
+      "appid": 2868840,
+      "last_week_rank": 8,
+      "peak_in_game": 126319,
+      "rank": 8
+     },
+     {
+      "appid": 1938090,
+      "last_week_rank": 11,
+      "peak_in_game": 81613,
+      "rank": 9
+     },
+     {
+      "appid": 3240220,
+      "last_week_rank": 9,
+      "peak_in_game": 117467,
+      "rank": 10
+     },
+     {
+      "appid": 1091500,
+      "last_week_rank": 13,
+      "peak_in_game": 79510,
+      "rank": 11
+     },
+     {
+      "appid": 359550,
+      "last_week_rank": 18,
+      "peak_in_game": 86028,
+      "rank": 12
+     },
+     {
+      "appid": 1174180,
+      "last_week_rank": 20,
+      "peak_in_game": 83492,
+      "rank": 13
+     },
+     {
+      "appid": 236390,
+      "last_week_rank": 12,
+      "peak_in_game": 67094,
+      "rank": 14
+     },
+     {
+      "appid": 381210,
+      "last_week_rank": 15,
+      "peak_in_game": 52309,
+      "rank": 15
+     },
+     {
+      "appid": 322170,
+      "last_week_rank": 14,
+      "peak_in_game": 49875,
+      "rank": 16
+     },
+     {
+      "appid": 4115450,
+      "last_week_rank": 10,
+      "peak_in_game": 113881,
+      "rank": 17
+     },
+     {
+      "appid": 2767030,
+      "last_week_rank": 16,
+      "peak_in_game": 61255,
+      "rank": 18
+     },
+     {
+      "appid": 1973530,
+      "last_week_rank": 17,
+      "peak_in_game": 47427,
+      "rank": 19
+     },
+     {
+      "appid": 230410,
+      "last_week_rank": 22,
+      "peak_in_game": 63517,
+      "rank": 20
+     },
+     {
+      "appid": 2357570,
+      "last_week_rank": 23,
+      "peak_in_game": 42189,
+      "rank": 21
+     },
+     {
+      "appid": 250900,
+      "last_week_rank": 21,
+      "peak_in_game": 39253,
+      "rank": 22
+     },
+     {
+      "appid": 271590,
+      "last_week_rank": 19,
+      "peak_in_game": 83157,
+      "rank": 23
+     },
+     {
+      "appid": 413150,
+      "last_week_rank": 24,
+      "peak_in_game": 69232,
+      "rank": 24
+     },
+     {
+      "appid": 440,
+      "last_week_rank": 27,
+      "peak_in_game": 113643,
+      "rank": 25
+     },
+     {
+      "appid": 105600,
+      "last_week_rank": 28,
+      "peak_in_game": 33789,
+      "rank": 26
+     },
+     {
+      "appid": 227300,
+      "last_week_rank": 25,
+      "peak_in_game": 45402,
+      "rank": 27
+     },
+     {
+      "appid": 3393110,
+      "last_week_rank": 26,
+      "peak_in_game": 102635,
+      "rank": 28
+     },
+     {
+      "appid": 252490,
+      "last_week_rank": 29,
+      "peak_in_game": 83599,
+      "rank": 29
+     },
+     {
+      "appid": 4080220,
+      "last_week_rank": 39,
+      "peak_in_game": 58292,
+      "rank": 30
+     },
+     {
+      "appid": 2507950,
+      "last_week_rank": 32,
+      "peak_in_game": 92057,
+      "rank": 31
+     },
+     {
+      "appid": 438100,
+      "last_week_rank": 31,
+      "peak_in_game": 55136,
+      "rank": 32
+     },
+     {
+      "appid": 2807960,
+      "last_week_rank": 34,
+      "peak_in_game": 30246,
+      "rank": 33
+     },
+     {
+      "appid": 553850,
+      "last_week_rank": 35,
+      "peak_in_game": 26036,
+      "rank": 34
+     },
+     {
+      "appid": 550,
+      "last_week_rank": 36,
+      "peak_in_game": 27342,
+      "rank": 35
+     },
+     {
+      "appid": 322330,
+      "last_week_rank": 38,
+      "peak_in_game": 51076,
+      "rank": 36
+     },
+     {
+      "appid": 1867240,
+      "last_week_rank": 30,
+      "peak_in_game": 51195,
+      "rank": 37
+     },
+     {
+      "appid": 3241660,
+      "last_week_rank": 37,
+      "peak_in_game": 28117,
+      "rank": 38
+     },
+     {
+      "appid": 1086940,
+      "last_week_rank": 44,
+      "peak_in_game": 41745,
+      "rank": 39
+     },
+     {
+      "appid": 1203220,
+      "last_week_rank": 40,
+      "peak_in_game": 60209,
+      "rank": 40
+     },
+     {
+      "appid": 1808500,
+      "last_week_rank": 41,
+      "peak_in_game": 41592,
+      "rank": 41
+     },
+     {
+      "appid": 4348910,
+      "last_week_rank": 33,
+      "peak_in_game": 60891,
+      "rank": 42
+     },
+     {
+      "appid": 394360,
+      "last_week_rank": 42,
+      "peak_in_game": 37845,
+      "rank": 43
+     },
+     {
+      "appid": 284160,
+      "last_week_rank": 43,
+      "peak_in_game": 23440,
+      "rank": 44
+     },
+     {
+      "appid": 252950,
+      "last_week_rank": 50,
+      "peak_in_game": 25545,
+      "rank": 45
+     },
+     {
+      "appid": 1449850,
+      "last_week_rank": 45,
+      "peak_in_game": 16787,
+      "rank": 46
+     },
+     {
+      "appid": 108600,
+      "last_week_rank": 46,
+      "peak_in_game": 32511,
+      "rank": 47
+     },
+     {
+      "appid": 4000,
+      "last_week_rank": 53,
+      "peak_in_game": 28150,
+      "rank": 48
+     },
+     {
+      "appid": 489830,
+      "last_week_rank": 49,
+      "peak_in_game": 31019,
+      "rank": 49
+     },
+     {
+      "appid": 892970,
+      "last_week_rank": 48,
+      "peak_in_game": 38373,
+      "rank": 50
+     },
+     {
+      "appid": 3419430,
+      "last_week_rank": 52,
+      "peak_in_game": 192980,
+      "rank": 51
+     },
+     {
+      "appid": 1665460,
+      "last_week_rank": 54,
+      "peak_in_game": 17658,
+      "rank": 52
+     },
+     {
+      "appid": 1222670,
+      "last_week_rank": 51,
+      "peak_in_game": 26828,
+      "rank": 53
+     },
+     {
+      "appid": 4530370,
+      "last_week_rank": 58,
+      "peak_in_game": 60387,
+      "rank": 54
+     },
+     {
+      "appid": 3405690,
+      "last_week_rank": 57,
+      "peak_in_game": 20156,
+      "rank": 55
+     },
+     {
+      "appid": 1905180,
+      "last_week_rank": 59,
+      "peak_in_game": 30813,
+      "rank": 56
+     },
+     {
+      "appid": 292030,
+      "last_week_rank": 55,
+      "peak_in_game": 25767,
+      "rank": 57
+     },
+     {
+      "appid": 1426210,
+      "last_week_rank": 60,
+      "peak_in_game": 50583,
+      "rank": 58
+     },
+     {
+      "appid": 4126040,
+      "last_week_rank": 56,
+      "peak_in_game": 20053,
+      "rank": 59
+     },
+     {
+      "appid": 1245620,
+      "last_week_rank": 62,
+      "peak_in_game": 26591,
+      "rank": 60
+     },
+     {
+      "appid": 2483190,
+      "last_week_rank": 63,
+      "peak_in_game": 17559,
+      "rank": 61
+     },
+     {
+      "appid": 1364780,
+      "last_week_rank": 65,
+      "peak_in_game": 28919,
+      "rank": 62
+     },
+     {
+      "appid": 289070,
+      "last_week_rank": 68,
+      "peak_in_game": 33456,
+      "rank": 63
+     },
+     {
+      "appid": 1281930,
+      "last_week_rank": 71,
+      "peak_in_game": 25419,
+      "rank": 64
+     },
+     {
+      "appid": 238960,
+      "last_week_rank": 47,
+      "peak_in_game": 38868,
+      "rank": 65
+     },
+     {
+      "appid": 1366800,
+      "last_week_rank": 64,
+      "peak_in_game": 38405,
+      "rank": 66
+     },
+     {
+      "appid": 291550,
+      "last_week_rank": 69,
+      "peak_in_game": 12328,
+      "rank": 67
+     },
+     {
+      "appid": 1142710,
+      "last_week_rank": 66,
+      "peak_in_game": 26476,
+      "rank": 68
+     },
+     {
+      "appid": 3678970,
+      "last_week_rank": 61,
+      "peak_in_game": 66161,
+      "rank": 69
+     },
+     {
+      "appid": 960090,
+      "last_week_rank": 105,
+      "peak_in_game": 10637,
+      "rank": 70
+     },
+     {
+      "appid": 1030300,
+      "last_week_rank": 149,
+      "peak_in_game": 17247,
+      "rank": 71
+     },
+     {
+      "appid": 4162040,
+      "last_week_rank": 86,
+      "peak_in_game": 8599,
+      "rank": 72
+     },
+     {
+      "appid": 2183900,
+      "last_week_rank": 111,
+      "peak_in_game": 17909,
+      "rank": 73
+     },
+     {
+      "appid": 244210,
+      "last_week_rank": 80,
+      "peak_in_game": 13279,
+      "rank": 74
+     },
+     {
+      "appid": 3513350,
+      "last_week_rank": 72,
+      "peak_in_game": 7589,
+      "rank": 75
+     },
+     {
+      "appid": 1329410,
+      "last_week_rank": 67,
+      "peak_in_game": 15291,
+      "rank": 76
+     },
+     {
+      "appid": 221100,
+      "last_week_rank": 79,
+      "peak_in_game": 40286,
+      "rank": 77
+     },
+     {
+      "appid": 2300320,
+      "last_week_rank": 75,
+      "peak_in_game": 36218,
+      "rank": 78
+     },
+     {
+      "appid": 1623730,
+      "last_week_rank": 73,
+      "peak_in_game": 32553,
+      "rank": 79
+     },
+     {
+      "appid": 1203620,
+      "last_week_rank": 70,
+      "peak_in_game": 29325,
+      "rank": 80
+     },
+     {
+      "appid": 294100,
+      "last_week_rank": 82,
+      "peak_in_game": 29533,
+      "rank": 81
+     },
+     {
+      "appid": 1962700,
+      "last_week_rank": -1,
+      "peak_in_game": 31708,
+      "rank": 82
+     },
+     {
+      "appid": 1942280,
+      "last_week_rank": 74,
+      "peak_in_game": 18631,
+      "rank": 83
+     },
+     {
+      "appid": 3527290,
+      "last_week_rank": 76,
+      "peak_in_game": 14675,
+      "rank": 84
+     },
+     {
+      "appid": 261550,
+      "last_week_rank": 84,
+      "peak_in_game": 27104,
+      "rank": 85
+     },
+     {
+      "appid": 813780,
+      "last_week_rank": 83,
+      "peak_in_game": 19964,
+      "rank": 86
+     },
+     {
+      "appid": 3321460,
+      "last_week_rank": 78,
+      "peak_in_game": 23613,
+      "rank": 87
+     },
+     {
+      "appid": 714010,
+      "last_week_rank": 87,
+      "peak_in_game": 6036,
+      "rank": 88
+     },
+     {
+      "appid": 594650,
+      "last_week_rank": 90,
+      "peak_in_game": 23610,
+      "rank": 89
+     },
+     {
+      "appid": 1085660,
+      "last_week_rank": 85,
+      "peak_in_game": 21453,
+      "rank": 90
+     },
+     {
+      "appid": 2073620,
+      "last_week_rank": 88,
+      "peak_in_game": 24528,
+      "rank": 91
+     },
+     {
+      "appid": 3224770,
+      "last_week_rank": 104,
+      "peak_in_game": 8149,
+      "rank": 92
+     },
+     {
+      "appid": 2073850,
+      "last_week_rank": 91,
+      "peak_in_game": 14183,
+      "rank": 93
+     },
+     {
+      "appid": 1158310,
+      "last_week_rank": 81,
+      "peak_in_game": 20147,
+      "rank": 94
+     },
+     {
+      "appid": 739630,
+      "last_week_rank": 77,
+      "peak_in_game": 11813,
+      "rank": 95
+     },
+     {
+      "appid": 251570,
+      "last_week_rank": 89,
+      "peak_in_game": 23041,
+      "rank": 96
+     },
+     {
+      "appid": 4356430,
+      "last_week_rank": 112,
+      "peak_in_game": 23143,
+      "rank": 97
+     },
+     {
+      "appid": 3932890,
+      "last_week_rank": 92,
+      "peak_in_game": 33425,
+      "rank": 98
+     },
+     {
+      "appid": 2246340,
+      "last_week_rank": 93,
+      "peak_in_game": 19774,
+      "rank": 99
+     },
+     {
+      "appid": 1551360,
+      "last_week_rank": 101,
+      "peak_in_game": 14951,
+      "rank": 100
+     }
+    ],
+    "rollup_date": 1796083200
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=10": {
+  "json": {
+   "response": {
+    "player_count": 5335,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1030300": {
+  "json": {
+   "response": {
+    "player_count": 8733,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=105600": {
+  "json": {
+   "response": {
+    "player_count": 18359,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1063730": {
+  "json": {
+   "response": {
+    "player_count": 117,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=107410": {
+  "json": {
+   "response": {
+    "player_count": 2941,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1085660": {
+  "json": {
+   "response": {
+    "player_count": 14470,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=108600": {
+  "json": {
+   "response": {
+    "player_count": 20194,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1086940": {
+  "json": {
+   "response": {
+    "player_count": 24020,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1091500": {
+  "json": {
+   "response": {
+    "player_count": 48959,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1097150": {
+  "json": {
+   "response": {
+    "player_count": 190,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1142710": {
+  "json": {
+   "response": {
+    "player_count": 13677,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1144200": {
+  "json": {
+   "response": {
+    "player_count": 4228,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1145360": {
+  "json": {
+   "response": {
+    "player_count": 3482,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1149460": {
+  "json": {
+   "response": {
+    "player_count": 1565,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1150690": {
+  "json": {
+   "response": {
+    "player_count": 285,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1158310": {
+  "json": {
+   "response": {
+    "player_count": 11728,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1172470": {
+  "json": {
+   "response": {
+    "player_count": 75529,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1172620": {
+  "json": {
+   "response": {
+    "player_count": 2492,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1174180": {
+  "json": {
+   "response": {
+    "player_count": 44385,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1196590": {
+  "json": {
+   "response": {
+    "player_count": 898,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1203220": {
+  "json": {
+   "response": {
+    "player_count": 18496,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1203620": {
+  "json": {
+   "response": {
+    "player_count": 11133,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1222670": {
+  "json": {
+   "response": {
+    "player_count": 15406,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1229490": {
+  "json": {
+   "response": {
+    "player_count": 1618,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1238810": {
+  "json": {
+   "response": {
+    "player_count": 4663,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1238840": {
+  "json": {
+   "response": {
+    "player_count": 4900,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1240440": {
+  "json": {
+   "response": {
+    "player_count": 1036,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1245620": {
+  "json": {
+   "response": {
+    "player_count": 14792,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1259420": {
+  "json": {
+   "response": {
+    "player_count": 2068,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1284210": {
+  "json": {
+   "response": {
+    "player_count": 2023,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1293830": {
+  "json": {
+   "response": {
+    "player_count": 1193,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1326470": {
+  "json": {
+   "response": {
+    "player_count": 3145,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1364780": {
+  "json": {
+   "response": {
+    "player_count": 10629,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1366540": {
+  "json": {
+   "response": {
+    "player_count": 2074,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1422450": {
+  "body": "{\"response\":{\"result\":42}}",
+  "status": 404
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1426210": {
+  "json": {
+   "response": {
+    "player_count": 9850,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1449850": {
+  "json": {
+   "response": {
+    "player_count": 9192,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1462040": {
+  "json": {
+   "response": {
+    "player_count": 3710,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1517290": {
+  "json": {
+   "response": {
+    "player_count": 655,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1551360": {
+  "json": {
+   "response": {
+    "player_count": 5665,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1593500": {
+  "json": {
+   "response": {
+    "player_count": 2048,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1599340": {
+  "json": {
+   "response": {
+    "player_count": 3619,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1623660": {
+  "json": {
+   "response": {
+    "player_count": 9929,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1623730": {
+  "json": {
+   "response": {
+    "player_count": 18052,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1659040": {
+  "json": {
+   "response": {
+    "player_count": 1932,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1665460": {
+  "json": {
+   "response": {
+    "player_count": 7457,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1677740": {
+  "json": {
+   "response": {
+    "player_count": 669,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1716740": {
+  "json": {
+   "response": {
+    "player_count": 2339,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1771300": {
+  "json": {
+   "response": {
+    "player_count": 10933,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1774580": {
+  "json": {
+   "response": {
+    "player_count": 717,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1782210": {
+  "json": {
+   "response": {
+    "player_count": 482,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1794680": {
+  "json": {
+   "response": {
+    "player_count": 1586,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1808500": {
+  "json": {
+   "response": {
+    "player_count": 19468,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1817070": {
+  "json": {
+   "response": {
+    "player_count": 2594,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1817190": {
+  "json": {
+   "response": {
+    "player_count": 645,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1818450": {
+  "json": {
+   "response": {
+    "player_count": 1033,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1857950": {
+  "json": {
+   "response": {
+    "player_count": 384,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1867240": {
+  "json": {
+   "response": {
+    "player_count": 23503,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1888930": {
+  "json": {
+   "response": {
+    "player_count": 1444,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1903340": {
+  "json": {
+   "response": {
+    "player_count": 2190,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1919590": {
+  "json": {
+   "response": {
+    "player_count": 319,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1938090": {
+  "json": {
+   "response": {
+    "player_count": 53660,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1942280": {
+  "json": {
+   "response": {
+    "player_count": 8537,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1962700": {
+  "json": {
+   "response": {
+    "player_count": 15465,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1966720": {
+  "json": {
+   "response": {
+    "player_count": 2007,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1973530": {
+  "json": {
+   "response": {
+    "player_count": 30775,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2001120": {
+  "json": {
+   "response": {
+    "player_count": 3068,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=203770": {
+  "json": {
+   "response": {
+    "player_count": 590,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2050650": {
+  "json": {
+   "response": {
+    "player_count": 4796,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2073620": {
+  "json": {
+   "response": {
+    "player_count": 9442,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2073850": {
+  "json": {
+   "response": {
+    "player_count": 7567,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2124490": {
+  "json": {
+   "response": {
+    "player_count": 1351,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2139460": {
+  "json": {
+   "response": {
+    "player_count": 10554,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=216150": {
+  "json": {
+   "response": {
+    "player_count": 17708,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2183900": {
+  "json": {
+   "response": {
+    "player_count": 10110,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=218620": {
+  "json": {
+   "response": {
+    "player_count": 11281,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=221100": {
+  "json": {
+   "response": {
+    "player_count": 15719,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2215430": {
+  "json": {
+   "response": {
+    "player_count": 3461,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2246340": {
+  "json": {
+   "response": {
+    "player_count": 9352,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=227300": {
+  "json": {
+   "response": {
+    "player_count": 11754,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2300320": {
+  "json": {
+   "response": {
+    "player_count": 8271,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=230410": {
+  "json": {
+   "response": {
+    "player_count": 40393,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2322010": {
+  "json": {
+   "response": {
+    "player_count": 1558,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2344520": {
+  "json": {
+   "response": {
+    "player_count": 16177,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2357570": {
+  "json": {
+   "response": {
+    "player_count": 27820,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2358720": {
+  "json": {
+   "response": {
+    "player_count": 6932,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=236390": {
+  "json": {
+   "response": {
+    "player_count": 29310,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=236850": {
+  "json": {
+   "response": {
+    "player_count": 4734,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2379780": {
+  "json": {
+   "response": {
+    "player_count": 5392,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=238960": {
+  "json": {
+   "response": {
+    "player_count": 16667,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=239140": {
+  "json": {
+   "response": {
+    "player_count": 2379,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2399830": {
+  "json": {
+   "response": {
+    "player_count": 12075,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=240": {
+  "json": {
+   "response": {
+    "player_count": 1241,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=242760": {
+  "json": {
+   "response": {
+    "player_count": 1491,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=244210": {
+  "json": {
+   "response": {
+    "player_count": 4302,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2483190": {
+  "json": {
+   "response": {
+    "player_count": 7486,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2507950": {
+  "json": {
+   "response": {
+    "player_count": 39470,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=250900": {
+  "json": {
+   "response": {
+    "player_count": 19957,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=251570": {
+  "json": {
+   "response": {
+    "player_count": 11731,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=252490": {
+  "json": {
+   "response": {
+    "player_count": 39921,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=252950": {
+  "json": {
+   "response": {
+    "player_count": 9959,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=255710": {
+  "json": {
+   "response": {
+    "player_count": 5250,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=261550": {
+  "json": {
+   "response": {
+    "player_count": 13884,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2669320": {
+  "json": {
+   "response": {
+    "player_count": 1048,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2694490": {
+  "json": {
+   "response": {
+    "player_count": 6921,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=271590": {
+  "json": {
+   "response": {
+    "player_count": 38571,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=275850": {
+  "json": {
+   "response": {
+    "player_count": 5030,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2767030": {
+  "json": {
+   "response": {
+    "player_count": 38545,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2807960": {
+  "json": {
+   "response": {
+    "player_count": 12959,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=281990": {
+  "json": {
+   "response": {
+    "player_count": 9156,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=284160": {
+  "json": {
+   "response": {
+    "player_count": 8596,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2868840": {
+  "json": {
+   "response": {
+    "player_count": 67526,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2881650": {
+  "json": {
+   "response": {
+    "player_count": 345,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=289070": {
+  "json": {
+   "response": {
+    "player_count": 19917,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=291550": {
+  "json": {
+   "response": {
+    "player_count": 6171,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=292030": {
+  "json": {
+   "response": {
+    "player_count": 10251,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=294100": {
+  "json": {
+   "response": {
+    "player_count": 19547,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=304930": {
+  "json": {
+   "response": {
+    "player_count": 16092,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=3097560": {
+  "json": {
+   "response": {
+    "player_count": 371,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=3164500": {
+  "json": {
+   "response": {
+    "player_count": 4200,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=3218350": {
+  "json": {
+   "response": {
+    "player_count": 21573,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=322170": {
+  "json": {
+   "response": {
+    "player_count": 21762,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=322330": {
+  "json": {
+   "response": {
+    "player_count": 22513,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=3224770": {
+  "json": {
+   "response": {
+    "player_count": 12461,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=3240220": {
+  "json": {
+   "response": {
+    "player_count": 56989,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=3241660": {
+  "json": {
+   "response": {
+    "player_count": 9975,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=3321460": {
+  "json": {
+   "response": {
+    "player_count": 12574,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=3393110": {
+  "json": {
+   "response": {
+    "player_count": 35910,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=3405690": {
+  "json": {
+   "response": {
+    "player_count": 8353,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=3419430": {
+  "json": {
+   "response": {
+    "player_count": 183700,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=346110": {
+  "json": {
+   "response": {
+    "player_count": 8950,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=3513350": {
+  "json": {
+   "response": {
+    "player_count": 4020,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=3527290": {
+  "json": {
+   "response": {
+    "player_count": 6959,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=359550": {
+  "json": {
+   "response": {
+    "player_count": 47923,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=3678970": {
+  "json": {
+   "response": {
+    "player_count": 54234,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=376210": {
+  "json": {
+   "response": {
+    "player_count": 11427,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=381210": {
+  "json": {
+   "response": {
+    "player_count": 30016,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=391540": {
+  "json": {
+   "response": {
+    "player_count": 586,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=39210": {
+  "json": {
+   "response": {
+    "player_count": 12893,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=3932890": {
+  "json": {
+   "response": {
+    "player_count": 15449,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=394360": {
+  "json": {
+   "response": {
+    "player_count": 18347,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=4000": {
+  "json": {
+   "response": {
+    "player_count": 13655,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=4080220": {
+  "json": {
+   "response": {
+    "player_count": 16535,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=4115450": {
+  "json": {
+   "response": {
+    "player_count": 36740,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=4126040": {
+  "json": {
+   "response": {
+    "player_count": 11280,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=413150": {
+  "json": {
+   "response": {
+    "player_count": 35504,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=4162040": {
+  "json": {
+   "response": {
+    "player_count": 23843,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=4262460": {
+  "json": {
+   "response": {
+    "player_count": 148920,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=427520": {
+  "json": {
+   "response": {
+    "player_count": 8831,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=4348910": {
+  "json": {
+   "response": {
+    "player_count": 31902,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=4356430": {
+  "json": {
+   "response": {
+    "player_count": 11654,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=438100": {
+  "json": {
+   "response": {
+    "player_count": 40575,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=440": {
+  "json": {
+   "response": {
+    "player_count": 97702,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=444090": {
+  "json": {
+   "response": {
+    "player_count": 381,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=4530370": {
+  "json": {
+   "response": {
+    "player_count": 20607,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=4623570": {
+  "json": {
+   "response": {
+    "player_count": 17065,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=4891320": {
+  "json": {
+   "response": {
+    "player_count": 11357,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=489830": {
+  "json": {
+   "response": {
+    "player_count": 18290,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=5052450": {
+  "json": {
+   "response": {
+    "player_count": 55691,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=526870": {
+  "json": {
+   "response": {
+    "player_count": 7749,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=548430": {
+  "json": {
+   "response": {
+    "player_count": 3285,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=550": {
+  "json": {
+   "response": {
+    "player_count": 16075,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=552990": {
+  "json": {
+   "response": {
+    "player_count": 5900,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=553850": {
+  "json": {
+   "response": {
+    "player_count": 13759,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=570": {
+  "json": {
+   "response": {
+    "player_count": 421379,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=578080": {
+  "json": {
+   "response": {
+    "player_count": 26385,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=582010": {
+  "json": {
+   "response": {
+    "player_count": 7101,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=582660": {
+  "json": {
+   "response": {
+    "player_count": 11475,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=583950": {
+  "json": {
+   "response": {
+    "player_count": 9753,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=594650": {
+  "json": {
+   "response": {
+    "player_count": 2907,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=620": {
+  "json": {
+   "response": {
+    "player_count": 663,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=632360": {
+  "json": {
+   "response": {
+    "player_count": 6289,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=646570": {
+  "json": {
+   "response": {
+    "player_count": 4742,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=648800": {
+  "json": {
+   "response": {
+    "player_count": 2983,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=714010": {
+  "json": {
+   "response": {
+    "player_count": 3362,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=730": {
+  "json": {
+   "response": {
+    "player_count": 476451,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=739630": {
+  "json": {
+   "response": {
+    "player_count": 5056,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=813780": {
+  "json": {
+   "response": {
+    "player_count": 10464,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=892970": {
+  "json": {
+   "response": {
+    "player_count": 15291,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=8930": {
+  "json": {
+   "response": {
+    "player_count": 8111,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=945360": {
+  "json": {
+   "response": {
+    "player_count": 2310,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=960090": {
+  "json": {
+   "response": {
+    "player_count": 12440,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=975370": {
+  "json": {
+   "response": {
+    "player_count": 415,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=976730": {
+  "json": {
+   "response": {
+    "player_count": 2777,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=990080": {
+  "json": {
+   "response": {
+    "player_count": 6207,
+    "result": 1
+   }
+  },
+  "status": 200
+ },
+ "GET https://store.steampowered.com/api/appdetails?appids=1329410&filters=basic%2Cgenres": {
+  "json": {
+   "1329410": {
+    "success": false
+   }
+  },
+  "status": 200
+ }
+}
