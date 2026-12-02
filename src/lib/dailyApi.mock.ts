@@ -5,10 +5,11 @@
  * small fake list. State lives in memory, so a reload starts over.
  *
  * Knobs (env): VITE_MOCK_VARIANT=timed|untimed (default timed),
- * VITE_MOCK_GUESS_SECONDS (default 30). For the error screens, add
+ * VITE_MOCK_GUESS_SECONDS (default GUESS_SECONDS). For the error screens, add
  * ?mock=no_puzzle | not_live | network to the URL.
  */
 import {
+  GUESS_SECONDS,
   MAX_GUESSES,
   type CategoryInfo,
   type GuessResult,
@@ -56,7 +57,7 @@ export function mockOptionsFromEnv(): MockOptions {
   }
   return {
     variant: env.VITE_MOCK_VARIANT === 'untimed' ? 'untimed' : 'timed',
-    guessSeconds: Number.isFinite(seconds) && seconds > 0 ? seconds : 30,
+    guessSeconds: Number.isFinite(seconds) && seconds > 0 ? seconds : GUESS_SECONDS,
     failWith,
   }
 }

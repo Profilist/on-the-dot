@@ -7,11 +7,11 @@ import { Board } from './components/Board'
 import { Header } from './components/Header'
 import { HelpModal } from './components/Instructions'
 import { Finished } from './components/Finished'
-import { GuessClock, InlineError, NextPuzzleCountdown, Notice, PuzzleLine, TargetDot } from './components/Daily'
+import { GuessClock, Hint, InlineError, NextPuzzleCountdown, Notice, PuzzleHeading } from './components/Daily'
 import { DottedBackground } from '../../components/DottedBackground'
 import { useDailyGame, type DailyGame, type GuessEvent } from '../../hooks/useDailyGame'
 import type { DailyApiError } from '../../lib/dailyApi'
-import { expectedVariant } from '../../lib/player'
+import { expectedVariant, hintWasShown, rememberHintShown } from '../../lib/player'
 import { buildShareText, categoryTitle } from '../../lib/share'
 import { EASE, T_IN, stagger } from '../../lib/motion'
 import { hitRank, MAX_GUESSES } from '../../lib/score'
@@ -133,11 +133,9 @@ function StartScreen({
   return (
     <div className="flex w-full flex-col gap-4">
       <motion.header initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: T_IN, ease: EASE }}>
-        <PuzzleLine puzzle={puzzle} />
-        <h1 className="mt-1.5 text-[2rem] font-extrabold leading-[1.05] tracking-[-0.02em] [text-wrap:balance] sm:text-[2.5rem]">
-          Today's top 100
-        </h1>
-        <p className="mt-1.5 text-[15px] text-mute sm:text-base">The category is a secret until you press Start.</p>
+        <PuzzleHeading puzzle={puzzle} title="Today's top 100">
+          <p className="mt-2 text-[15px] leading-snug text-mute sm:text-base">The category is a secret until you press Start.</p>
+        </PuzzleHeading>
       </motion.header>
 
       <motion.div
@@ -156,11 +154,10 @@ function StartScreen({
         {game.actionError ? (
           <InlineError message={errorLine(game.actionError)} />
         ) : (
-          <p className="mt-2.5 text-center text-sm text-mute">
+          <p className="mt-2.5 text-center text-sm text-mute [text-wrap:balance]">
             {timed ? (
               <>
-                You get <strong className="font-semibold text-ink">{GUESS_SECONDS} seconds</strong> per guess. The clock starts with the
-                category.
+                You get <strong className="font-semibold text-ink">{GUESS_SECONDS} seconds</strong> per guess, starting with the category.
               </>
             ) : (
               <>
@@ -227,22 +224,20 @@ function PlayView({ session, game }: { session: SessionState; game: DailyGame })
     [guesses],
   )
   const error = game.actionError
+  const [hintShown, setHintShown] = useState(() => hintWasShown(session.sessionId))
+  const showHint = () => {
+    setHintShown(true)
+    rememberHintShown(session.sessionId)
+    // Tapping the button took focus (and a phone's keyboard) from the field: give it back.
+    if (playing) document.getElementById('guess')?.focus({ preventScroll: true })
+  }
 
   return (
     <div className="flex w-full flex-col gap-4">
       <motion.header initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: T_IN, ease: EASE }}>
-        <PuzzleLine puzzle={session.puzzle} />
-        <h1
-          className={`mt-1.5 font-extrabold leading-[1.05] tracking-[-0.02em] [text-wrap:balance] ${
-            title.length > 22 ? 'text-[1.75rem] sm:text-[2rem]' : 'text-[2rem] sm:text-[2.5rem]'
-          }`}
-        >
-          {title}
-        </h1>
-        <p className="mt-2 flex items-start gap-2 text-[15px] font-semibold leading-snug sm:text-base">
-          <TargetDot className="mt-[3px] h-4 w-4" />
-          <span>{session.anchorClue}</span>
-        </p>
+        <PuzzleHeading puzzle={session.puzzle} title={title}>
+          <Hint clue={session.anchorClue} shown={hintShown} onShow={showHint} />
+        </PuzzleHeading>
       </motion.header>
 
       <motion.div

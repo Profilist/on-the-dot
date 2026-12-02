@@ -11,7 +11,7 @@ export function timerExperiment(): TimerExperiment {
 }
 
 /**
- * The per-guess clock: GUESS_SECONDS (30) + GUESS_GRACE_SECONDS (3) from the
+ * The per-guess clock: GUESS_SECONDS (60) + GUESS_GRACE_SECONDS (3) from the
  * contract. GUESS_SECONDS_OVERRIDE exists only so local integration tests can
  * shorten the clock; never set it in production.
  */

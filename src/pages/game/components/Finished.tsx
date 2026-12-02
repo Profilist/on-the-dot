@@ -8,7 +8,7 @@ import { asOfLabel } from '../../../lib/clock'
 import { categoryTitle, splitSteamCredit, STEAM_URL } from '../../../lib/share'
 import { EASE, T_IN, stagger } from '../../../lib/motion'
 import { Board } from './Board'
-import { InlineError, NextPuzzleCountdown, PuzzleLine, TargetDot } from './Daily'
+import { InlineError, NextPuzzleCountdown, PuzzleHeading, TargetDot } from './Daily'
 
 interface FinishedProps {
   session: SessionState
@@ -58,10 +58,7 @@ export function Finished({ session, reveal, revealError, onRetryReveal, offsetMs
   return (
     <div className="flex w-full flex-col gap-6">
       <motion.header {...rise(0)}>
-        <PuzzleLine puzzle={session.puzzle} />
-        <h1 className="mt-1.5 text-[1.75rem] font-extrabold leading-[1.05] tracking-[-0.02em] [text-wrap:balance] sm:text-[2rem]">
-          {categoryTitle(category.displayName)}
-        </h1>
+        <PuzzleHeading puzzle={session.puzzle} title={categoryTitle(category.displayName)} />
       </motion.header>
 
       <motion.section {...rise(1)} aria-label="Your score" className="text-center">

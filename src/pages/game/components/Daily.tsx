@@ -4,21 +4,75 @@
  * to play.
  */
 import { useEffect, useRef, type ReactNode } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import type { PuzzleInfo } from '../../../../supabase/functions/_shared/contracts.ts'
 import { formatCountdown, msUntil, puzzleDateLabel, secondsShown } from '../../../lib/clock'
 import { useNow } from '../../../hooks/useNow'
 
-/** "No. 12 · Tuesday, December 1" (short date on phones). */
-export function PuzzleLine({ puzzle }: { puzzle: PuzzleInfo }) {
+/**
+ * The top of every daily screen: a small label ("NO. 12 · TUESDAY, DECEMBER 1",
+ * short date on phones) set like the list headers, then the title.
+ */
+export function PuzzleHeading({ puzzle, title, children }: { puzzle: PuzzleInfo; title: string; children?: ReactNode }) {
+  const long = title.length > 24
   return (
-    <p className="text-[13px]">
-      <span className="font-bold">No. {puzzle.puzzleNo}</span>
-      <span className="text-mute">
-        {' · '}
+    <>
+      <p className="text-[12px] font-semibold uppercase leading-none tracking-[0.08em] text-mute">
+        <span className="text-ink">No. {puzzle.puzzleNo}</span>
+        <span aria-hidden className="mx-1">
+          ·
+        </span>
         <span className="hidden sm:inline">{puzzleDateLabel(puzzle.puzzleDate, 'long')}</span>
         <span className="sm:hidden">{puzzleDateLabel(puzzle.puzzleDate, 'short')}</span>
-      </span>
-    </p>
+      </p>
+      <h1
+        className={`mt-2.5 font-extrabold leading-[1.1] tracking-[-0.014em] [text-wrap:balance] ${
+          long ? 'text-[1.625rem] sm:text-[2.125rem]' : 'text-[2rem] sm:text-[2.5rem]'
+        }`}
+      >
+        {title}
+      </h1>
+      {children}
+    </>
+  )
+}
+
+/**
+ * The anchor clue, kept behind a button: some players want the help, some
+ * would rather go in blind.
+ */
+export function Hint({ clue, shown, onShow }: { clue: string; shown: boolean; onShow: () => void }) {
+  return (
+    <div className="mt-3 flex min-h-8 items-center">
+      <AnimatePresence mode="wait" initial={false}>
+        {shown ? (
+          <motion.p
+            key="clue"
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25 }}
+            className="flex items-start gap-2 text-[15px] font-medium leading-snug text-ink sm:text-base"
+          >
+            <TargetDot className="mt-[2px] h-4 w-4 sm:mt-[3px]" />
+            <span>
+              <span className="sr-only">Hint: </span>
+              {clue}
+            </span>
+          </motion.p>
+        ) : (
+          <motion.button
+            key="button"
+            type="button"
+            onClick={onShow}
+            exit={{ opacity: 0, transition: { duration: 0.12 } }}
+            className="inline-flex h-8 items-center gap-2 rounded-full border border-line pl-2.5 pr-3.5 text-[14px] font-semibold text-ink transition-colors hover:bg-soft"
+          >
+            <TargetDot className="h-3.5 w-3.5" />
+            Show hint
+          </motion.button>
+        )}
+      </AnimatePresence>
+    </div>
   )
 }
 
@@ -57,7 +111,7 @@ export function GuessClock({
 
   return (
     <div className="mt-2.5 flex items-center gap-3" role="timer" aria-label={`${seconds} seconds left for this guess`}>
-      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-soft">
+      <div className="h-1 flex-1 overflow-hidden rounded-full bg-soft">
         <div
           className="h-full rounded-full"
           style={{ width: `${fraction * 100}%`, background: low ? 'var(--color-dot)' : 'var(--color-ink)' }}

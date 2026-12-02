@@ -1,7 +1,7 @@
 # Daily mode
 
 On The Dot is becoming a daily game: everyone plays the same category each day,
-once, against a 30-second clock per guess. This file is the spec that the
+once, against a 60-second clock per guess. This file is the spec that the
 parallel build tracks work from.
 
 ## Decisions
@@ -13,9 +13,9 @@ parallel build tracks work from.
 | Cadence | One shared category a day, one play per player, puzzle number #1, #2… |
 | Reset | 11:59 PM New York time (DST-aware), one global reset. The minute early is intentional. |
 | Random play | The "new category" button is removed. |
-| Timer | 30 seconds per guess. A guess not sent in time is a ✕ (timeout). The clock is held on the server. A/B tested timed vs untimed. |
+| Timer | 60 seconds per guess. A guess not sent in time is a ✕ (timeout). The clock is held on the server. A/B tested timed vs untimed. |
 | Category reveal | The category is hidden until you press Start, so nobody gets free thinking time. |
-| Anchor clue | Shown with the category at Start: "#100 has 4.2M followers". Handwritten for lists with no number. |
+| Anchor clue | Offered as a hint after Start, shown only if the player asks for it: "#100 has 4.2M followers". Handwritten for lists with no number. |
 | Hits show their number | "#73 · 6.8M followers", to help players calibrate. |
 | Answers | Never sent to the browser before the game ends. Guesses are checked by edge functions. |
 | Matching | Strict. Aliases do the work, typos are allowed only in narrow cases (below). |
@@ -98,7 +98,7 @@ Starts after A has a working local schema and seed.
 Owns: `src/`. **Branch from `board-redesign`**, which has the current visual direction
 (flat, inked puzzle style). Keep to logic and new components; don't restyle the board.
 
-- Start screen (puzzle number, countdown, Start), category + anchor clue reveal, 30-second ring, timeout ✕, hits showing their number, autocomplete from `suggestionPool`, resume after reload, results lock until `endsAt`, share text with the puzzle number, "new category" button removed.
+- Start screen (puzzle number, countdown, Start), category reveal, anchor clue behind a hint button, 60-second ring, timeout ✕, hits showing their number, autocomplete from `suggestionPool`, resume after reload, results lock until `endsAt`, share text with the puzzle number, "new category" button removed.
 - Results show `category.sourceNote` when present (e.g. "Data from Steam; not endorsed by Valve" with a link to Steam). Steam's API terms require it on any page showing Steam data.
 - Build against a mock implementing `contracts.ts` until C lands; swap in the real API behind one module.
 

@@ -17,7 +17,7 @@
 export const LIST_SIZE = 100
 export const MAX_GUESSES = 4
 /** Per guess, like Krillion's per-prompt clock. */
-export const GUESS_SECONDS = 30
+export const GUESS_SECONDS = 60
 /** Allowance for network lag before the server rejects a late guess. */
 export const GUESS_GRACE_SECONDS = 3
 /** The day resets at 11:59 PM here (DST-aware). See puzzle_date_for() in SQL. */

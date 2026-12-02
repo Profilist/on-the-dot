@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { GuessResult } from './contracts.ts'
+import { GUESS_GRACE_SECONDS, GUESS_SECONDS, type GuessResult } from './contracts.ts'
 import {
   buildGameList,
   buildSuggestionPool,
@@ -61,19 +61,24 @@ describe('buildSuggestionPool', () => {
 })
 
 describe('settleTimeouts', () => {
+  // A 30-second clock keeps the arithmetic below readable; the default is checked separately.
+  const CLOCK_30 = { guessSeconds: 30, graceSeconds: 3 }
+  it('the default clock is the contract\'s', () => {
+    expect(DEFAULT_CLOCK).toEqual({ guessSeconds: GUESS_SECONDS, graceSeconds: GUESS_GRACE_SECONDS })
+  })
   it('nothing due inside the grace window', () => {
-    const { added } = settleTimeouts(fresh(), at(33), DEFAULT_CLOCK)
+    const { added } = settleTimeouts(fresh(), at(33), CLOCK_30)
     expect(added).toEqual([])
   })
   it('one timeout just past 30 + 3 seconds; the next clock starts at the visible deadline', () => {
-    const { state, added } = settleTimeouts(fresh(), at(33.5), DEFAULT_CLOCK)
+    const { state, added } = settleTimeouts(fresh(), at(33.5), CLOCK_30)
     expect(added).toHaveLength(1)
     expect(added[0]).toMatchObject({ index: 0, outcome: 'timeout', text: '', elapsedMs: 30_000 })
     expect(state.clockStartedAt).toEqual(at(30))
-    expect(guessDeadline(state, DEFAULT_CLOCK)).toEqual(at(60))
+    expect(guessDeadline(state, CLOCK_30)).toEqual(at(60))
   })
   it('several timeouts for a player who left', () => {
-    const { state, added } = settleTimeouts(fresh(), at(64), DEFAULT_CLOCK)
+    const { state, added } = settleTimeouts(fresh(), at(64), CLOCK_30)
     expect(added.map((g) => g.index)).toEqual([0, 1])
     expect(state.clockStartedAt).toEqual(at(60))
   })

@@ -24,7 +24,7 @@ in `supabase/migrations/20261201000300_daily_edge_function_rpcs.sql`.
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | provided by the runtime | Service role: the only way into the daily tables. |
 | `TIMER_EXPERIMENT` | `split` | `split` \| `timed` \| `untimed`. |
 | `CORS_ALLOW_ORIGIN` | `*` | Pin the client origin in production if wanted. |
-| `GUESS_SECONDS_OVERRIDE` | unset (30 s) | **Local tests only**: shortens the per-guess clock. |
+| `GUESS_SECONDS_OVERRIDE` | unset (60 s) | **Local tests only**: shortens the per-guess clock. |
 
 ## Local
 

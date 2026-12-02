@@ -75,6 +75,7 @@ export function HelpModal({ open, onClose, timed }: HelpModalProps) {
               <li>
                 Anything from <Num>#90</Num> up is <strong>on the dot</strong>.
               </li>
+              <li>Stuck? Show the hint for a clue about <Num>#100</Num>.</li>
             </ul>
 
             <p className="mt-6 text-base font-bold">The closer, the redder</p>
