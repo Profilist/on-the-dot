@@ -193,9 +193,11 @@ export interface SessionRow {
   guesses: GuessResult[]
   score: number
   finished_at: string | null
+  hint_used_at: string | null
 }
 
-const SESSION_COLUMNS = 'id, user_id, puzzle_no, variant, started_at, current_guess_started_at, guesses, score, finished_at'
+const SESSION_COLUMNS =
+  'id, user_id, puzzle_no, variant, started_at, current_guess_started_at, guesses, score, finished_at, hint_used_at'
 
 export async function findSession(db: Db, userId: string, puzzleNo: number): Promise<SessionRow | null> {
   const { data, error } = await db.from('sessions').select(SESSION_COLUMNS)
@@ -287,6 +289,27 @@ export async function finishedPlayers(db: Db, puzzleNo: number, variant: TimerVa
     .eq('puzzle_no', puzzleNo).eq('variant', variant).not('finished_at', 'is', null)
   if (error) fail('count finished players', error)
   return count ?? 0
+}
+
+/** Finished sessions today in a variant that used the hint. */
+export async function finishedHintUsers(db: Db, puzzleNo: number, variant: TimerVariant): Promise<number> {
+  const { count, error } = await db.from('sessions').select('id', { count: 'exact', head: true })
+    .eq('puzzle_no', puzzleNo).eq('variant', variant).not('finished_at', 'is', null)
+    .not('hint_used_at', 'is', null)
+  if (error) fail('count hint users', error)
+  return count ?? 0
+}
+
+/**
+ * Records that the player asked for the hint. Only an unfinished session is
+ * marked, and only once; the clock is left alone. Returns the up-to-date row.
+ */
+export async function markHintUsed(db: Db, row: SessionRow, now: Date): Promise<SessionRow> {
+  if (row.hint_used_at !== null || row.finished_at !== null) return row
+  const { error } = await db.from('sessions').update({ hint_used_at: now.toISOString() })
+    .eq('id', row.id).is('hint_used_at', null).is('finished_at', null)
+  if (error) fail('mark hint used', error)
+  return loadOwnedSession(db, row.id, row.user_id)
 }
 
 /** guess_tallies.hits per item for a puzzle and variant. */

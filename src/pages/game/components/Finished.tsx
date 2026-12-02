@@ -125,7 +125,7 @@ export function Finished({ session, reveal, revealError, onRetryReveal, offsetMs
 /** Where you placed among today's players in your variant. */
 function Placing({ reveal, score }: { reveal: RevealResponse | null; score: number }) {
   if (!reveal) return <p className="mt-1 h-6 text-[15px] text-mute" aria-hidden />
-  const { players, yourPercentile, scoreHistogram } = reveal.crowd
+  const { players, yourPercentile, scoreHistogram, hintPercent } = reveal.crowd
   return (
     <>
       <p className="mt-1 text-[15px] text-mute">
@@ -135,6 +135,9 @@ function Placing({ reveal, score }: { reveal: RevealResponse | null; score: numb
           <>
             At or above <span className="font-semibold text-ink tabular">{formatPercent(yourPercentile)}</span> of{' '}
             <span className="tabular">{players.toLocaleString()}</span> players today
+            <span className="block text-[13px]">
+              <span className="tabular">{formatPercent(hintPercent)}</span> used the hint
+            </span>
           </>
         )}
       </p>

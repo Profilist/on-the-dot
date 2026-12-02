@@ -6,6 +6,7 @@ import type { RevealRequest, RevealResponse } from '../_shared/contracts.ts'
 import { clockConfig } from '../_shared/config.ts'
 import {
   activeSnapshotId,
+  finishedHintUsers,
   loadCrowdStats,
   loadOwnedSession,
   loadPuzzle,
@@ -35,9 +36,10 @@ Deno.serve(
         throw new ApiFailure('not_finished', 'The list is revealed when your game ends.')
       }
 
-      const [tallies, stats] = await Promise.all([
+      const [tallies, stats, hintUsers] = await Promise.all([
         loadTallies(db, row.puzzle_no, row.variant),
         loadCrowdStats(db, row.puzzle_no, row.variant, row.score),
+        finishedHintUsers(db, row.puzzle_no, row.variant),
       ])
 
       return {
@@ -51,6 +53,7 @@ Deno.serve(
           players: stats.players,
           scoreHistogram: stats.histogram,
           yourPercentile: percent(stats.atOrBelow, stats.players) ?? 0,
+          hintPercent: percent(hintUsers, stats.players) ?? 0,
         },
       }
     },

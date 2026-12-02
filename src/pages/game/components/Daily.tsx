@@ -39,9 +39,11 @@ export function PuzzleHeading({ puzzle, title, children }: { puzzle: PuzzleInfo;
 
 /**
  * The anchor clue, kept behind a button: some players want the help, some
- * would rather go in blind.
+ * would rather go in blind. The server only sends the clue once asked, so
+ * `clue` is null until then and using it is always recorded.
  */
-export function Hint({ clue, shown, onShow }: { clue: string; shown: boolean; onShow: () => void }) {
+export function Hint({ clue, loading, onShow }: { clue: string | null; loading: boolean; onShow: () => void }) {
+  const shown = clue !== null
   return (
     <div className="mt-3 flex min-h-8 items-center">
       <AnimatePresence mode="wait" initial={false}>
@@ -64,8 +66,10 @@ export function Hint({ clue, shown, onShow }: { clue: string; shown: boolean; on
             key="button"
             type="button"
             onClick={onShow}
+            disabled={loading}
+            aria-busy={loading}
             exit={{ opacity: 0, transition: { duration: 0.12 } }}
-            className="inline-flex h-8 items-center gap-2 rounded-full border border-line pl-2.5 pr-3.5 text-[14px] font-semibold text-ink transition-colors hover:bg-soft"
+            className="inline-flex h-8 items-center gap-2 rounded-full border border-line pl-2.5 pr-3.5 text-[14px] font-semibold text-ink transition-colors hover:bg-soft disabled:opacity-60"
           >
             <TargetDot className="h-3.5 w-3.5" />
             Show hint

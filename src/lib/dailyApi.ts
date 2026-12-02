@@ -1,5 +1,5 @@
 /**
- * The one door to the daily-mode server: today, start, guess and reveal, typed
+ * The one door to the daily-mode server: today, start, hint, guess and reveal, typed
  * by the shared contract. Every network call the game makes goes through here.
  *
  * Set VITE_DAILY_API=mock to play against an in-memory fake instead (see
@@ -11,6 +11,8 @@ import type {
   ApiErrorCode,
   GuessRequest,
   GuessResponse,
+  HintRequest,
+  HintResponse,
   RevealRequest,
   RevealResponse,
   StartRequest,
@@ -22,6 +24,7 @@ import type {
 export interface DailyApi {
   today(req: TodayRequest): Promise<TodayResponse>
   start(req: StartRequest): Promise<StartResponse>
+  hint(req: HintRequest): Promise<HintResponse>
   guess(req: GuessRequest): Promise<GuessResponse>
   reveal(req: RevealRequest): Promise<RevealResponse>
 }
@@ -125,6 +128,7 @@ export function createHttpApi(baseUrl: string, anonKey: string, fetchImpl: typeo
   return {
     today: (req) => call('today', req),
     start: (req) => call('start', req),
+    hint: (req) => call('hint', req),
     guess: (req) => call('guess', req),
     reveal: (req) => call('reveal', req),
   }
@@ -133,7 +137,7 @@ export function createHttpApi(baseUrl: string, anonKey: string, fetchImpl: typeo
 /** A stand-in that fails every call, so a misconfigured build shows an error instead of a blank page. */
 function unconfiguredApi(): DailyApi {
   const fail = () => Promise.reject(new DailyApiError('network', 'The game server is not configured.'))
-  return { today: fail, start: fail, guess: fail, reveal: fail }
+  return { today: fail, start: fail, hint: fail, guess: fail, reveal: fail }
 }
 
 let instance: Promise<DailyApi> | null = null

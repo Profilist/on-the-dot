@@ -100,8 +100,14 @@ export interface SessionState {
   puzzle: PuzzleInfo
   variant: TimerVariant
   category: CategoryInfo
-  /** "#100 has 4.2M followers", or a handwritten clue for lists with no number. */
-  anchorClue: string
+  /**
+   * "#100 has 4.2M followers", or a handwritten clue for lists with no number.
+   * Null until the player asks for it with POST /hint (so using it is always
+   * recorded); always present once the game is finished.
+   */
+  anchorClue: string | null
+  /** True once the player asked for the hint while playing. */
+  hintUsed: boolean
   /**
    * Every name the autocomplete may suggest: items and off-list candidates,
    * mixed and sorted alphabetically, so it never reveals which are on the list.
@@ -161,6 +167,19 @@ export interface GuessResponse {
   session: SessionState
 }
 
+/**
+ * POST /functions/v1/hint: show the anchor clue. Records the hint as used (if
+ * the game is still being played) and returns the session with anchorClue set.
+ * Idempotent; doesn't touch the clock.
+ */
+export interface HintRequest {
+  anonId: string
+  sessionId: string
+}
+export interface HintResponse {
+  session: SessionState
+}
+
 /** POST /functions/v1/reveal: the full list and crowd stats. Finished sessions only. */
 export interface RevealRequest {
   anonId: string
@@ -182,6 +201,8 @@ export interface RevealResponse {
     scoreHistogram: number[]
     /** Share (0–100) of those players you scored at or above. */
     yourPercentile: number
+    /** Share (0–100) of those players who used the hint. */
+    hintPercent: number
   }
 }
 

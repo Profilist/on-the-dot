@@ -19,6 +19,12 @@ describe('buildShareText', () => {
   const guesses = [hit(0, 92, 'Papua New Guinea'), miss(1, 'Atlantis'), hit(2, 88, 'Uranus'), timeout(3)]
   const text = buildShareText({ puzzleNo: 12, category: 'countries by population', score: 180, guesses })
 
+  it('marks a game played with the hint', () => {
+    const withHint = buildShareText({ puzzleNo: 12, category: 'countries by population', score: 180, guesses, hintUsed: true })
+    expect(withHint.split('\n')[1]).toBe('180 / 394 💡')
+    expect(text.split('\n')[1]).toBe('180 / 394')
+  })
+
   it('has the puzzle number, category, score, board rows, ranks and URL', () => {
     expect(text).toBe(
       [

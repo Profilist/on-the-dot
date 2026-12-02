@@ -26,18 +26,23 @@ export function toSessionState(
 ): SessionState {
   const state = playStateOf(row)
   const finished = row.finished_at !== null || isFinished(state)
+  const hintUsed = row.hint_used_at !== null
   return {
     sessionId: row.id,
     puzzle: { puzzleNo: puzzle.puzzleNo, puzzleDate: puzzle.puzzleDate, endsAt: puzzle.endsAt },
     variant: row.variant,
     category: snapshot.category,
-    anchorClue: resolveAnchorClue({
-      puzzleClue: puzzle.anchorClue,
-      snapshotClue: snapshot.anchorClue,
-      items: snapshot.list.items,
-      metricLabel: snapshot.category.metricLabel,
-      metricFormat: snapshot.category.metricFormat,
-    }),
+    // Sent only once asked for (POST /hint), so every use of it is recorded.
+    anchorClue: hintUsed || finished
+      ? resolveAnchorClue({
+          puzzleClue: puzzle.anchorClue,
+          snapshotClue: snapshot.anchorClue,
+          items: snapshot.list.items,
+          metricLabel: snapshot.category.metricLabel,
+          metricFormat: snapshot.category.metricFormat,
+        })
+      : null,
+    hintUsed,
     suggestionPool: snapshot.suggestionPool,
     guesses: state.guesses,
     status: finished ? 'finished' : 'playing',

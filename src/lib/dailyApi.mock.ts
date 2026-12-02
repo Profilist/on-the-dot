@@ -192,6 +192,7 @@ interface MockSession {
   anonId: string
   puzzle: PuzzleInfo
   play: PlayState
+  hintUsed: boolean
 }
 
 export function createMockApi(opts: MockOptions): DailyApi {
@@ -232,7 +233,8 @@ export function createMockApi(opts: MockOptions): DailyApi {
       puzzle: s.puzzle,
       variant: s.play.variant,
       category: CATEGORY,
-      anchorClue,
+      anchorClue: s.hintUsed || finished ? anchorClue : null,
+      hintUsed: s.hintUsed,
       suggestionPool: pool,
       guesses: s.play.guesses,
       status: finished ? 'finished' : 'playing',
@@ -275,12 +277,21 @@ export function createMockApi(opts: MockOptions): DailyApi {
           anonId,
           puzzle,
           play: { variant: opts.variant, guesses: [], score: 0, clockStartedAt: now },
+          hintUsed: false,
         }
         sessions.set(s.id, s)
         byPlayer.set(key, s.id)
       } else {
         settle(s, now)
       }
+      return { session: toState(s, now) }
+    },
+
+    async hint({ anonId, sessionId }) {
+      const now = await gate()
+      const s = owned(anonId, sessionId)
+      settle(s, now)
+      if (!isFinished(s.play)) s.hintUsed = true
       return { session: toState(s, now) }
     },
 
@@ -317,7 +328,12 @@ export function createMockApi(opts: MockOptions): DailyApi {
           metricValue: item.metricValue,
           crowdPercent: crowdShare(item.rank),
         })),
-        crowd: { players, scoreHistogram: histogram, yourPercentile: percent(atOrBelow, players) ?? 0 },
+        crowd: {
+          players,
+          scoreHistogram: histogram,
+          yourPercentile: percent(atOrBelow, players) ?? 0,
+          hintPercent: 37,
+        },
       }
     },
   }

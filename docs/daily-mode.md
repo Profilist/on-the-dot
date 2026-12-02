@@ -15,7 +15,7 @@ parallel build tracks work from.
 | Random play | The "new category" button is removed. |
 | Timer | 60 seconds per guess. A guess not sent in time is a ✕ (timeout). The clock is held on the server. A/B tested timed vs untimed. |
 | Category reveal | The category is hidden until you press Start, so nobody gets free thinking time. |
-| Anchor clue | Offered as a hint after Start, shown only if the player asks for it: "#100 has 4.2M followers". Handwritten for lists with no number. |
+| Anchor clue | "#100 has 4.2M followers", behind a "Show hint" button. The server sends it only when asked (POST /hint) and records the use: results show the share of players who used it, and the share text marks the score with 💡. Handwritten for lists with no number. |
 | Hits show their number | "#73 · 6.8M followers", to help players calibrate. |
 | Answers | Never sent to the browser before the game ends. Guesses are checked by edge functions. |
 | Matching | Strict. Aliases do the work, typos are allowed only in narrow cases (below). |
@@ -29,7 +29,7 @@ pipeline/ (Python)  ──writes──▶  content/snapshots/<slug>/<date>.json
                                         │
                      scripts/import (TS, track A) ──▶ Supabase tables (RLS: service role only)
                                                               │
-src/ (client) ──POST──▶ supabase/functions/{today,start,guess,reveal} (Deno)
+src/ (client) ──POST──▶ supabase/functions/{today,start,hint,guess,reveal} (Deno)
                                   └── imports supabase/functions/_shared/{contracts,matcher}.ts
 ```
 
@@ -86,7 +86,7 @@ Owns: `supabase/functions/_shared/matcher.ts`, its tests, `src/utils/titleMatche
 - Also export a helper the content pipeline and importer can use to find fuzzy collisions in a list.
 
 ### C. Edge functions
-Owns: `supabase/functions/{today,start,guess,reveal}/`, `supabase/functions/_shared/` files other than contracts and matcher.
+Owns: `supabase/functions/{today,start,hint,guess,reveal}/`, `supabase/functions/_shared/` files other than contracts and matcher.
 Starts after A has a working local schema and seed.
 
 - Implement the four endpoints exactly as typed in `contracts.ts`.

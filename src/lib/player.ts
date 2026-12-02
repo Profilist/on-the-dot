@@ -50,22 +50,3 @@ export function rememberVariant(variant: TimerVariant): void {
     /* private mode */
   }
 }
-
-const hintKey = (sessionId: string) => `otd-hint-${sessionId}`
-
-/** Whether the player already asked for today's hint (it stays shown after a reload). */
-export function hintWasShown(sessionId: string): boolean {
-  try {
-    return localStorage.getItem(hintKey(sessionId)) === '1'
-  } catch {
-    return false
-  }
-}
-
-export function rememberHintShown(sessionId: string): void {
-  try {
-    localStorage.setItem(hintKey(sessionId), '1')
-  } catch {
-    /* private mode: shown for this visit only */
-  }
-}

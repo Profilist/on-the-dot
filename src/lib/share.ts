@@ -15,7 +15,7 @@ export function categoryTitle(displayName: string): string {
 /**
  * e.g.
  *   on the dot #12 · Most followed Twitch streamers
- *   183 / 394
+ *   183 / 394 💡
  *
  *   ⚪⚪⚪⚪⚪⚪⚪🟠⚪⚪
  *   ⚪🔴⚪⚪⚪⚪⚪⚪⚪⚪
@@ -24,13 +24,15 @@ export function categoryTitle(displayName: string): string {
  *   https://www.playonthedot.com
  *
  * The last two board rows (#81–#100), then each guess in the order played:
- * its rank, or ✕ for a miss, a repeat or a timeout.
+ * its rank, or ✕ for a miss, a repeat or a timeout. 💡 after the score means
+ * the hint was used.
  */
 export function buildShareText(opts: {
   puzzleNo: number
   category: string
   score: number
   guesses: readonly GuessResult[]
+  hintUsed?: boolean
 }): string {
   const hits = new Set(
     opts.guesses.filter((g) => g.outcome === 'hit' && g.rank !== null).map((g) => g.rank as number),
@@ -45,7 +47,7 @@ export function buildShareText(opts: {
 
   return [
     `on the dot #${opts.puzzleNo} · ${categoryTitle(opts.category)}`,
-    `${opts.score} / ${MAX_SCORE}`,
+    `${opts.score} / ${MAX_SCORE}${opts.hintUsed ? ' 💡' : ''}`,
     '',
     row(81),
     row(91),

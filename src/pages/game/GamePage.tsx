@@ -11,7 +11,7 @@ import { GuessClock, Hint, InlineError, NextPuzzleCountdown, Notice, PuzzleHeadi
 import { DottedBackground } from '../../components/DottedBackground'
 import { useDailyGame, type DailyGame, type GuessEvent } from '../../hooks/useDailyGame'
 import type { DailyApiError } from '../../lib/dailyApi'
-import { expectedVariant, hintWasShown, rememberHintShown } from '../../lib/player'
+import { expectedVariant } from '../../lib/player'
 import { buildShareText, categoryTitle } from '../../lib/share'
 import { EASE, T_IN, stagger } from '../../lib/motion'
 import { hitRank, MAX_GUESSES } from '../../lib/score'
@@ -82,6 +82,7 @@ export function GamePage() {
           category: view.session.category.displayName,
           score: view.session.score,
           guesses: view.session.guesses,
+          hintUsed: view.session.hintUsed,
         })}
         onNextPuzzle={markStale}
       />
@@ -224,19 +225,17 @@ function PlayView({ session, game }: { session: SessionState; game: DailyGame })
     [guesses],
   )
   const error = game.actionError
-  const [hintShown, setHintShown] = useState(() => hintWasShown(session.sessionId))
   const showHint = () => {
-    setHintShown(true)
-    rememberHintShown(session.sessionId)
     // Tapping the button took focus (and a phone's keyboard) from the field: give it back.
     if (playing) document.getElementById('guess')?.focus({ preventScroll: true })
+    game.showHint()
   }
 
   return (
     <div className="flex w-full flex-col gap-4">
       <motion.header initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: T_IN, ease: EASE }}>
         <PuzzleHeading puzzle={session.puzzle} title={title}>
-          <Hint clue={session.anchorClue} shown={hintShown} onShow={showHint} />
+          <Hint clue={session.anchorClue} loading={game.hinting} onShow={showHint} />
         </PuzzleHeading>
       </motion.header>
 

@@ -43,6 +43,10 @@ export interface DailyGame {
   start: () => Promise<void>
   /** Resolves true when the server took the guess. */
   guess: (text: string) => Promise<boolean>
+  /** Asks the server for the hint (recorded as used). Resolves true once the clue is in. */
+  showHint: () => Promise<boolean>
+  /** The hint request is in flight. */
+  hinting: boolean
   /** Re-read the session from the server (after a failed guess). */
   resync: () => Promise<void>
   retryReveal: () => void
@@ -57,6 +61,7 @@ export function useDailyGame(): DailyGame {
   const [offsetMs, setOffsetMs] = useState(0)
   const [starting, setStarting] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [hinting, setHinting] = useState(false)
   const [actionError, setActionError] = useState<DailyApiError | null>(null)
   const [lastEvent, setLastEvent] = useState<GuessEvent | null>(null)
   const [finishedHere, setFinishedHere] = useState(false)
@@ -173,6 +178,28 @@ export function useDailyGame(): DailyGame {
 
   const guess = useCallback((text: string) => send(text), [send])
 
+  const showHint = useCallback(async (): Promise<boolean> => {
+    const session = sessionRef.current
+    if (!session) return false
+    if (session.anchorClue !== null) return true
+    setHinting(true)
+    setActionError(null)
+    try {
+      const res = await timed(
+        (api) => api.hint({ anonId, sessionId: session.sessionId }),
+        (r) => r.session.serverNow,
+      )
+      // Announce: a timeout that fell due on the way in shows like any other.
+      applySession(res.session, { announce: true })
+      return res.session.anchorClue !== null
+    } catch (err) {
+      setActionError(asDailyError(err))
+      return false
+    } finally {
+      setHinting(false)
+    }
+  }, [anonId, timed, applySession])
+
   // The per-guess clock. When it runs out, send '' (a timeout); the server
   // would record it anyway, but this way the ✕ lands on time.
   const session = view.kind === 'game' ? view.session : null
@@ -238,6 +265,8 @@ export function useDailyGame(): DailyGame {
     reload: load,
     start,
     guess,
+    showHint,
+    hinting,
     resync,
     retryReveal: () => setRevealTry((n) => n + 1),
   }
