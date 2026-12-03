@@ -72,8 +72,14 @@ export function Finished({ session, reveal, revealError, onRetryReveal, offsetMs
   }
 
   return (
-    <div className="w-full">
-      <header className="pb-3 [overflow-wrap:anywhere] sm:pb-4">
+    <article className="w-full border-b-[3px] border-ink">
+      {/* A newspaper heads its page with a strip and a heavy rule; the day's story runs under it. */}
+      <div className="flex items-baseline justify-between gap-3 border-b-[3px] border-ink pb-1.5 text-[11px] font-bold uppercase tracking-[0.2em]">
+        <span>Results</span>
+        <span className="font-semibold text-mute">On the Dot · Daily</span>
+      </div>
+
+      <header className="pb-3 pt-3 [overflow-wrap:anywhere] sm:pb-4 sm:pt-4">
         <PuzzleHeading puzzle={puzzle} title={title} />
       </header>
 
@@ -142,7 +148,7 @@ export function Finished({ session, reveal, revealError, onRetryReveal, offsetMs
           </div>
         </div>
       </footer>
-    </div>
+    </article>
   )
 }
 

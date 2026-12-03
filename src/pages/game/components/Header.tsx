@@ -2,7 +2,8 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { isSoundOn, onSoundChange, playReveal, setSoundOn } from '../../../lib/sfx'
 
 interface HeaderProps {
-  onOpenDaily: () => void
+  /** Where the mark leads. Omitted on the daily page, which is already home. */
+  onOpenDaily?: () => void
   onHelp: () => void
   wide?: boolean
   /** Days in a row played. Hidden at 0 (the server doesn't expose streaks yet). */
@@ -17,9 +18,16 @@ export function Header({ onOpenDaily, onHelp, wide = false, streak = 0 }: Header
   return (
     <header className="relative z-30 w-full border-b border-line bg-paper">
       <div className={`mx-auto flex h-14 items-center justify-between px-4 ${wide ? 'max-w-[52rem] sm:px-6' : 'max-w-[32rem]'}`}>
-        <button type="button" onClick={onOpenDaily} aria-label="Go to the daily game" className="inline-flex h-10 items-center">
-          <img src="/logo.svg" alt="On the Dot" className="h-6 w-auto" />
-        </button>
+        {/* On the daily page the mark is just the mark: a click keeps you where you are. */}
+        {onOpenDaily ? (
+          <button type="button" onClick={onOpenDaily} aria-label="Go to the daily game" className="inline-flex h-10 items-center">
+            <img src="/logo.svg" alt="On the Dot" className="h-6 w-auto" />
+          </button>
+        ) : (
+          <span className="inline-flex h-10 items-center">
+            <img src="/logo.svg" alt="On the Dot" className="h-6 w-auto" />
+          </span>
+        )}
 
         {/* The buttons are wider than their icons; the negative margin puts the icon, not the button, on the column's edge. */}
         <div className="-mr-[9px] flex items-center">
