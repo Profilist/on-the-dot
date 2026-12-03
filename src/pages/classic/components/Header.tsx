@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { SoundToggle } from '../../../components/SoundToggle'
 
 interface HeaderProps {
   onOpenDaily: () => void
@@ -7,12 +8,14 @@ interface HeaderProps {
   inProgress: boolean
   onNewCategory: () => void
   onHelp: () => void
+  /** The results page runs in a wider column; the header lines up with it. */
+  wide?: boolean
   /** Days in a row played. */
   streak?: number
 }
 
 /** A plain puzzle-page header: help on the left, the mark in the middle, actions on the right. */
-export function Header({ onOpenDaily, inProgress, onNewCategory, onHelp, streak = 0 }: HeaderProps) {
+export function Header({ onOpenDaily, inProgress, onNewCategory, onHelp, wide = false, streak = 0 }: HeaderProps) {
   const [confirming, setConfirming] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
 
@@ -37,7 +40,7 @@ export function Header({ onOpenDaily, inProgress, onNewCategory, onHelp, streak 
 
   return (
     <header className="relative z-30 w-full border-b border-line bg-paper">
-      <div className="mx-auto grid h-14 max-w-[40rem] grid-cols-[1fr_auto_1fr] items-center px-3">
+      <div className={`mx-auto grid h-14 grid-cols-[1fr_auto_1fr] items-center px-3 ${wide ? 'max-w-[52rem] sm:px-5' : 'max-w-[40rem]'}`}>
         <div className="flex items-center">
           <IconButton label="How to play" onClick={onHelp}>
             <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
@@ -72,6 +75,8 @@ export function Header({ onOpenDaily, inProgress, onNewCategory, onHelp, streak 
               <path d="M20 21v-5h-5" />
             </svg>
           </IconButton>
+
+          <SoundToggle />
 
           <AnimatePresence>
             {confirming && (

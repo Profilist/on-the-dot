@@ -10,6 +10,7 @@ import { rememberDot, toSavedDot, type SavedDot } from '../../../lib/dots'
 import { preloadDotCard, saveDotCard } from '../../../lib/dotCard'
 import { playCopied, playResults } from '../../../lib/sfx'
 import { dotName } from '../../../lib/terms'
+import { LABEL, RESULT_ACTION, ROW, STRIP } from '../../../lib/resultsStyle'
 import { Board } from './Board'
 import { Badge } from './Constellation'
 import { InlineError, NextPuzzleCountdown, PuzzleHeading } from './Daily'
@@ -28,9 +29,6 @@ interface FinishedProps {
   onNextPuzzle: () => void
 }
 
-const ROW = 'grid gap-y-3 border-t border-line py-5 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-x-6 sm:py-6'
-const LABEL = 'font-tech-mono text-sm text-mute'
-const RESULT_ACTION = 'inline-flex min-h-10 items-center gap-1.5 text-[13px] font-semibold text-ink underline-offset-4 hover:underline'
 
 /** The day's constellation, score, guesses, and badge collection. */
 export function Finished({ session, reveal, revealError, onRetryReveal, offsetMs, shareText, celebrate = false, onNextPuzzle, onPlayClassic }: FinishedProps) {
@@ -72,8 +70,14 @@ export function Finished({ session, reveal, revealError, onRetryReveal, offsetMs
   }
 
   return (
-    <div className="w-full">
-      <header className="pb-3 [overflow-wrap:anywhere] sm:pb-4">
+    <article className="w-full border-b-[3px] border-ink">
+      {/* A newspaper heads its page with a strip and a heavy rule; the day's story runs under it. */}
+      <div className={STRIP}>
+        <span>Results</span>
+        <span className="font-semibold text-mute">On the Dot · Daily</span>
+      </div>
+
+      <header className="pb-3 pt-3 [overflow-wrap:anywhere] sm:pb-4 sm:pt-4">
         <PuzzleHeading puzzle={puzzle} title={title} />
       </header>
 
@@ -142,7 +146,7 @@ export function Finished({ session, reveal, revealError, onRetryReveal, offsetMs
           </div>
         </div>
       </footer>
-    </div>
+    </article>
   )
 }
 

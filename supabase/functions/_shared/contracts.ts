@@ -22,8 +22,12 @@ export const GUESS_SECONDS = 60
 export const FIRST_GUESS_HEAD_START_SECONDS = 5
 /** Allowance for network lag before the server rejects a late guess. */
 export const GUESS_GRACE_SECONDS = 3
-/** The day resets at 11:59 PM here (DST-aware). See puzzle_date_for() in SQL. */
-export const RESET_TIME_ZONE = 'America/New_York'
+/**
+ * The day resets at 11:59 PM here. A named zone, not an offset, so EDT and EST
+ * both land on the same wall clock. See puzzle_date_for() in SQL, which is
+ * where the boundary is actually decided.
+ */
+export const RESET_TIME_ZONE = 'America/Toronto'
 export const RESET_LOCAL_TIME = '23:59'
 
 /**

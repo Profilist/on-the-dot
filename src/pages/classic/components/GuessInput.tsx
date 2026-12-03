@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 
 interface GuessInputProps {
-  onSubmit: (guess: string) => Promise<void> | void
+  /** Resolves true when the guess was taken (the field then clears). */
+  onSubmit: (guess: string) => Promise<boolean>
   disabled?: boolean
   placeholder?: string
+  /** The field was edited: clears whatever the last submit had to say about it. */
+  onType?: () => void
 }
 
-export function GuessInput({ onSubmit, disabled = false, placeholder = 'Type a guess' }: GuessInputProps) {
+export function GuessInput({ onSubmit, disabled = false, placeholder = 'Type a guess', onType }: GuessInputProps) {
   const [input, setInput] = useState('')
   const [pending, setPending] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -22,8 +25,7 @@ export function GuessInput({ onSubmit, disabled = false, placeholder = 'Type a g
     if (!guess || disabled || pending) return
     setPending(true)
     try {
-      await onSubmit(guess)
-      setInput('')
+      if (await onSubmit(guess)) setInput('')
     } finally {
       setPending(false)
     }
@@ -44,7 +46,10 @@ export function GuessInput({ onSubmit, disabled = false, placeholder = 'Type a g
         autoCapitalize="off"
         spellCheck={false}
         value={input}
-        onChange={e => setInput(e.target.value)}
+        onChange={e => {
+          setInput(e.target.value)
+          onType?.()
+        }}
         disabled={disabled}
         readOnly={pending}
         placeholder={placeholder}

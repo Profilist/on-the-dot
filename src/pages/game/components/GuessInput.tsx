@@ -11,6 +11,8 @@ interface GuessInputProps {
   round?: number
   /** Something small shown inside the field, before the send button (the clock). */
   adornment?: ReactNode
+  /** The field was edited: clears whatever the last submit had to say about it. */
+  onType?: () => void
 }
 
 /**
@@ -24,6 +26,7 @@ export function GuessInput({
   placeholder = 'Type a guess',
   round = 0,
   adornment,
+  onType,
 }: GuessInputProps) {
   const [input, setInput] = useState('')
   const [seenRound, setSeenRound] = useState(round)
@@ -65,7 +68,10 @@ export function GuessInput({
         spellCheck={false}
         enterKeyHint="send"
         value={input}
-        onChange={e => setInput(e.target.value)}
+        onChange={e => {
+          setInput(e.target.value)
+          onType?.()
+        }}
         disabled={disabled}
         readOnly={busy}
         placeholder={placeholder}

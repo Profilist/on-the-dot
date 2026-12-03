@@ -193,6 +193,8 @@ export function NextPuzzleCountdown({
 }
 
 /** A plain message in place of the game: a title, a line, and maybe a button. */
+export { InlineError } from '../../../components/InlineError'
+
 export function Notice({
   title,
   children,
@@ -222,18 +224,3 @@ export function Notice({
 }
 
 /** One line under the input when a call failed but the game can go on. */
-export function InlineError({ message, onRetry, retryLabel = 'Try again' }: { message: string; onRetry?: () => void; retryLabel?: string }) {
-  return (
-    <p role="alert" className="mt-2 text-center text-sm text-mute">
-      {message}
-      {onRetry && (
-        <>
-          {' '}
-          <button type="button" onClick={onRetry} className="link font-semibold text-ink">
-            {retryLabel}
-          </button>
-        </>
-      )}
-    </p>
-  )
-}

@@ -5,7 +5,7 @@
 import type { ReactNode } from 'react'
 import type { GuessResult } from '../../../supabase/functions/_shared/contracts.ts'
 import { heatColor } from '../../lib/score'
-import { noteHz, playClockTick, playCopied, playGuess, playHint, playResults, playReveal, startRiser, stepForRank, unlockAudio } from '../../lib/sfx'
+import { noteHz, playClockTick, playCopied, playGuess, playHint, playNudge, playResults, playReveal, startRiser, stepForRank, unlockAudio } from '../../lib/sfx'
 
 type Judged = Pick<GuessResult, 'outcome' | 'rank'>
 const hit = (rank: number): Judged => ({ outcome: 'hit', rank })
@@ -32,17 +32,18 @@ export default function SoundBoard() {
         <p className="text-[13px] text-mute">Dev only</p>
         <h1 className="text-[2rem] font-extrabold leading-tight tracking-[-0.02em]">Sound board</h1>
         <p className="mt-1 text-[15px] text-mute">
-          Each guess plays its row's note: one octave of G major pentatonic per five rows, low at #1, the bell at #100.
+          Right always plays the same phrase — the row's note, its fifth, its octave, over a soft bloom — transposed to the row you hit and
+          opened up the closer you got. One octave of G major pentatonic per five rows, low at #1, the chime at #100.
         </p>
       </header>
 
       <Section title="A guess is on its way">
-        <Pad onClick={go(() => { const stop = startRiser(); window.setTimeout(stop, 280) })}>Riser, fast answer (280ms)</Pad>
+        <Pad onClick={go(() => { const stop = startRiser(); window.setTimeout(stop, 280) })}>Swoop, fast answer (280ms)</Pad>
         <Pad onClick={go(() => { const stop = startRiser(); window.setTimeout(() => { stop(); playGuess(hit(95)) }, 450) })}>
-          Riser → lands #95
+          Swoop → lands #95
         </Pad>
         <Pad onClick={go(() => { const stop = startRiser(); window.setTimeout(() => { stop(); playGuess(hit(100)) }, 450) })}>
-          Riser → dotted #100
+          Swoop → dotted #100
         </Pad>
       </Section>
 
@@ -62,6 +63,7 @@ export default function SoundBoard() {
         <Pad onClick={go(() => playGuess(miss))}>Off the board</Pad>
         <Pad onClick={go(() => playGuess({ outcome: 'duplicate', rank: null }))}>Already on the board</Pad>
         <Pad onClick={go(() => playGuess({ outcome: 'timeout', rank: null }))}>Time's up</Pad>
+        <Pad onClick={go(playNudge)}>Repeat, turned away</Pad>
       </Section>
 
       <Section title="Moments">
