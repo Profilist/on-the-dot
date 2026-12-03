@@ -7,10 +7,16 @@
  * brighter, and because the scale is pentatonic, any four guesses make a
  * pleasant little tune ("your Dot's tune", replayed on the results).
  *
+ * The palette is a toy one: a music box. Sines with a soft knock of triangle,
+ * short decays, a breath of air and nothing else. No detuning, no resonance,
+ * no echo, no noise sweeps, no long tails — those are what make a cue sound
+ * eerie instead of cute, so this file deliberately has none of them.
+ *
  * Everything is synthesised with Web Audio: no files to load, exact pitches.
  * Rules this follows:
  * - Sound only ever repeats what is on screen; nothing depends on hearing it.
  * - Silence while the player thinks: no typing, button or timer sounds.
+ * - Every cue is short. Nothing rings for longer than about a second.
  * - On by default, with a toggle (remembered per device). On iPhone, Web
  *   Audio is "ambient": it obeys the silent switch and mixes with music.
  * - Audio starts only after a tap or key press (browsers require it).
@@ -89,14 +95,12 @@ export function onSoundChange(fn: (on: boolean) => void): () => void {
 // ---------------------------------------------------------------------------
 
 let ctx: AudioContext | null = null
-/** Dry mix, into a gentle limiter. */
+/** Dry mix, into a soft top end and a gentle limiter. */
 let out: GainNode | null = null
-/** Sends to a short room reverb and a quick echo: the "air" around each note. */
-let reverbSend: GainNode | null = null
-let echoSend: GainNode | null = null
-let noiseBuffer: AudioBuffer | null = null
+/** A send to the short room: the breath of air around each note. */
+let airSend: GainNode | null = null
 
-/** A small room: stereo noise fading out, as a reverb impulse. */
+/** A small, quick room, as a reverb impulse. Short on purpose: long tails sound eerie. */
 function roomImpulse(ac: AudioContext, seconds: number, decay: number): AudioBuffer {
   const length = Math.floor(ac.sampleRate * seconds)
   const buffer = ac.createBuffer(2, length, ac.sampleRate)
@@ -109,37 +113,29 @@ function roomImpulse(ac: AudioContext, seconds: number, decay: number): AudioBuf
 
 function buildGraph(ac: AudioContext): void {
   const limiter = ac.createDynamicsCompressor()
-  limiter.threshold.value = -14
-  limiter.knee.value = 6
-  limiter.ratio.value = 3
-  limiter.attack.value = 0.003
-  limiter.release.value = 0.2
+  limiter.threshold.value = -16
+  limiter.knee.value = 10
+  limiter.ratio.value = 2.5
+  limiter.attack.value = 0.005
+  limiter.release.value = 0.25
   limiter.connect(ac.destination)
 
+  // Takes the glassy edge off the top without making anything sound muffled.
+  const soften = ac.createBiquadFilter()
+  soften.type = 'lowpass'
+  soften.frequency.value = 7800
+  soften.Q.value = 0.0001
+  soften.connect(limiter)
+
   out = ac.createGain()
-  out.gain.value = 0.62
-  out.connect(limiter)
+  out.gain.value = 0.5
+  out.connect(soften)
 
-  const reverb = ac.createConvolver()
-  reverb.buffer = roomImpulse(ac, 1.6, 2.6)
-  reverbSend = ac.createGain()
-  reverbSend.gain.value = 0.26
-  reverbSend.connect(reverb).connect(out)
-
-  // A quick echo, darkened a little on every repeat.
-  const delay = ac.createDelay(1)
-  delay.delayTime.value = 0.17
-  const darken = ac.createBiquadFilter()
-  darken.type = 'lowpass'
-  darken.frequency.value = 3200
-  const feedback = ac.createGain()
-  feedback.gain.value = 0.3
-  echoSend = ac.createGain()
-  echoSend.gain.value = 0.16
-  echoSend.connect(delay)
-  delay.connect(darken)
-  darken.connect(feedback).connect(delay)
-  darken.connect(out)
+  const room = ac.createConvolver()
+  room.buffer = roomImpulse(ac, 0.3, 3)
+  airSend = ac.createGain()
+  airSend.gain.value = 0.14
+  airSend.connect(room).connect(out)
 }
 
 /** Creates or resumes audio. Must run inside a tap/click/key handler the first time. */
@@ -182,17 +178,16 @@ function live(): AudioContext | null {
   return ctx
 }
 
-/** Where a voice plays: panned left–right, dry into the mix plus `wet` into the room and echo. */
-function bus(ac: AudioContext, pan = 0, wet = 1): AudioNode {
+/** Where a voice plays: panned left–right, dry into the mix plus `air` into the room. */
+function bus(ac: AudioContext, pan = 0, air = 1): AudioNode {
   const panner = ac.createStereoPanner()
   panner.pan.value = Math.max(-1, Math.min(1, pan))
   panner.connect(out!)
-  if (wet > 0) {
+  if (air > 0) {
     const send = ac.createGain()
-    send.gain.value = wet
+    send.gain.value = air
     panner.connect(send)
-    send.connect(reverbSend!)
-    send.connect(echoSend!)
+    send.connect(airSend!)
   }
   return panner
 }
@@ -201,49 +196,48 @@ function bus(ac: AudioContext, pan = 0, wet = 1): AudioNode {
 // Voices
 // ---------------------------------------------------------------------------
 
-interface PluckOpts {
+interface NoteOpts {
   gain?: number
   dur?: number
-  /** 0 dull … 1 bright: how far the filter opens on the strike. */
+  /** 0 soft and woody … 1 bright and glassy: how much octave sits on top. */
   bright?: number
   pan?: number
-  wet?: number
+  air?: number
 }
 
 /**
- * A plucked, ringing note: a triangle and a quieter sawtooth detuned a few
- * cents apart (a slow shimmer), a sine an octave up for sparkle, through a
- * resonant low-pass that snaps open on the strike and closes as it rings.
+ * One note of the music box: a sine, a quieter sine an octave up for sparkle,
+ * and a touch of triangle for the knock of the hammer. A plain low-pass with
+ * no resonance keeps it round, and a 12ms attack means it taps, never clicks.
  */
-function pluck(freq: number, delay: number, opts: PluckOpts = {}): void {
+function note(freq: number, delay: number, opts: NoteOpts = {}): void {
   const ac = live()
   if (!ac) return
   const at = ac.currentTime + delay
-  const dur = opts.dur ?? 0.7
-  const bright = opts.bright ?? 0.6
-  const gain = opts.gain ?? 0.45
+  const dur = opts.dur ?? 0.38
+  const bright = opts.bright ?? 0.5
+  const gain = opts.gain ?? 0.34
 
   const filter = ac.createBiquadFilter()
   filter.type = 'lowpass'
-  filter.Q.value = 2.2
-  filter.frequency.setValueAtTime(1800 + 7000 * bright, at)
-  filter.frequency.exponentialRampToValueAtTime(700 + 1400 * bright, at + dur * 0.55)
+  filter.Q.value = 0.6
+  filter.frequency.setValueAtTime(Math.min(9000, freq * (4 + 4 * bright)), at)
+  filter.frequency.exponentialRampToValueAtTime(Math.min(9000, freq * 2.2), at + dur * 0.7)
   const env = ac.createGain()
   env.gain.setValueAtTime(0, at)
-  env.gain.linearRampToValueAtTime(gain, at + 0.003)
+  env.gain.linearRampToValueAtTime(gain, at + 0.012)
   env.gain.exponentialRampToValueAtTime(0.0001, at + dur)
-  filter.connect(env).connect(bus(ac, opts.pan, opts.wet))
+  filter.connect(env).connect(bus(ac, opts.pan, opts.air))
 
-  const layers: Array<[OscillatorType, number, number, number]> = [
-    ['triangle', 1, -7, 1],
-    ['sawtooth', 1, 7, 0.28],
-    ['sine', 2, 0, 0.22],
+  const layers: Array<[OscillatorType, number, number]> = [
+    ['sine', 1, 1],
+    ['sine', 2, 0.1 + 0.16 * bright],
+    ['triangle', 1, 0.12],
   ]
-  for (const [type, ratio, cents, level] of layers) {
+  for (const [type, ratio, level] of layers) {
     const osc = ac.createOscillator()
     osc.type = type
     osc.frequency.value = freq * ratio
-    osc.detune.value = cents
     const g = ac.createGain()
     g.gain.value = level
     osc.connect(g).connect(filter)
@@ -252,25 +246,24 @@ function pluck(freq: number, delay: number, opts: PluckOpts = {}): void {
   }
 }
 
-/** #100's bell: inharmonic partials, a long ring, lots of room. */
-function bell(delay: number, pan = 0): void {
+/** #100's chime: harmonic partials, so it reads as a happy ting rather than a gong. */
+function chime(delay: number, pan = 0, gain = 1): void {
   const ac = live()
   if (!ac) return
   const at = ac.currentTime + delay
   const freq = noteHz(10)
-  const dest = bus(ac, pan, 1.4)
+  const dest = bus(ac, pan, 1.1)
   const partials: Array<[number, number, number]> = [
-    [1, 0.5, 2.4],
-    [2.76, 0.16, 1.2],
-    [5.4, 0.08, 0.7],
-    [8.93, 0.04, 0.4],
+    [1, 0.42 * gain, 0.85],
+    [2, 0.14 * gain, 0.6],
+    [3, 0.05 * gain, 0.4],
   ]
   for (const [ratio, level, decay] of partials) {
     const osc = ac.createOscillator()
     osc.frequency.value = freq * ratio
     const env = ac.createGain()
     env.gain.setValueAtTime(0, at)
-    env.gain.linearRampToValueAtTime(level, at + 0.002)
+    env.gain.linearRampToValueAtTime(level, at + 0.008)
     env.gain.exponentialRampToValueAtTime(0.0001, at + decay)
     osc.connect(env).connect(dest)
     osc.start(at)
@@ -278,39 +271,18 @@ function bell(delay: number, pan = 0): void {
   }
 }
 
-/** One second of white noise, made once and looped wherever needed. */
-function noise(ac: AudioContext): AudioBuffer {
-  if (!noiseBuffer) {
-    noiseBuffer = ac.createBuffer(1, ac.sampleRate, ac.sampleRate)
-    const data = noiseBuffer.getChannelData(0)
-    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1
-  }
-  return noiseBuffer
+/**
+ * Nothing scored: a soft two-note "whoops" stepping down, B4 to G4.
+ * Gentle and a little sorry for itself. Never a buzzer.
+ */
+function whoops(delay: number, gain = 0.2): void {
+  note(noteHz(2), delay, { gain, dur: 0.17, bright: 0.1, air: 0.5 })
+  note(noteHz(0), delay + 0.11, { gain: gain * 0.95, dur: 0.3, bright: 0.05, air: 0.6 })
 }
 
-/** Filtered white noise, for breaths, whooshes and clicks. */
-function hiss(
-  delay: number,
-  opts: { dur: number; gain: number; type: BiquadFilterType; freq: number; to?: number; q?: number; attack?: number; pan?: number; wet?: number },
-): void {
-  const ac = live()
-  if (!ac) return
-  const at = ac.currentTime + delay
-  const src = ac.createBufferSource()
-  src.buffer = noise(ac)
-  src.loop = true
-  const filter = ac.createBiquadFilter()
-  filter.type = opts.type
-  filter.Q.value = opts.q ?? 0.8
-  filter.frequency.setValueAtTime(opts.freq, at)
-  if (opts.to) filter.frequency.exponentialRampToValueAtTime(opts.to, at + opts.dur)
-  const env = ac.createGain()
-  env.gain.setValueAtTime(0, at)
-  env.gain.linearRampToValueAtTime(opts.gain, at + (opts.attack ?? 0.003))
-  env.gain.exponentialRampToValueAtTime(0.0001, at + opts.dur)
-  src.connect(filter).connect(env).connect(bus(ac, opts.pan, opts.wet ?? 0.3))
-  src.start(at)
-  src.stop(at + opts.dur + 0.02)
+/** A couple of high, quiet notes, like light catching. */
+function sparkle(delay: number, steps = [12, 14]): void {
+  steps.forEach((s, i) => note(noteHz(s), delay + i * 0.07, { gain: 0.1, dur: 0.3, bright: 0.9, pan: i % 2 ? 0.35 : -0.35, air: 1.2 }))
 }
 
 /** Short taps on Android (iOS Safari has no web vibration). Same on/off as sound. */
@@ -330,90 +302,38 @@ function buzz(pattern: number | number[]): void {
 /** Left to right across the board, by the dot's column. */
 function panFor(rank: number): number {
   const col = (Math.max(1, Math.min(100, rank)) - 1) % 10
-  return ((col - 4.5) / 4.5) * 0.6
+  return ((col - 4.5) / 4.5) * 0.5
 }
 
-/** Seconds per step of the climb up the scale to a guess's row. */
-const CLIMB_STEP = 0.028
+/** Seconds between the grace notes that lead into a landing. */
+const CLIMB_STEP = 0.045
 
-/** A few bright high notes with lots of room, like light catching. */
-function sparkle(delay: number, steps = [12, 14]): void {
-  steps.forEach((s, i) => pluck(noteHz(s), delay + i * 0.06, { gain: 0.12, dur: 0.5, bright: 1, pan: i % 2 ? 0.5 : -0.5, wet: 1.4 }))
-}
+/** How many grace notes run up into a landing, at most. */
+const CLIMB_NOTES = 2
 
 /**
- * Off the board, a repeat, or time's up: a "bwomp" that bends down and wobbles.
- * Deflating, but soft, never a buzzer.
- */
-function bwomp(delay: number, gain = 0.2): void {
-  const ac = live()
-  if (!ac) return
-  const at = ac.currentTime + delay
-  const osc = ac.createOscillator()
-  osc.type = 'square'
-  osc.frequency.setValueAtTime(311, at)
-  osc.frequency.exponentialRampToValueAtTime(207, at + 0.26)
-  const wobble = ac.createOscillator()
-  wobble.frequency.value = 7
-  const depth = ac.createGain()
-  depth.gain.value = 9
-  wobble.connect(depth).connect(osc.frequency)
-  const filter = ac.createBiquadFilter()
-  filter.type = 'lowpass'
-  filter.Q.value = 4
-  filter.frequency.setValueAtTime(1400, at)
-  filter.frequency.exponentialRampToValueAtTime(500, at + 0.3)
-  const env = ac.createGain()
-  env.gain.setValueAtTime(0, at)
-  env.gain.linearRampToValueAtTime(gain, at + 0.012)
-  env.gain.setValueAtTime(gain, at + 0.12)
-  env.gain.exponentialRampToValueAtTime(0.0001, at + 0.34)
-  osc.connect(filter).connect(env).connect(bus(ac, 0, 0.35))
-  for (const o of [osc, wobble]) {
-    o.start(at)
-    o.stop(at + 0.38)
-  }
-}
-
-/**
- * Tension while a guess is on its way: a filtered whoosh and a low note both
- * rising. Returns a stop, called the moment the answer lands (it also stops
- * itself after a second, in case the answer never comes).
+ * A guess is on its way: one soft swoop up a fifth, then silence while the
+ * server answers. Returns a stop, called the moment the answer lands.
  */
 export function startRiser(): () => void {
   const ac = live()
   if (!ac) return () => {}
   const at = ac.currentTime
+  const dur = 0.34
+
+  const osc = ac.createOscillator()
+  osc.type = 'sine'
+  osc.frequency.setValueAtTime(noteHz(0), at)
+  osc.frequency.exponentialRampToValueAtTime(noteHz(3), at + dur)
   const env = ac.createGain()
   env.gain.setValueAtTime(0, at)
-  env.gain.linearRampToValueAtTime(1, at + 0.5)
-  env.connect(bus(ac, 0, 0.5))
+  env.gain.linearRampToValueAtTime(0.1, at + 0.06)
+  env.gain.exponentialRampToValueAtTime(0.0001, at + dur)
+  osc.connect(env).connect(bus(ac, 0, 0.6))
 
-  const whoosh = ac.createBufferSource()
-  whoosh.buffer = noise(ac)
-  whoosh.loop = true
-  const band = ac.createBiquadFilter()
-  band.type = 'bandpass'
-  band.Q.value = 3
-  band.frequency.setValueAtTime(450, at)
-  band.frequency.exponentialRampToValueAtTime(3200, at + 0.9)
-  const noiseLevel = ac.createGain()
-  noiseLevel.gain.value = 0.11
-  whoosh.connect(band).connect(noiseLevel).connect(env)
-
-  const tone = ac.createOscillator()
-  tone.type = 'triangle'
-  tone.frequency.setValueAtTime(noteHz(-5), at)
-  tone.frequency.exponentialRampToValueAtTime(noteHz(0), at + 0.9)
-  const toneLevel = ac.createGain()
-  toneLevel.gain.value = 0.05
-  tone.connect(toneLevel).connect(env)
-
-  whoosh.start(at)
-  tone.start(at)
-  const end = at + 1
-  whoosh.stop(end)
-  tone.stop(end)
+  osc.start(at)
+  const end = at + dur + 0.05
+  osc.stop(end)
   let stopped = false
   return () => {
     if (stopped || !ctx) return
@@ -422,98 +342,94 @@ export function startRiser(): () => void {
     if (now >= end) return
     env.gain.cancelScheduledValues(now)
     env.gain.setValueAtTime(env.gain.value, now)
-    env.gain.linearRampToValueAtTime(0, now + 0.04)
-    whoosh.stop(now + 0.05)
-    tone.stop(now + 0.05)
+    env.gain.linearRampToValueAtTime(0, now + 0.05)
+    osc.stop(now + 0.06)
   }
 }
 
-/** The category drops after Start: a quick whoosh up into a bright open fifth. */
+/** The category drops after Start: two soft notes opening a fifth. */
 export function playReveal(): void {
-  hiss(0, { dur: 0.22, gain: 0.08, type: 'bandpass', freq: 600, to: 4000, q: 2, attack: 0.15 })
-  pluck(noteHz(5), 0.18, { gain: 0.3, dur: 0.9, bright: 0.8, pan: -0.25, wet: 1.2 })
-  pluck(noteHz(8), 0.2, { gain: 0.26, dur: 0.9, bright: 0.8, pan: 0.25, wet: 1.2 })
+  note(noteHz(5), 0, { gain: 0.26, dur: 0.45, bright: 0.5, pan: -0.2, air: 1 })
+  note(noteHz(8), 0.1, { gain: 0.24, dur: 0.5, bright: 0.6, pan: 0.2, air: 1 })
 }
 
 /**
- * A guess landed, like a carnival strength tester: the notes climb from #1's
- * up to the guess's row and strike there, so a high guess climbs longer and
- * hits brighter, and #100 rings the bell. On the dot adds a sparkle; a dotted
- * #100 then runs the scale again with the bottom row's bounce. Misses get the
- * bwomp with the field's shake. A rare find gets a last sparkle with its label.
+ * A guess landed: two quick grace notes run up into the guess's row and it
+ * strikes there, so a high guess still sounds higher and brighter, and #100
+ * rings the chime. On the dot adds a sparkle; a dotted #100 then runs the
+ * bottom row with its bounce. Nothing scored gets the soft "whoops".
  */
 export function playGuess(guess: Pick<GuessResult, 'outcome' | 'rank'>, opts: { rare?: boolean } = {}): void {
   const rank = hitRank(guess)
   if (rank === null) {
-    bwomp(0.2, guess.outcome === 'duplicate' ? 0.14 : 0.2)
+    whoops(0.2, guess.outcome === 'duplicate' ? 0.15 : 0.2)
     buzz(18)
     return
   }
   const step = stepForRank(rank)
   const pan = panFor(rank)
-  for (let s = 0; s < step; s++) {
-    pluck(noteHz(s), s * CLIMB_STEP, { gain: 0.1 + s * 0.012, dur: 0.2, bright: 0.35 + s * 0.05, pan: pan * (s / Math.max(1, step)), wet: 0.3 })
+  const runUp = Math.min(CLIMB_NOTES, step)
+  for (let i = 0; i < runUp; i++) {
+    const s = step - runUp + i
+    note(noteHz(s), i * CLIMB_STEP, { gain: 0.13, dur: 0.16, bright: 0.3, pan: pan * 0.5, air: 0.5 })
   }
-  const land = step * CLIMB_STEP
+  const land = runUp * CLIMB_STEP
   buzz(8)
 
   if (rank === 100) {
-    bell(land, pan)
-    pluck(noteHz(10), land, { gain: 0.35, dur: 1.2, bright: 1, pan, wet: 1.3 })
+    chime(land, pan)
+    note(noteHz(10), land, { gain: 0.3, dur: 0.6, bright: 0.8, pan, air: 1.1 })
     // The bottom row hops 350ms after the landing, 70ms apart (Board, .row-hop).
     for (let col = 0; col < 9; col++) {
-      pluck(noteHz(col + 1), 0.35 + col * 0.07, { gain: 0.26, dur: 0.45, bright: 0.7 + col * 0.03, pan: ((col - 4.5) / 4.5) * 0.6, wet: 0.9 })
+      note(noteHz(col + 1), 0.35 + col * 0.07, { gain: 0.17, dur: 0.3, bright: 0.5 + col * 0.03, pan: ((col - 4.5) / 4.5) * 0.5, air: 0.8 })
     }
     const top = 0.35 + 9 * 0.07
-    bell(top, 0.6)
-    ;[5, 7, 8, 10].forEach((s, i) => pluck(noteHz(s), top + 0.02 + i * 0.03, { gain: 0.18, dur: 1.6, bright: 0.9, pan: (i - 1.5) * 0.3, wet: 1.4 }))
-    hiss(top, { dur: 0.6, gain: 0.05, type: 'highpass', freq: 6000, attack: 0.02, wet: 1.2 })
+    ;[5, 7, 10].forEach((s, i) => note(noteHz(s), top + i * 0.035, { gain: 0.16, dur: 0.9, bright: 0.7, pan: (i - 1) * 0.25, air: 1.1 }))
+    chime(top + 0.1, 0.4, 0.6)
     buzz([10, 60, 10, 60, 10, 60, 30])
   } else {
     const famous = rank < 25
-    pluck(noteHz(step), land, {
-      gain: famous ? 0.38 : 0.5,
-      dur: famous ? 0.35 : 0.9,
-      bright: famous ? 0.12 : 0.5 + step * 0.05,
+    note(noteHz(step), land, {
+      gain: famous ? 0.28 : 0.4,
+      dur: famous ? 0.26 : 0.5,
+      bright: famous ? 0.1 : 0.4 + step * 0.05,
       pan,
-      wet: famous ? 0.3 : 1,
+      air: famous ? 0.4 : 1,
     })
-    if (rank >= ON_THE_DOT) sparkle(land + 0.12)
+    if (rank >= ON_THE_DOT) sparkle(land + 0.14)
   }
-  if (opts.rare) sparkle(0.85, [12, 13, 14])
+  if (opts.rare) sparkle(0.8, [12, 13])
 }
 
-/** The clock's last seconds: a soft wood-block tick each second, a touch higher on the last. */
+/** The clock's last seconds: a small round tick each second, a touch higher on the last. */
 export function playClockTick(secondsLeft: number): void {
   const last = secondsLeft <= 1
-  pluck(last ? 1320 : 990, 0, { gain: 0.1, dur: 0.08, bright: 0.3, wet: 0.2 })
-  hiss(0, { dur: 0.02, gain: 0.05, type: 'highpass', freq: 2500, wet: 0 })
+  note(last ? 1320 : 990, 0, { gain: 0.08, dur: 0.07, bright: 0.2, air: 0.2 })
 }
 
-/** "Psst…": the hint arrives. A breath, then a playful three-note "here you go". */
+/** "Psst…": the hint arrives, as a playful three-note "here you go". */
 export function playHint(): void {
-  hiss(0, { dur: 0.26, gain: 0.08, type: 'bandpass', freq: 3600, q: 1.4, attack: 0.05, pan: -0.3 })
-  pluck(noteHz(6), 0.22, { gain: 0.2, dur: 0.4, bright: 0.8, pan: -0.3, wet: 0.9 })
-  pluck(noteHz(8), 0.3, { gain: 0.2, dur: 0.4, bright: 0.8, pan: 0, wet: 0.9 })
-  pluck(noteHz(11), 0.38, { gain: 0.18, dur: 0.7, bright: 1, pan: 0.3, wet: 1.2 })
+  note(noteHz(6), 0, { gain: 0.17, dur: 0.22, bright: 0.5, pan: -0.25, air: 0.8 })
+  note(noteHz(8), 0.075, { gain: 0.17, dur: 0.22, bright: 0.6, pan: 0, air: 0.8 })
+  note(noteHz(11), 0.15, { gain: 0.16, dur: 0.5, bright: 0.8, pan: 0.25, air: 1 })
 }
 
 /** Results: your four guesses replayed as a tune, then a closing chord for the day. */
 export function playResults(guesses: readonly Pick<GuessResult, 'outcome' | 'rank'>[], score: number): void {
-  const gap = 0.18
+  const gap = 0.2
   guesses.forEach((g, i) => {
     const rank = hitRank(g)
-    if (rank === null) bwomp(i * gap, 0.1)
-    else pluck(noteHz(stepForRank(rank)), i * gap, { gain: 0.36, dur: 0.6, bright: 0.6, pan: panFor(rank), wet: 1 })
+    if (rank === null) whoops(i * gap, 0.11)
+    else note(noteHz(stepForRank(rank)), i * gap, { gain: 0.3, dur: 0.45, bright: 0.5, pan: panFor(rank), air: 1 })
   })
-  const at = guesses.length * gap + 0.12
+  const at = guesses.length * gap + 0.14
   const chord = closingChord(score, guesses)
-  chord.forEach((s, i) => pluck(noteHz(s), at + i * 0.05, { gain: 0.24, dur: 1.6, bright: 0.85, pan: (i - (chord.length - 1) / 2) * 0.3, wet: 1.3 }))
-  if (chord.includes(10)) bell(at + chord.length * 0.05)
+  chord.forEach((s, i) => note(noteHz(s), at + i * 0.055, { gain: 0.2, dur: 1, bright: 0.65, pan: (i - (chord.length - 1) / 2) * 0.25, air: 1.1 }))
+  if (chord.includes(10)) chime(at + chord.length * 0.055, 0, 0.7)
 }
 
-/** Share copied: a tiny bright click. */
+/** Share copied: two tiny notes hopping up. */
 export function playCopied(): void {
-  hiss(0, { dur: 0.015, gain: 0.05, type: 'highpass', freq: 4000, wet: 0 })
-  pluck(noteHz(12), 0, { gain: 0.12, dur: 0.25, bright: 1, wet: 0.8 })
+  note(noteHz(10), 0, { gain: 0.1, dur: 0.14, bright: 0.8, air: 0.5 })
+  note(noteHz(12), 0.065, { gain: 0.09, dur: 0.2, bright: 0.9, air: 0.7 })
 }

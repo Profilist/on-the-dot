@@ -32,17 +32,17 @@ export default function SoundBoard() {
         <p className="text-[13px] text-mute">Dev only</p>
         <h1 className="text-[2rem] font-extrabold leading-tight tracking-[-0.02em]">Sound board</h1>
         <p className="mt-1 text-[15px] text-mute">
-          Each guess plays its row's note: one octave of G major pentatonic per five rows, low at #1, the bell at #100.
+          Each guess plays its row's note on a music box: one octave of G major pentatonic per five rows, low at #1, the chime at #100.
         </p>
       </header>
 
       <Section title="A guess is on its way">
-        <Pad onClick={go(() => { const stop = startRiser(); window.setTimeout(stop, 280) })}>Riser, fast answer (280ms)</Pad>
+        <Pad onClick={go(() => { const stop = startRiser(); window.setTimeout(stop, 280) })}>Swoop, fast answer (280ms)</Pad>
         <Pad onClick={go(() => { const stop = startRiser(); window.setTimeout(() => { stop(); playGuess(hit(95)) }, 450) })}>
-          Riser → lands #95
+          Swoop → lands #95
         </Pad>
         <Pad onClick={go(() => { const stop = startRiser(); window.setTimeout(() => { stop(); playGuess(hit(100)) }, 450) })}>
-          Riser → dotted #100
+          Swoop → dotted #100
         </Pad>
       </Section>
 
