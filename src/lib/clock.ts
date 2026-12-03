@@ -2,6 +2,7 @@
  * Time as the server keeps it. The server holds the clock; the browser only
  * shows it, corrected for the difference between the two machines' clocks.
  */
+import { RESET_TIME_ZONE } from '../../supabase/functions/_shared/contracts.ts'
 
 /**
  * How far the server's clock is ahead of ours (ms; negative when behind).
@@ -61,7 +62,7 @@ export function puzzleDateLabel(puzzleDate: string, style: 'long' | 'short' | 'd
   )
 }
 
-/** "Nov 30, 2026" for the results' "as of" line. */
+/** "Nov 30, 2026" for the results' "as of" line, read on the puzzle's clock. */
 export function asOfLabel(asOf: string): string {
   const at = Date.parse(asOf)
   if (!Number.isFinite(at)) return asOf
@@ -69,6 +70,6 @@ export function asOfLabel(asOf: string): string {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
-    timeZone: 'America/New_York',
+    timeZone: RESET_TIME_ZONE,
   })
 }

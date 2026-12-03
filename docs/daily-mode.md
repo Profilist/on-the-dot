@@ -14,7 +14,7 @@ Production uses the live daily API by default.
 | Score | The sum of the ranks you hit, out of 394 (100+99+98+97). Unchanged: this is the moat. Crowd rarity is shown, never scored. |
 | List size | Top 100, on the 10×10 board. |
 | Cadence | One shared category a day, one play per player, puzzle number #1, #2… |
-| Reset | 11:59 PM New York time (DST-aware), one global reset. The minute early is intentional. |
+| Reset | 11:59 PM Toronto time (a named zone, so EDT and EST both land on the same wall clock), one global reset. The minute early is intentional. |
 | Random play | The "new category" button is removed. |
 | Timer | 65 seconds for the first guess and 60 for each later guess. The first ring holds full for five seconds while you read the category. A guess not sent in time is a ✕ (timeout). The clock is held on the server. A/B tested timed vs untimed. |
 | Category reveal | The category appears when you play today's puzzle. The rules are available from Help. |

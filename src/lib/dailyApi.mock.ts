@@ -12,6 +12,7 @@ import {
   GUESS_GRACE_SECONDS,
   GUESS_SECONDS,
   MAX_GUESSES,
+  RESET_TIME_ZONE,
   type CategoryInfo,
   type GuessResult,
   type PuzzleInfo,
@@ -140,12 +141,12 @@ function crowdShare(rank: number): number {
 }
 
 // ---------------------------------------------------------------------------
-// The day: 11:59 PM New York time, like puzzle_date_for() in SQL.
+// The day: 11:59 PM in RESET_TIME_ZONE, like puzzle_date_for() in SQL.
 // ---------------------------------------------------------------------------
 
 function nyParts(at: Date) {
   const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/New_York',
+    timeZone: RESET_TIME_ZONE,
     hourCycle: 'h23',
     year: 'numeric',
     month: '2-digit',
@@ -157,7 +158,7 @@ function nyParts(at: Date) {
   return { y: get('year'), m: get('month'), d: get('day'), h: get('hour'), min: get('minute') }
 }
 
-/** The instant New York's wall clock reads y-m-d h:min. */
+/** The instant the reset zone's wall clock reads y-m-d h:min. */
 function nyInstant(y: number, m: number, d: number, h: number, min: number): Date {
   let guess = Date.UTC(y, m - 1, d, h, min)
   for (let i = 0; i < 2; i++) {
