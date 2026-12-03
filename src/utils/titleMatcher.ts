@@ -36,6 +36,8 @@ export function isTitleMatch(guess: string, title: string, aliases: string[] = [
 export interface PriorGuess {
   text: string
   title: string | null
+  /** The matched item's other names, where the client has them (Unlimited does). */
+  aliases?: string[]
 }
 
 /**
@@ -48,14 +50,15 @@ export interface PriorGuess {
  * server uses, which never reads a digit as a typo, so "Portal 2" is still a
  * new guess after "Portal".
  *
- * Aliases live on the server, so an alias of something already guessed
- * ("TDK" after The Dark Knight) still gets through to be counted there.
+ * Where the client holds the matched item's aliases, they count too, so "TDK"
+ * repeats The Dark Knight. The daily game's client has no alias list (sending
+ * one would hand over the answers), so there an alias still reaches the server
+ * to be counted.
  */
 export function repeatsGuess(guess: string, prior: readonly PriorGuess[]): string | null {
   for (const g of prior) {
-    for (const name of [g.title, g.text]) {
-      if (name && isTitleMatch(guess, name)) return g.title ?? g.text
-    }
+    if (g.title && isTitleMatch(guess, g.title, g.aliases ?? [])) return g.title
+    if (g.text && isTitleMatch(guess, g.text)) return g.title ?? g.text
   }
   return null
 }

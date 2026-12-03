@@ -29,3 +29,16 @@ describe('repeatsGuess', () => {
     expect(repeatsGuess('x', [{ text: '', title: null }])).toBeNull()
   })
 })
+
+describe('repeatsGuess with aliases', () => {
+  const prior = [{ text: 'the dark knight', title: 'The Dark Knight', aliases: ['TDK', 'Batman 2'] }]
+
+  it('catches an alias of something already guessed', () => {
+    expect(repeatsGuess('TDK', prior)).toBe('The Dark Knight')
+    expect(repeatsGuess('tdk', prior)).toBe('The Dark Knight')
+  })
+
+  it('still lets a different name through', () => {
+    expect(repeatsGuess('Batman Begins', prior)).toBeNull()
+  })
+})

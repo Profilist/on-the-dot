@@ -16,6 +16,9 @@ import { challengeNumber, longDate, shortDate } from '../../lib/daily'
 import type { Guess } from '../../types/game'
 import { EASE, T_IN, stagger } from '../../lib/motion'
 import { calculateScore, MAX_GUESSES, MAX_SCORE, ON_THE_DOT } from '../../lib/classicScore'
+import { playGuess, playNudge, playResults, playReveal, startRiser } from '../../lib/sfx'
+import { repeatsGuess } from '../../utils/titleMatcher'
+import { InlineError } from '../../components/InlineError'
 
 interface GameState {
   guesses: Guess[]
@@ -55,6 +58,9 @@ function buildShareText(guesses: Guess[], category: string): string {
   ].join('\n')
 }
 
+/** A guess as the sound layer reads one: the daily game's shape. */
+const asResult = (g: Guess) => ({ outcome: g.isInTop100 ? ('hit' as const) : ('miss' as const), rank: g.rank ?? null })
+
 /** Sentence case for a category, keeping acronyms upper case. */
 function displayTitle(category: string): string {
   const text = category.replace(/\bespn\b/g, 'ESPN')
@@ -73,6 +79,8 @@ export function GamePage({ onOpenDaily }: { onOpenDaily: () => void }) {
   const [streak, setStreak] = useState(0)
   const [maxStreak, setMaxStreak] = useState(0)
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
+  /** A repeat the field turned away, named, so it can say which one. */
+  const [repeat, setRepeat] = useState<string | null>(null)
   // Like any daily puzzle, show how to play on the first visit.
   const [helpOpen, setHelpOpen] = useState(() => {
     try {
@@ -127,10 +135,28 @@ export function GamePage({ onOpenDaily }: { onOpenDaily: () => void }) {
     setActiveIndex(index)
   }, [])
 
-  const handleGuess = useCallback(async (guess: string) => {
-    if (gameState.remainingGuesses === 0 || gameState.isGameOver) return
+  const handleGuess = useCallback(async (guess: string): Promise<boolean> => {
+    if (gameState.remainingGuesses === 0 || gameState.isGameOver) return false
 
-    const result = await checkRank(guess, gameState.currentCategory, gameState.guesses.map(g => g.originalTitle))
+    // A repeat would come back as a miss and cost the guess, so it stops here.
+    const already = repeatsGuess(guess, gameState.guesses.map(g => ({
+      text: g.item,
+      title: g.isInTop100 ? g.originalTitle : null,
+      aliases: g.aliases,
+    })))
+    if (already) {
+      setRepeat(already)
+      playNudge()
+      if (!reduceMotion && inputScope.current) {
+        animateInput(inputScope.current, { x: [0, -8, 7, -4, 0] }, { duration: 0.36 })
+      }
+      return false
+    }
+    setRepeat(null)
+
+    // A swoop while the guess is on its way; the landing phrase takes over.
+    const stopRiser = startRiser()
+    const result = await checkRank(guess, gameState.currentCategory, gameState.guesses.map(g => g.originalTitle)).finally(stopRiser)
     const countKey = result.isMatch ? result.title : guess.toLowerCase()
     const currentCount = await getGuessCount(countKey, gameState.currentCategory)
     await incrementGuessCount(countKey, gameState.currentCategory)
@@ -163,18 +189,23 @@ export function GamePage({ onOpenDaily }: { onOpenDaily: () => void }) {
       isGameOver: prev.remainingGuesses - 1 === 0,
     }))
     flash(newGuesses.length - 1)
+    playGuess(asResult(newGuess), { rare: newGuess.isInTop100 && currentCount === 0 })
     if (!newGuess.isInTop100 && !reduceMotion && inputScope.current) {
       animateInput(inputScope.current, { x: [0, -10, 9, -6, 4, 0] }, { duration: 0.42, delay: 0.2 })
     }
 
     if (isGameOver) {
       // Let the last dot land and be read before the results come in.
-      window.setTimeout(() => setShowResults(true), 1800)
+      window.setTimeout(() => {
+        setShowResults(true)
+        playResults(newGuesses.map(asResult), calculateScore(newGuesses))
+      }, 1800)
       savePlay(calculateScore(newGuesses), gameState.currentCategory, newGuesses).then(() => {
         loadStats()
         loadCategoryStats(gameState.currentCategory)
       })
     }
+    return true
   }, [gameState, checkRank, getGuessCount, incrementGuessCount, savePlay, loadStats, loadCategoryStats, flash, reduceMotion, animateInput, inputScope])
 
   const startNewGame = useCallback(() => {
@@ -184,6 +215,8 @@ export function GamePage({ onOpenDaily }: { onOpenDaily: () => void }) {
     setHasSeenFinished(false)
     setActiveIndex(null)
     setVerdict(null)
+    setRepeat(null)
+    playReveal()
   }, [getRandomCategory])
 
   const handleShare = useCallback(() => {
@@ -203,9 +236,19 @@ export function GamePage({ onOpenDaily }: { onOpenDaily: () => void }) {
   return (
     <div className="relative flex min-h-dvh w-full flex-col">
       <DottedBackground fade />
-      <Header onOpenDaily={onOpenDaily} inProgress={inProgress} onNewCategory={startNewGame} onHelp={() => setHelpOpen(true)} />
+      <Header
+        onOpenDaily={onOpenDaily}
+        inProgress={inProgress}
+        onNewCategory={startNewGame}
+        onHelp={() => setHelpOpen(true)}
+        wide={showResults}
+      />
 
-      <main className="relative z-10 mx-auto flex w-full max-w-[32rem] flex-1 flex-col px-4 pb-5 pt-5 sm:pt-7">
+      <main
+        className={`relative z-10 mx-auto flex w-full flex-1 flex-col pb-5 ${
+          showResults ? 'max-w-[52rem] px-4 pt-4 sm:px-6 sm:pt-5' : 'max-w-[32rem] px-4 pt-5 sm:pt-7'
+        }`}
+      >
         <AnimatePresence mode="wait">
           {!showResults ? (
             <motion.div
@@ -258,9 +301,11 @@ export function GamePage({ onOpenDaily }: { onOpenDaily: () => void }) {
                   <GuessInput
                     onSubmit={handleGuess}
                     disabled={gameState.isGameOver}
+                    onType={() => repeat && setRepeat(null)}
                     placeholder={hasGuesses ? 'Next guess' : 'Type a guess'}
                   />
                 )}
+                {repeat && <InlineError message={`${repeat} is already on the board.`} />}
               </motion.div>
 
               {/* Sized from the viewport height, so the whole game fits on one screen. */}
@@ -301,6 +346,8 @@ export function GamePage({ onOpenDaily }: { onOpenDaily: () => void }) {
             >
               <Finished
                 score={score}
+                category={title}
+                guesses={gameState.guesses}
                 streak={streak}
                 maxStreak={maxStreak}
                 onPlayAgain={startNewGame}
