@@ -15,7 +15,8 @@ import { expectedVariant } from '../../lib/player'
 import { buildShareText, categoryTitle } from '../../lib/share'
 import { EASE, T_IN, stagger } from '../../lib/motion'
 import { hitRank, isRareFind } from '../../lib/score'
-import { playGuess, playHint, playReveal, startRiser } from '../../lib/sfx'
+import { playGuess, playHint, playNudge, playReveal, startRiser } from '../../lib/sfx'
+import { repeatsGuess } from '../../utils/titleMatcher'
 
 /** How long a finished game's last dot sits on the board before the results come in. */
 const RESULTS_DELAY_MS = 1800
@@ -116,6 +117,8 @@ export function GamePage({ onPlayClassic }: { onPlayClassic: () => void }) {
 function PlayView({ session, game }: { session: SessionState; game: DailyGame }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const [verdict, setVerdict] = useState<GuessEvent | null>(null)
+  /** A repeat the field turned away, named, so it can say which one. */
+  const [repeat, setRepeat] = useState<string | null>(null)
   const [inputScope, animateInput] = useAnimate()
   const reduceMotion = useReducedMotion()
   const { guesses, category } = session
@@ -164,13 +167,25 @@ function PlayView({ session, game }: { session: SessionState; game: DailyGame })
         className="relative z-30"
       >
         <GuessInput
-          onSubmit={text => {
-            // Tension while the guess is on its way; the landing note takes over.
+          onSubmit={async text => {
+            // A repeat costs a guess on the server, so it stops here instead.
+            const already = repeatsGuess(text, guesses)
+            if (already) {
+              setRepeat(already)
+              playNudge()
+              if (!reduceMotion && inputScope.current) {
+                animateInput(inputScope.current, { x: [0, -8, 7, -4, 0] }, { duration: 0.36 })
+              }
+              return false
+            }
+            setRepeat(null)
+            // A swoop while the guess is on its way; the landing phrase takes over.
             const stop = startRiser()
             return game.guess(text).finally(stop)
           }}
           disabled={!playing}
           busy={game.busy}
+          onType={() => repeat && setRepeat(null)}
           placeholder={guesses.length > 0 ? 'Next guess' : 'Type a guess'}
           round={guesses.length}
           adornment={
@@ -185,7 +200,11 @@ function PlayView({ session, game }: { session: SessionState; game: DailyGame })
             ) : undefined
           }
         />
-        {error && <InlineError message={errorLine(error)} onRetry={game.resync} />}
+        {repeat ? (
+          <InlineError message={`${repeat} is already on the board.`} />
+        ) : (
+          error && <InlineError message={errorLine(error)} onRetry={game.resync} />
+        )}
       </motion.div>
 
       {/* Sized from the viewport height, so the whole game fits on one screen. */}

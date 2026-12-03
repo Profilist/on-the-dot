@@ -280,6 +280,62 @@ function whoops(delay: number, gain = 0.2): void {
   note(noteHz(0), delay + 0.11, { gain: gain * 0.95, dur: 0.3, bright: 0.05, air: 0.6 })
 }
 
+/**
+ * The pillow under a reward: a round low-mid sine with a slow attack, so the
+ * cue has body and weight without a sharp edge. Felt more than heard.
+ */
+function bloom(delay: number, freq: number, opts: { gain?: number; dur?: number; pan?: number } = {}): void {
+  const ac = live()
+  if (!ac) return
+  const at = ac.currentTime + delay
+  const dur = opts.dur ?? 0.5
+  const gain = opts.gain ?? 0.2
+
+  const env = ac.createGain()
+  env.gain.setValueAtTime(0, at)
+  env.gain.linearRampToValueAtTime(gain, at + 0.035)
+  env.gain.exponentialRampToValueAtTime(0.0001, at + dur)
+  const soft = ac.createBiquadFilter()
+  soft.type = 'lowpass'
+  soft.frequency.value = 2400
+  soft.Q.value = 0.0001
+  soft.connect(env).connect(bus(ac, opts.pan, 0.5))
+
+  for (const [ratio, level] of [[1, 1], [2, 0.18]] as const) {
+    const osc = ac.createOscillator()
+    osc.type = 'sine'
+    osc.frequency.value = freq * ratio
+    const g = ac.createGain()
+    g.gain.value = level
+    osc.connect(g).connect(soft)
+    osc.start(at)
+    osc.stop(at + dur + 0.05)
+  }
+}
+
+/**
+ * The reward: the row's note, then its fifth, then its octave, over a bloom.
+ *
+ * The shape is the same every time, so it becomes the sound of being right,
+ * and it is transposed to the row you hit, so a closer guess is the same
+ * phrase higher up. It resolves upward rather than stopping mid-rise: the
+ * anticipation and the resolution are separate pleasures, and a rise that
+ * never lands is the near-miss trick slot machines use. Not that.
+ *
+ * `lift` (0–1) opens it up as the guess gets closer: brighter, a touch louder.
+ */
+function reward(delay: number, step: number, pan: number, lift: number): void {
+  const bright = 0.35 + 0.45 * lift
+  // The top rows would run the phrase into a shrill octave, so its two upper
+  // notes stop climbing there; nothing below #80 is affected.
+  const fifth = Math.min(step + 3, 12)
+  const octave = Math.min(step + 5, 14)
+  bloom(delay, noteHz(step) / 2, { gain: 0.16 + 0.07 * lift, dur: 0.55, pan: pan * 0.4 })
+  note(noteHz(step), delay, { gain: 0.34, dur: 0.42, bright, pan, air: 0.9 })
+  note(noteHz(fifth), delay + 0.085, { gain: 0.26 + 0.04 * lift, dur: 0.4, bright, pan: pan * 0.7, air: 1 })
+  note(noteHz(octave), delay + 0.17, { gain: 0.22 + 0.06 * lift, dur: 0.7, bright: Math.min(0.75, bright + 0.1), pan: pan * 0.4, air: 1.1 })
+}
+
 /** A couple of high, quiet notes, like light catching. */
 function sparkle(delay: number, steps = [12, 14]): void {
   steps.forEach((s, i) => note(noteHz(s), delay + i * 0.07, { gain: 0.1, dur: 0.3, bright: 0.9, pan: i % 2 ? 0.35 : -0.35, air: 1.2 }))
@@ -354,10 +410,11 @@ export function playReveal(): void {
 }
 
 /**
- * A guess landed: two quick grace notes run up into the guess's row and it
- * strikes there, so a high guess still sounds higher and brighter, and #100
- * rings the chime. On the dot adds a sparkle; a dotted #100 then runs the
- * bottom row with its bounce. Nothing scored gets the soft "whoops".
+ * A guess landed. Right is always the same phrase — the row's note, its fifth,
+ * its octave, over a bloom — transposed to the row you hit and opened up the
+ * closer you got, so being right has one sound you come to know. #100 rings
+ * the chime over it and runs the bottom row with its bounce; on the dot adds
+ * a sparkle. Nothing scored gets the soft "whoops".
  */
 export function playGuess(guess: Pick<GuessResult, 'outcome' | 'rank'>, opts: { rare?: boolean } = {}): void {
   const rank = hitRank(guess)
@@ -378,7 +435,7 @@ export function playGuess(guess: Pick<GuessResult, 'outcome' | 'rank'>, opts: { 
 
   if (rank === 100) {
     chime(land, pan)
-    note(noteHz(10), land, { gain: 0.3, dur: 0.6, bright: 0.8, pan, air: 1.1 })
+    reward(land, 10, pan, 1)
     // The bottom row hops 350ms after the landing, 70ms apart (Board, .row-hop).
     for (let col = 0; col < 9; col++) {
       note(noteHz(col + 1), 0.35 + col * 0.07, { gain: 0.17, dur: 0.3, bright: 0.5 + col * 0.03, pan: ((col - 4.5) / 4.5) * 0.5, air: 0.8 })
@@ -388,15 +445,9 @@ export function playGuess(guess: Pick<GuessResult, 'outcome' | 'rank'>, opts: { 
     chime(top + 0.1, 0.4, 0.6)
     buzz([10, 60, 10, 60, 10, 60, 30])
   } else {
-    const famous = rank < 25
-    note(noteHz(step), land, {
-      gain: famous ? 0.28 : 0.4,
-      dur: famous ? 0.26 : 0.5,
-      bright: famous ? 0.1 : 0.4 + step * 0.05,
-      pan,
-      air: famous ? 0.4 : 1,
-    })
-    if (rank >= ON_THE_DOT) sparkle(land + 0.14)
+    // Closer guesses open the same phrase up; the famous picks get it muted.
+    reward(land, step, pan, step / 9)
+    if (rank >= ON_THE_DOT) sparkle(land + 0.3)
   }
   if (opts.rare) sparkle(0.8, [12, 13])
 }
@@ -426,6 +477,14 @@ export function playResults(guesses: readonly Pick<GuessResult, 'outcome' | 'ran
   const chord = closingChord(score, guesses)
   chord.forEach((s, i) => note(noteHz(s), at + i * 0.055, { gain: 0.2, dur: 1, bright: 0.65, pan: (i - (chord.length - 1) / 2) * 0.25, air: 1.1 }))
   if (chord.includes(10)) chime(at + chord.length * 0.055, 0, 0.7)
+}
+
+/**
+ * A guess the field turned away (a repeat): one soft, level note. Not the
+ * "whoops" — nothing was lost, so it only says "not that one".
+ */
+export function playNudge(): void {
+  note(noteHz(1), 0, { gain: 0.14, dur: 0.22, bright: 0.1, air: 0.4 })
 }
 
 /** Share copied: two tiny notes hopping up. */
