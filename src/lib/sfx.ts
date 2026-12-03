@@ -17,7 +17,7 @@
  * - Sound only ever repeats what is on screen; nothing depends on hearing it.
  * - Silence while the player thinks: no typing, button or timer sounds.
  * - Every cue is short. Nothing rings for longer than about a second.
- * - On by default, with a toggle (remembered per device). On iPhone, Web
+ * - Off until the player turns it on, and then remembered per device. On iPhone, Web
  *   Audio is "ambient": it obeys the silent switch and mixes with music.
  * - Audio starts only after a tap or key press (browsers require it).
  */
@@ -64,9 +64,11 @@ const listeners = new Set<(on: boolean) => void>()
 
 function readEnabled(): boolean {
   try {
-    return localStorage.getItem(SOUND_KEY) !== 'off'
+    // Off unless this device has said yes: nobody should be played a sound
+    // they did not ask for on their first visit.
+    return localStorage.getItem(SOUND_KEY) === 'on'
   } catch {
-    return true
+    return false
   }
 }
 
